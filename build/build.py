@@ -97,7 +97,7 @@ def _parse(path: Path, fmt: str) -> dict:
     elif fmt != "yaml":
         raise ValueError(f"unknown format {fmt!r}")
     try:
-        obj = yaml.load(text, Loader=_Loader)
+        obj = yaml.load(text, Loader=_Loader)  # nosec B506: _Loader subclasses SafeLoader
     except yaml.YAMLError as exc:
         return {"_parse_error": f"invalid YAML: {exc}"}
     if not isinstance(obj, dict):
@@ -144,7 +144,7 @@ def load_mappings() -> tuple[list, list[str]]:
     errors: list[str] = []
     for path in sorted((ROOT / MAPPINGS_DIR).glob("*.yml")):
         try:
-            data = yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)
+            data = yaml.load(path.read_text(encoding="utf-8"), Loader=_Loader)  # nosec B506: _Loader subclasses SafeLoader
         except yaml.YAMLError as exc:
             errors.append(f"{path.name}: invalid YAML: {exc}")
             continue

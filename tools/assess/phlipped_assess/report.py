@@ -1,11 +1,11 @@
 """Render a PHLIPPED assessment into a one-page HTML report."""
 from __future__ import annotations
 
-from jinja2 import Template
+from jinja2 import Environment
 
 from .scoring import Item
 
-_TEMPLATE = Template(
+_TEMPLATE = Environment(autoescape=True).from_string(
     """<!doctype html>
 <html lang="en">
 <head>

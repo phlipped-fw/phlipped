@@ -3,6 +3,13 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## Unreleased
+
+- Assessment CLI refuses answers that are not true or false, refuses non-mapping answer files, recomputes the score in `report` instead of trusting the stored value, and autoescapes the HTML report (found by a pen test of the tool, see `docs/evaluation.md`).
+- Site sends security headers through `docs/_headers` (CSP, frame denial, permissions policy, COOP/CORP).
+- CI token is read-only.
+- New docs: `docs/requirements.md`, `docs/threat-model.md`, `docs/evaluation.md`.
+
 ## 0.1.0-alpha (2026-11-17)
 
 First tagged alpha.

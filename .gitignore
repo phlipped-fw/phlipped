@@ -11,3 +11,4 @@ _site/
 assessment.json
 phlipped.json
 report.html
+.coverage

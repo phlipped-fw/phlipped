@@ -1,0 +1,72 @@
+# Evaluation
+
+How the v0.1 artefact was tested, against which baseline, and what came out. The metrics and pass criteria were fixed before running anything. All runs happened on 2026-11-24 in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site.
+
+## 1. Plan
+
+| Area | Method | Metric | Pass criterion | Baseline |
+|---|---|---|---|---|
+| Detection logic | `lab/validate.py` replays labelled synthetic events through a real Wazuh manager (analysisd queue socket) and reads `alerts.json` | Samples matched (true positives plus true negatives), false positives, false negatives | Every positive sample raises exactly the expected rule, and no benign sample raises any PHLIPPED rule | The same samples against the rule file shipped before v0.1 (commit before `5bc0d29`) |
+| Functional | pytest, 83 tests | Pass rate, line coverage of Python source (tests excluded) | 100 % pass, coverage ≥ 80 % | 78 tests before this round |
+| Static analysis (SAST) | `bandit` over all Python source, `pip-audit` over the pinned dependencies | Open findings by severity, known-vulnerable dependencies | No open finding above Low, no known CVE | First run, before triage |
+| Pen test of own tool | Hand-made hostile inputs to `phlipped-assess` | Inputs handled (rejected with a clear message or processed correctly) | All hostile inputs handled, none changes the score silently | Same inputs against the pre-fix CLI |
+| Dynamic analysis (DAST) | OWASP ZAP baseline (passive, `zap-baseline.py`) | FAIL and WARN rule counts | 0 FAIL, fewer WARN than the baseline | ZAP against the live site before the header change |
+
+## 2. Results
+
+### Detection logic
+
+| Rule set | Manager starts | Samples | Matched | FP | FN |
+|---|---|---|---|---|---|
+| Before v0.1 | no: `analysisd` CRITICAL 1220, syntax error on `win.eventdata.image` in rule 100202 | 19 | 0 | n.a. | 7 (no rule ever ran) |
+| v0.1 | yes | 19 (7 positive, 12 benign) | 19 | 0 | 0 |
+
+Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creation) 2/2 positive, 3/3 benign. PHL-D-003 (badge cloning, three correlation rules on access-control events) 3/3 positive, 7/7 benign. PHL-D-011 (rogue single-board computer through DHCP lease OUIs) 2/2 positive, 2/2 benign. The same check runs on every push as the CI `detections` job.
+
+These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
+
+### Functional and coverage
+
+83 tests pass. Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
+
+### Static analysis
+
+| Run | High | Medium | Low | Notes |
+|---|---|---|---|---|
+| Before triage | 0 | 2 | many (asserts in tests, subprocess in `lab/validate.py`) | B506 `yaml.load` in `build/build.py` |
+| After triage | 0 | 0 | 0 in non-test source | Both B506 findings were false positives, because the loader subclasses `yaml.SafeLoader`. Marked `# nosec B506` with the reason. Test asserts and the fixed-argument subprocess call in the lab script were accepted. |
+
+`pip-audit`: no known vulnerabilities in the installed dependency set.
+
+### Pen test of the assessment CLI
+
+| # | Hostile input | Before | After |
+|---|---|---|---|
+| P1 | `PSPS-001: "no"` (quoted text) | accepted and counted as **yes**, score silently inflated | refused: answers must be true or false |
+| P2 | Answers file that is a list | Python traceback | refused: answers must be a mapping |
+| P3 | `!!python/object/apply:os.system [...]` | refused by `safe_load`, but with a raw traceback | refused with "not valid YAML" |
+| P4 | `assessment.json` claiming `psps: 100` with no answers | report showed 100 / 100 | score recomputed from the answers |
+| P5 | `--base-url '"><script>alert(1)</script>'` | script tag written into the HTML report | escaped |
+
+Each fix has a regression test in `tools/assess/tests/test_cli.py`.
+
+### Dynamic analysis
+
+| Run | Target | FAIL | WARN | PASS |
+|---|---|---|---|---|
+| Baseline | live site, before | 0 | 9 | 59 |
+| After | build with `docs/_headers` applied, served locally | 0 | 5 | 63 |
+
+These warnings are gone: missing CSP, missing anti-clickjacking header, missing permissions policy, the cache-control warning and the Unix timestamp disclosure. Five warnings remain, and each is accepted:
+
+- **CSP allows `unsafe-inline` scripts.** The theme writes small inline scripts for colour palette and search, so removing it needs per-build hashes.
+- **No subresource integrity on Google Fonts.** The font CSS changes per browser, so SRI isn't possible there. Self-hosting the fonts is the fix.
+- **No COEP header.** The site embeds nothing cross-origin that would need isolation.
+- **Server version banner.** This comes from the local Python test server, and Cloudflare doesn't send one.
+- **Cacheable content.** Expected, since it's a static site.
+
+The scan against the live domain repeats once the header file is deployed.
+
+## 3. What this does and doesn't show
+
+It shows the rules load and behave as specified on labelled data. It shows the tooling resists the obvious hostile inputs, and that the public site's header posture improved against a measured baseline. It doesn't show detection performance in a real organisation. That needs consented field data, which is the main item for the next version.

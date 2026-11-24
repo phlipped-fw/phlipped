@@ -26,6 +26,18 @@ data_option = click.option(
 )
 
 
+def check_answers(raw: object, source: str) -> dict[str, bool]:
+    """Answers must map item ids to real booleans; a quoted "no" would otherwise count as yes."""
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise click.ClickException(f"{source}: answers must be a mapping of item_id: true/false, got {type(raw).__name__}")
+    bad = [f"{k}: {v!r}" for k, v in raw.items() if not isinstance(k, str) or not isinstance(v, bool)]
+    if bad:
+        raise click.ClickException(f"{source}: answers must be true or false, not quoted text or numbers: {', '.join(bad)}")
+    return raw
+
+
 def load_items(data_path: Path) -> list[Item]:
     """Read assessment items from the built phlipped.json artifact."""
     if not data_path.is_file():
@@ -55,7 +67,10 @@ def run(answers_path: Path | None, out_path: Path, data_path: Path) -> None:
     answers: dict[str, bool] = {}
 
     if answers_path:
-        answers = yaml.safe_load(answers_path.read_text()) or {}
+        try:
+            answers = check_answers(yaml.safe_load(answers_path.read_text()), str(answers_path))
+        except yaml.YAMLError as exc:
+            raise click.ClickException(f"{answers_path} is not valid YAML ({exc})")
     else:
         console.print("[bold cyan]PHLIPPED assessment - answer y/n for each item[/bold cyan]\n")
         for it in items:
@@ -84,10 +99,13 @@ def run(answers_path: Path | None, out_path: Path, data_path: Path) -> None:
 @data_option
 def report(in_path: Path, out_path: Path, base_url: str, data_path: Path) -> None:
     """Render an HTML posture report from an assessment.json."""
-    data = json.loads(in_path.read_text())
+    try:
+        data = json.loads(in_path.read_text())
+    except json.JSONDecodeError as exc:
+        raise click.ClickException(f"{in_path} is not valid JSON ({exc})")
     items = load_items(data_path)
-    answers = data.get("answers", {})
-    score = data.get("psps", psps(items, answers))
+    answers = check_answers(data.get("answers") if isinstance(data, dict) else data, str(in_path))
+    score = psps(items, answers)  # recomputed, a stored psps value is never trusted
     missing = gaps(items, answers)
     out_path.write_text(render_report(score, missing, base_url=base_url))
     console.print(f"Wrote {out_path} (PSPS {score}, {len(missing)} gaps)")
