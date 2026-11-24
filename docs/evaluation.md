@@ -27,7 +27,7 @@ These numbers prove the rule logic, not field performance. The samples are synth
 
 ### Functional and coverage
 
-83 tests pass. Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
+84 tests pass (83 at the time of the evaluation run, plus the mapping id format test added afterwards). Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
 
 ### Static analysis
 
