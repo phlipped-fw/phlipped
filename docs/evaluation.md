@@ -28,7 +28,7 @@ The stock baseline is the one that matters to a defender: out of the box, Wazuh 
 
 ### Functional and coverage
 
-84 tests pass (83 at the time of the evaluation run, plus the mapping id format test added afterwards). Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
+85 tests pass (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards). Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
 
 ### Static analysis
 
