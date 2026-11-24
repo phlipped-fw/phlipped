@@ -7,7 +7,8 @@ JSON) because wazuh-logtest cannot exercise the EventChannel decoder. Correlatio
 shared across all samples, so scenarios use distinct card UIDs. Needs Docker; starts and removes
 a throwaway manager container.
 
-    python lab/validate.py
+    python lab/validate.py           # phlipped rules
+    python lab/validate.py --stock   # baseline: stock wazuh ruleset only, reports any alert
 """
 import json
 import subprocess
@@ -44,10 +45,13 @@ def sh(*args, **kw):
     return subprocess.run(args, capture_output=True, text=True, **kw)
 
 
+STOCK = "--stock" in sys.argv
+
+
 def start():
     sh("docker", "rm", "-f", NAME)
-    r = sh("docker", "run", "-d", "--name", NAME,
-           "-v", f"{RULES}:/wazuh-config-mount/etc/rules:ro", IMAGE)
+    mount = [] if STOCK else ["-v", f"{RULES}:/wazuh-config-mount/etc/rules:ro"]
+    r = sh("docker", "run", "-d", "--name", NAME, *mount, IMAGE)
     if r.returncode:
         sys.exit(f"docker run failed: {r.stderr.strip()}")
     for _ in range(90):
@@ -82,8 +86,9 @@ def main():
         for f in sorted((LAB / "samples").glob("*.jsonl")):
             rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()]
             for n, (row, ids) in enumerate(zip(rows, alerted([json.dumps(r["event"]) for r in rows])), 1):
-                want, ours = row["expect"], [i for i in ids if i.startswith("1002")]
-                ok = ours == [want] if want else not ours
+                # stock baseline counts any alert as a detection, phlipped runs only count our 1002xx rules
+                want, ours = row["expect"], (ids if STOCK else [i for i in ids if i.startswith("1002")])
+                ok = (bool(ours) if STOCK else ours == [want]) if want else not ours
                 failed += not ok
                 print(f"{'ok  ' if ok else 'FAIL'} {f.name}:{n} expect {want or 'no phlipped alert'}, got {ours or None}")
     finally:

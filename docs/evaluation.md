@@ -6,7 +6,7 @@ How the v0.1 artefact was tested, against which baseline, and what came out. The
 
 | Area | Method | Metric | Pass criterion | Baseline |
 |---|---|---|---|---|
-| Detection logic | `lab/validate.py` replays labelled synthetic events through a real Wazuh manager (analysisd queue socket) and reads `alerts.json` | Samples matched (true positives plus true negatives), false positives, false negatives | Every positive sample raises exactly the expected rule, and no benign sample raises any PHLIPPED rule | (a) stock Wazuh 4.9.0 ruleset with no PHLIPPED rules; (b) the PHLIPPED rule file shipped before v0.1 (commit before `5bc0d29`) |
+| Detection logic | `lab/validate.py` replays labelled synthetic events through a real Wazuh manager (analysisd queue socket) and reads `alerts.json` | Samples matched (true positives plus true negatives), false positives, false negatives | Every positive sample raises exactly the expected rule, and no benign sample raises any PHLIPPED rule | (a) stock Wazuh 4.9.0 ruleset with no PHLIPPED rules (`python3 lab/validate.py --stock`); (b) the PHLIPPED rule file shipped before v0.1 (commit before `5bc0d29`) |
 | Functional | pytest, 83 tests | Pass rate, line coverage of Python source (tests excluded) | 100 % pass, coverage ≥ 80 % | 78 tests before this round |
 | Static analysis (SAST) | `bandit` over all Python source, `pip-audit` over the pinned dependencies | Open findings by severity, known-vulnerable dependencies | No open finding above Low, no known CVE | First run, before triage |
 | Pen test of own tool | Hand-made hostile inputs to `phlipped-assess` | Inputs handled (rejected with a clear message or processed correctly) | All hostile inputs handled, none changes the score silently | Same inputs against the pre-fix CLI |
