@@ -19,8 +19,12 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: build gate
         run: python -m build.build
-      - name: tests
-        run: pytest build/tests tools/assess site/tests -q
+      - name: tests + coverage
+        run: |
+          pip install pytest-cov bandit
+          pytest build/tests tools/assess site/tests -q --cov=build --cov=tools/assess/phlipped_assess --cov=site --cov-report=term --cov-fail-under=80
+      - name: static analysis
+        run: bandit -q -r build tools/assess/phlipped_assess site/gen site/hooks.py -x '*/tests/*' -ll
       - name: site build
         env:
           NO_MKDOCS_2_WARNING: "1"

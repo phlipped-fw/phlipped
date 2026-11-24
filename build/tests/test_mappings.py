@@ -58,7 +58,7 @@ def test_real_data_has_expected_relation_counts():
     by_fw = {}
     for m in graph["mappings"]:
         by_fw[m["framework"]] = by_fw.get(m["framework"], 0) + 1
-    assert by_fw == {"attack": 21, "d3fend": 8}
+    assert by_fw == {"attack": 21, "d3fend": 8, "nist-csf": 25, "iso27001": 33, "nis2": 20}
     keys = [(m["subject_id"], m["framework"], m["external_id"]) for m in graph["mappings"]]
     assert len(keys) == len(set(keys))
 
@@ -106,4 +106,14 @@ def test_mapping_file_must_be_a_list():
 def test_load_mappings_flattens_every_file():
     rows, errs = load_mappings()
     assert errs == []
-    assert len(rows) == 29
+    assert len(rows) == 107
+
+
+def test_mapping_ids_must_match_their_framework_format():
+    bad = [_row(framework="nist-csf", external_id="PR.AC-1"), _row(framework="iso27001", external_id="A.9.2"),
+           _row(framework="nis2", external_id="21"), _row(framework="attack", external_id="1200")]
+    for row in bad:
+        assert validate_mappings([row], "x.yml"), row
+    good = [_row(framework="nist-csf", external_id="PR.AA-06"), _row(framework="iso27001", external_id="A.7.2"),
+            _row(framework="nis2", external_id="Art.21(2)(i)")]
+    assert validate_mappings(good, "x.yml") == []
