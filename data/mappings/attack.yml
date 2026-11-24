@@ -1,25 +1,12 @@
 # technique -> MITRE ATT&CK technique id. One row per relation; no id or lifecycle.
-- subject_id: PHL-T-001
-  framework: attack
-  external_id: "T1556"
-- subject_id: PHL-T-001
-  framework: attack
-  external_id: "T1078"
+# Layer 0 techniques (PHL-T-001, -003, -004, -010) have no row on purpose: no ATT&CK technique describes badge cloning,
+# sub-GHz replay or key-fob relay. T1200 needs a device introduced into a system or network, which these never do.
 - subject_id: PHL-T-002
   framework: attack
   external_id: "T1200"
 - subject_id: PHL-T-002
   framework: attack
   external_id: "T1059.001"
-- subject_id: PHL-T-003
-  framework: attack
-  external_id: "T1556"
-- subject_id: PHL-T-003
-  framework: attack
-  external_id: "T1078"
-- subject_id: PHL-T-004
-  framework: attack
-  external_id: "T1200"
 - subject_id: PHL-T-005
   framework: attack
   external_id: "T1200"
@@ -50,15 +37,7 @@
 - subject_id: PHL-T-008
   framework: attack
   external_id: "T1052.001"
-- subject_id: PHL-T-008
-  framework: attack
-  external_id: "T1200"
 - subject_id: PHL-T-009
   framework: attack
-  external_id: "T1110"
-- subject_id: PHL-T-009
-  framework: attack
-  external_id: "T1200"
-- subject_id: PHL-T-010
-  framework: attack
-  external_id: "T1200"
+  external_id: "T1110.002"
+  note: offline cracking of the captured handshake; the radio capture itself has no ATT&CK technique

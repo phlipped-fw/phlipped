@@ -6,7 +6,7 @@ How the v0.1 artefact was tested, against which baseline, and what came out. The
 
 | Area | Method | Metric | Pass criterion | Baseline |
 |---|---|---|---|---|
-| Detection logic | `lab/validate.py` replays labelled synthetic events through a real Wazuh manager (analysisd queue socket) and reads `alerts.json` | Samples matched (true positives plus true negatives), false positives, false negatives | Every positive sample raises exactly the expected rule, and no benign sample raises any PHLIPPED rule | The same samples against the rule file shipped before v0.1 (commit before `5bc0d29`) |
+| Detection logic | `lab/validate.py` replays labelled synthetic events through a real Wazuh manager (analysisd queue socket) and reads `alerts.json` | Samples matched (true positives plus true negatives), false positives, false negatives | Every positive sample raises exactly the expected rule, and no benign sample raises any PHLIPPED rule | (a) stock Wazuh 4.9.0 ruleset with no PHLIPPED rules; (b) the PHLIPPED rule file shipped before v0.1 (commit before `5bc0d29`) |
 | Functional | pytest, 83 tests | Pass rate, line coverage of Python source (tests excluded) | 100 % pass, coverage ≥ 80 % | 78 tests before this round |
 | Static analysis (SAST) | `bandit` over all Python source, `pip-audit` over the pinned dependencies | Open findings by severity, known-vulnerable dependencies | No open finding above Low, no known CVE | First run, before triage |
 | Pen test of own tool | Hand-made hostile inputs to `phlipped-assess` | Inputs handled (rejected with a clear message or processed correctly) | All hostile inputs handled, none changes the score silently | Same inputs against the pre-fix CLI |
@@ -18,12 +18,13 @@ How the v0.1 artefact was tested, against which baseline, and what came out. The
 
 | Rule set | Manager starts | Samples | Matched | FP | FN |
 |---|---|---|---|---|---|
+| Stock Wazuh 4.9.0 only | yes | 19 | 12 (benign only) | 0 | 7: no alert of any rule, stock or custom, at the default alert level on any sample |
 | Before v0.1 | no: `analysisd` CRITICAL 1220, syntax error on `win.eventdata.image` in rule 100202 | 19 | 0 | n.a. | 7 (no rule ever ran) |
 | v0.1 | yes | 19 (7 positive, 12 benign) | 19 | 0 | 0 |
 
 Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creation) 2/2 positive, 3/3 benign. PHL-D-003 (badge cloning, three correlation rules on access-control events) 3/3 positive, 7/7 benign. PHL-D-011 (rogue single-board computer through DHCP lease OUIs) 2/2 positive, 2/2 benign. The same check runs on every push as the CI `detections` job.
 
-These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
+The stock baseline is the one that matters to a defender: out of the box, Wazuh raises nothing on a keystroke-injection process chain, a cloned-badge pattern or a single-board computer joining the LAN. These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
 
 ### Functional and coverage
 

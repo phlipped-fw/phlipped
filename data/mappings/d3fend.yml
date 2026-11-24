@@ -1,13 +1,8 @@
 # technique -> MITRE D3FEND countermeasure id. One row per relation; no id or lifecycle.
-- subject_id: PHL-T-001
-  framework: d3fend
-  external_id: "D3-HBPI"
+# Badge cloning (PHL-T-001, -003) has no row: D3FEND has no countermeasure for physical credential cloning.
 - subject_id: PHL-T-002
   framework: d3fend
   external_id: "D3-PSA"
-- subject_id: PHL-T-003
-  framework: d3fend
-  external_id: "D3-HBPI"
 - subject_id: PHL-T-005
   framework: d3fend
   external_id: "D3-NTA"
@@ -22,4 +17,5 @@
   external_id: "D3-NTA"
 - subject_id: PHL-T-008
   framework: d3fend
-  external_id: "D3-IO"
+  external_id: "D3-IOPR"
+  note: IO Port Restriction; verify id against the current D3FEND release

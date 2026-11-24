@@ -35,9 +35,10 @@ def test_matrix_has_a_row_per_subject():
     graph, errs = build()
     assert errs == []
     matrix = build_matrix(graph)
-    assert "PHL-T-003" in matrix and "attack" in matrix["PHL-T-003"]
-    assert matrix["PHL-T-003"]["attack"] == ["T1556", "T1078"]
-    assert matrix["PHL-T-003"]["d3fend"] == ["D3-HBPI"]
+    assert matrix["PHL-T-005"]["attack"] == ["T1200", "T1557.001", "T1187"]
+    assert matrix["PHL-T-005"]["d3fend"] == ["D3-NTA", "D3-ITF"]
+    # layer 0 badge cloning has no attack or d3fend row on purpose, only its mitigations map to compliance
+    assert "attack" not in matrix.get("PHL-T-003", {})
 
 
 def test_matrix_groups_by_subject_then_framework():
@@ -58,7 +59,7 @@ def test_real_data_has_expected_relation_counts():
     by_fw = {}
     for m in graph["mappings"]:
         by_fw[m["framework"]] = by_fw.get(m["framework"], 0) + 1
-    assert by_fw == {"attack": 21, "d3fend": 8, "nist-csf": 25, "iso27001": 33, "nis2": 20}
+    assert by_fw == {"attack": 13, "d3fend": 6, "nist-csf": 25, "iso27001": 33, "nis2": 20}
     keys = [(m["subject_id"], m["framework"], m["external_id"]) for m in graph["mappings"]]
     assert len(keys) == len(set(keys))
 
@@ -106,7 +107,7 @@ def test_mapping_file_must_be_a_list():
 def test_load_mappings_flattens_every_file():
     rows, errs = load_mappings()
     assert errs == []
-    assert len(rows) == 107
+    assert len(rows) == 97
 
 
 def test_mapping_ids_must_match_their_framework_format():
