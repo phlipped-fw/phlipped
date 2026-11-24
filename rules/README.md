@@ -17,3 +17,7 @@ after the stock `0xxx` ruleset or its `if_sid` parents do not exist yet.
 ## License
 
 MIT.
+
+## Privacy
+
+PHL-D-003 correlates badge reads per card UID, and in production each UID belongs to an employee. Running it means processing personal data about where people go and when. Under the GDPR that needs a lawful basis (usually legitimate interest, Art. 6(1)(f), documented in a balancing test), very likely a data protection impact assessment (Art. 35) because it's systematic monitoring of staff, a retention limit on the access-control events, and telling staff the monitoring exists. Workplace monitoring may also need to go through the works council or follow the national labour rules. The lab samples use made-up UIDs and no real people.
