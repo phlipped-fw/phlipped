@@ -2,6 +2,7 @@
 id: PHL-T-010
 name: Vehicle key fob relay attack (signal amplification)
 category: sub-ghz
+entry_layer: 0
 prerequisites:
   physical_access: rf-range
   time_seconds: 30

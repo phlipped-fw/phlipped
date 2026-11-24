@@ -2,6 +2,7 @@
 id: PHL-T-003
 name: MIFARE Classic key recovery and cloning
 category: rfid-nfc
+entry_layer: 0
 prerequisites:
   physical_access: proximity
   time_seconds: 30

@@ -96,3 +96,19 @@ def test_non_string_id_is_a_clean_error_not_a_typeerror():
     errs = check_superseded(objs)
     assert any("a.md" in e and "id must be a string" in e for e in errs)
     assert any("PHL-T-002" in e and "superseded_by must be a string" in e for e in errs)
+
+
+def test_every_technique_has_an_entry_layer_and_the_schema_rejects_others():
+    import json
+    import jsonschema
+    from build.build import ROOT, build
+    graph, _ = build()
+    assert {t["entry_layer"] for t in graph["technique"]} <= {0, 1}
+    schema = json.loads((ROOT / "schema/technique.schema.json").read_text())
+    assert "entry_layer" in schema["required"]
+    try:
+        jsonschema.validate(2, schema["properties"]["entry_layer"])
+    except jsonschema.ValidationError:
+        pass
+    else:
+        raise AssertionError("entry_layer 2 should be rejected")

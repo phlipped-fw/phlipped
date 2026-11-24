@@ -2,6 +2,7 @@
 id: PHL-T-007
 name: Evil twin rogue AP with captive portal credential harvest
 category: rogue-ap
+entry_layer: 1
 prerequisites:
   physical_access: rf-range
   time_seconds: 300

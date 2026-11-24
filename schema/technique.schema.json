@@ -4,38 +4,143 @@
   "title": "PHLIPPED Technique",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "category", "prerequisites", "tactics", "severity", "status", "version", "added", "modified"],
+  "required": [
+    "id",
+    "name",
+    "category",
+    "entry_layer",
+    "prerequisites",
+    "tactics",
+    "severity",
+    "status",
+    "version",
+    "added",
+    "modified"
+  ],
   "properties": {
-    "id": { "type": "string", "pattern": "^PHL-T-[0-9]{3}$" },
-    "name": { "type": "string" },
+    "id": {
+      "type": "string",
+      "pattern": "^PHL-T-[0-9]{3}$"
+    },
+    "name": {
+      "type": "string"
+    },
     "category": {
       "type": "string",
-      "enum": ["rfid-nfc", "sub-ghz", "hid-injection", "drop-device", "rogue-ap", "ir", "ibutton", "usb-exfil"]
+      "enum": [
+        "rfid-nfc",
+        "sub-ghz",
+        "hid-injection",
+        "drop-device",
+        "rogue-ap",
+        "ir",
+        "ibutton",
+        "usb-exfil"
+      ]
+    },
+    "entry_layer": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ],
+      "description": "Where the attack enters the organisation: 0 = radio and physical credentials (no contact with the network or a host), 1 = physical link (USB port, wall port, a device planted on site). Added after the systematic review, which organised the literature this way."
     },
     "prerequisites": {
       "type": "object",
-      "required": ["physical_access", "time_seconds", "hardware", "skill_level"],
+      "required": [
+        "physical_access",
+        "time_seconds",
+        "hardware",
+        "skill_level"
+      ],
       "properties": {
-        "physical_access": { "type": "string", "enum": ["touch", "proximity", "line-of-sight", "rf-range"] },
-        "time_seconds": { "type": "integer", "minimum": 0 },
-        "hardware": { "type": "array", "items": { "type": "string" } },
-        "skill_level": { "type": "integer", "minimum": 1, "maximum": 5 }
+        "physical_access": {
+          "type": "string",
+          "enum": [
+            "touch",
+            "proximity",
+            "line-of-sight",
+            "rf-range"
+          ]
+        },
+        "time_seconds": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hardware": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skill_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        }
       }
     },
-    "tactics": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "data_sources": { "type": "array", "items": { "type": "string" } },
-    "observables": { "type": "array", "items": { "type": "string" } },
-    "known_tools": { "type": "array", "items": { "type": "string" } },
-    "severity": { "type": "number", "minimum": 0, "maximum": 10 },
-    "status": { "type": "string", "enum": ["draft", "experimental", "stable", "deprecated"] },
-    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-    "added": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-    "modified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "tactics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "observables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_tools": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "severity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "experimental",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "added": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "modified": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
     "deprecated": {
       "type": "object",
       "properties": {
-        "superseded_by": { "type": "string" },
-        "reason": { "type": "string" }
+        "superseded_by": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
       }
     }
   }

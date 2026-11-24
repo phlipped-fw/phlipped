@@ -2,6 +2,7 @@
 id: PHL-T-009
 name: WPA handshake capture and offline cracking (pwnagotchi, opportunistic)
 category: rogue-ap
+entry_layer: 0
 prerequisites:
   physical_access: rf-range
   time_seconds: 1200

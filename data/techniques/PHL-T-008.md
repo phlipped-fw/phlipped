@@ -2,6 +2,7 @@
 id: PHL-T-008
 name: USB mass-storage exfiltration from kiosks and unattended endpoints
 category: usb-exfil
+entry_layer: 1
 prerequisites:
   physical_access: touch
   time_seconds: 60

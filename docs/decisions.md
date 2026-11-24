@@ -172,6 +172,31 @@ a formal scale later is a documentation change plus a re-score, not a restructur
 
 Date: 2026-10-27.
 
+## D11. Every technique records its entry layer
+
+**Date:** 2026-11-24. **Status:** accepted.
+
+The systematic review sorted the literature by where an attack enters the organisation. At layer 0 it enters through radio and physical credentials: badge cloning, relay, sub-GHz replay, keyless entry. At layer 1 it enters through a physical link: USB and HID, malicious cables, network implants, access points planted on site. Detection sources change completely between the two. Layer 0 shows up in access-control and radio telemetry, layer 1 in host, DHCP and NAC telemetry. So `entry_layer` (0 or 1) is now a required technique field, and the site shows it.
+
+**Alternative considered:** deriving the layer from `category`. Rejected, because a category like `rogue-ap` can be passive radio capture (layer 0) or a device planted on the LAN (layer 1). The layer is a judgment about the technique, not a property of the category.
+
+**Cost to reverse:** low. One schema field, ten data edits.
+
+## Alternatives considered, D1 to D10
+
+| # | Alternative | Why it was rejected |
+|---|---|---|
+| D1 | Content as prose, or inside the site generator | A framework people cite and audit needs stable ids and one source of truth. |
+| D2 | Wait for the review before building anything, or fix the content now | The structure can be fixed without the review. The content can't. |
+| D3 | Separate rule files only (the old `rules/sigma/` tree) | One object, one source of truth. In practice the validated Wazuh rules still live beside `logic`, and generating one from the other is open. |
+| D4 | Our own cost and effort estimates with a caveat | An invented number shouldn't go into academic review. |
+| D5 | `mitre_attack` / `mitre_d3fend` fields inside each technique | Compliance translation is the contribution, so it has to be an artefact an auditor can consume on its own. |
+| D6 | Versioning the built `phlipped.json` | A versioned derived file drifts from its source. |
+| D7 | Permissive schemas | Silent acceptance is how data rots. |
+| D8 | PSPS weights derived from the severity of the probed techniques | That would invent a metric before its inputs are validated, which D4 rules out. |
+| D9 | No tactic axis until the review, or reuse ATT&CK's tactics | A matrix needs columns, and ATT&CK puts these attacks into a single technique (T1200) with no pre-network phases. |
+| D10 | CVSS or another normalised severity scale | CVSS scores vulnerabilities, not attack techniques, and a cited value doesn't exist yet. |
+
 ## Open modelling question: the telemetry mismatch
 
 PHLIPPED claims as a novelty that close-access attacks are poorly covered by

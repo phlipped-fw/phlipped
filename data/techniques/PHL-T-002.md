@@ -2,6 +2,7 @@
 id: PHL-T-002
 name: HID injection via BadUSB
 category: hid-injection
+entry_layer: 1
 prerequisites:
   physical_access: touch
   time_seconds: 3

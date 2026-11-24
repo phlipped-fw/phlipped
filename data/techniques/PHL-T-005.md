@@ -2,6 +2,7 @@
 id: PHL-T-005
 name: Drop device on corporate LAN (Responder / mitm6 / ntlmrelayx)
 category: drop-device
+entry_layer: 1
 prerequisites:
   physical_access: touch
   time_seconds: 30

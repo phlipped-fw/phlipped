@@ -2,6 +2,7 @@
 id: PHL-T-001
 name: HID Prox 125 kHz cloning
 category: rfid-nfc
+entry_layer: 0
 prerequisites:
   physical_access: proximity
   time_seconds: 5

@@ -45,7 +45,9 @@ def _strip_leading_h1(body):
 
 def technique_page(t, matrix):
     prereq = t.get("prerequisites", {})
+    layer = {0: "0 (radio, physical credentials)", 1: "1 (physical link)"}.get(t.get("entry_layer"))
     rows = [("Category", t.get("category")),
+            ("Entry layer", layer),
             ("Severity", f"{t['severity']:.1f} / 10" if t.get("severity") is not None else None),
             ("Physical access", prereq.get("physical_access")),
             ("Time", f"{prereq['time_seconds']} s" if prereq.get("time_seconds") is not None else None),

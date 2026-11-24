@@ -2,6 +2,7 @@
 id: PHL-T-004
 name: Sub-GHz fixed-code replay (garage doors, gates, simple remotes)
 category: sub-ghz
+entry_layer: 0
 prerequisites:
   physical_access: rf-range
   time_seconds: 10
