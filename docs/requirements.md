@@ -8,7 +8,7 @@ The requirements come from two places: the gaps found in the literature review (
 
 | ID | Requirement | Acceptance criterion | Checked by |
 |---|---|---|---|
-| FR1 | The catalog describes each attack as a technique with tactics, prerequisites, observables and data sources. | Every technique validates against `schema/technique.schema.json`, and every referenced tactic and data source exists. | `python -m build.build` (CI `test` job), `build/tests/test_resolve.py` |
+| FR1 | The catalogue describes each attack as a technique with tactics, prerequisites, observables and data sources. | Every technique validates against `schema/technique.schema.json`, and every referenced tactic and data source exists. | `python -m build.build` (CI `test` job), `build/tests/test_resolve.py` |
 | FR2 | Every cross-reference between objects resolves. | A detection or mitigation pointing at a missing technique fails the build with a message naming the file. | `build/tests/test_resolve.py` |
 | FR3 | Techniques and mitigations map to external frameworks (ATT&CK, D3FEND, NIST CSF 2.0, ISO/IEC 27001, NIS2, CIS). | Mappings are separate relation objects with a framework and an external id, and an unknown framework is rejected. | `build/tests/test_mappings.py` |
 | FR4 | Detections ship as working rules, not prose. | Each detection with a Wazuh rule fires on its positive samples and stays silent on its benign samples, in a real Wazuh manager. | `lab/validate.py` (CI `detections` job) |

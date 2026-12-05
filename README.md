@@ -3,7 +3,7 @@
 ![ci](https://github.com/phlipped-fw/phlipped/actions/workflows/ci.yml/badge.svg)
 
 A defensive framework for physical electronic attacks: badge cloning, keystroke
-injection, drop devices and rogue radios. PHLIPPED catalogs the threats, scores how
+injection, drop devices and rogue radios. PHLIPPED catalogues the threats, scores how
 exposed an organisation is, and maps each threat to a detection, a mitigation, and
 the compliance frameworks that require it.
 
@@ -48,15 +48,16 @@ phlipped-assess report --in assessment.json --out report.html
 
 ## Status
 
-Alpha. The data layer is complete: ten techniques, a provisional tactic axis, eight
-data sources, three detections, eighteen mitigations, six assessment items, and
-twenty-nine MITRE mappings, all validated by the build and covered by tests. The
-taxonomy is provisional and is refined by a systematic literature review. The
+Version 0.2.0. Ten techniques, a provisional tactic axis, eight data sources, three
+detections, eighteen mitigations, six assessment items and 97 mappings (ATT&CK and
+D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and NIS2 per mitigation), all
+validated by the build and covered by tests. The tactic axis stays provisional: the
+systematic literature review found no defensive taxonomy to replace it. The
 documentation site is built with Material for MkDocs from `phlipped.json` and
 deploys through Cloudflare Pages (see `DEPLOY.md`). The three detections have Wazuh
 rules that `lab/validate.py` checks against synthetic attack and benign events in a
 real Wazuh manager, in CI. Detection coverage for the other seven techniques and
-tuning on production telemetry are roadmap.
+tuning on production telemetry are future work.
 
 ## License
 

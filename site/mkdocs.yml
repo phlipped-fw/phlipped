@@ -67,7 +67,7 @@ nav:
       - Introduction: start/introduction.md
       - Scope: start/scope.md
       - Architecture: start/architecture.md
-  - Catalog: techniques/
+  - Catalogue: techniques/
   - Detections: detections/
   - Mitigations: mitigations/
   - Matrix: matrix.md

@@ -1,15 +1,15 @@
 # Architecture
 
-PHLIPPED has five parts that depend on each other.
+PHLIPPED has five parts that depend on each other: a technique catalogue, a posture assessment, detection rules, a hardening guide and a reference implementation.
 
-The threat catalog is a hierarchical taxonomy of physical electronic attacks. Each entry has a unique identifier, prerequisites (physical access, time, hardware, skill level from 1 to 5), a MITRE ATT&CK mapping, observable indicators, known tools and a baseline severity. Browse it in the [catalog](../techniques/index.md).
+The technique catalogue groups physical electronic attacks under a provisional axis of five tactics and records where each one enters the organisation: layer 0 (radio and physical credentials) or layer 1 (the physical link). Each entry has a unique identifier, prerequisites (physical access, time, hardware, skill level from 1 to 5), a MITRE ATT&CK mapping, observable indicators, known tools and a baseline severity. Browse it in the [catalogue](../techniques/index.md).
 
-The assessment methodology is an auditable checklist that produces the Physical Security Posture Score (PSPS), from 0 to 100. It is described on the [assessment](../assessment.md) page.
+The posture assessment is an auditable checklist that produces the Physical Security Posture Score (PSPS), from 0 to 100. It is described on the [assessment](../assessment.md) page.
 
-The detection layer holds Wazuh and Sigma rules, one set per threat: a typing-rate rule for HID injection, a duplicate-SSID rule for rogue access points, a rule for a drop-device MAC prefix appearing on a non-IT VLAN. They are listed under [detections](../detections/index.md).
+The detection rules run over the organisation's own telemetry. Each detection keeps its logic in the object, and the Wazuh rules in `rules/` let it fire on a real manager. There are three: a shell launched from the Run dialog with a payload command line for HID injection (PHL-D-002), access control correlation for cloned MIFARE badges (PHL-D-003) and a drop-device MAC prefix on a non-IT VLAN (PHL-D-011). They are listed under [detections](../detections/index.md). No rule yet covers layer 0 over radio.
 
-The hardening playbook gives prevent, detect and respond measures per threat, each with an approximate cost in euros and an effort in hours. See [hardening](../hardening.md).
+The hardening guide gives prevention and response measures per threat as mitigations; detection is the job of the rules. Cost and effort are recorded only where a sourced value exists. See [hardening](../hardening.md).
 
-The reference implementation is the `phlipped-assess` command together with a docker-compose lab and a validation report that compares a baseline environment with a hardened one. The assessment command exists today; the lab and the report are roadmap items.
+The reference implementation is the `phlipped-assess` command and the detection lab: `lab/validate.py` replays positive and benign samples through a disposable Wazuh manager and fails if any rule misses an attack or fires on benign activity. The results are on the [evaluation](../evaluation.md) page.
 
 All five read from the same source. Per-object files under `data/` are compiled by a build step into a single `phlipped.json`, and the site, the assessment command and the tests consume that file. The [data model](../data-model.md) describes the objects and the [decisions](../decisions.md) record why they look the way they do.

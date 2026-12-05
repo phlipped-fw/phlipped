@@ -9,16 +9,23 @@ walked in.
 
 ## Parts and status
 
-The framework is made of five parts: a threat catalog, an assessment method, a
-detection layer, a hardening playbook and a reference implementation. The
+The framework is made of five parts: a threat catalogue, an assessment method, a
+detection layer, a hardening guide and a reference implementation. The
 [architecture](start/architecture.md) page describes each one and how they
 connect.
 
-PHLIPPED is in an early alpha. The catalog, the assessment command, the detection rules
-as authored files and one fully worked thread (badge cloning) are in place, and
-the site rebuilds from the data on every change. Full detection coverage across
-the catalog, validation of the rules against live telemetry and the lab that
-does it are on the roadmap, not in this release.
+This is version 0.2.0. In place: ten techniques under five provisional tactics,
+eight data sources, three detections, eighteen mitigations, six assessment items
+and 97 mappings (ATT&CK and D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and
+NIS2 per mitigation), a worked thread on badge cloning, and a lab in which all
+three rules fire on their attack samples and stay quiet on the benign ones. The
+HID injection rule was also tested on real hardware.
+
+Future work: detections for the other seven techniques, above all a layer 0 rule
+over radio; field validation of each rule on a week of consented real traffic;
+independent review of the mappings; PSPS weights derived from technique severity
+and mapped controls instead of set by hand; and Sigma ports generated from each
+detection's logic.
 
 ## How the pieces fit
 
@@ -30,7 +37,7 @@ indicators  ->  detection rules (how you catch it)
 ```
 
 Start with the [worked thread](worked-thread.md) to see the whole loop on one
-attack, then browse the [catalog](techniques/index.md).
+attack, then browse the [catalogue](techniques/index.md).
 
 ## Licence
 

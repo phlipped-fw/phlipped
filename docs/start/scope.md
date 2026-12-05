@@ -19,4 +19,4 @@ PHLIPPED covers attacks where the attacker is physically present, or has physica
 - State-level threats such as TEMPEST and deep RF emanation analysis.
 
 !!! note "Why the line sits here"
-    A narrower scope keeps every catalog entry testable and every claim defensible with a small team and a fixed amount of time. Anything on the out-of-scope list could become a later extension, but none of it is attempted in this release.
+    A narrower scope keeps every catalogue entry testable and every claim defensible with a small team and a fixed amount of time. Anything on the out-of-scope list could become a later extension, but none of it is attempted in this release.

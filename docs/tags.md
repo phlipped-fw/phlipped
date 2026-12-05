@@ -1,5 +1,5 @@
 # Tags
 
-Catalog entries grouped by attack category.
+Catalogue entries grouped by attack category.
 
 <!-- material/tags -->

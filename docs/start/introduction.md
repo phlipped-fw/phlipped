@@ -6,10 +6,12 @@ The frameworks most organisations already use (NIST CSF 2.0, ISO 27001, CIS Cont
 
 ## What it produces
 
-- An open threat catalog, held as one validated dataset.
-- A Python assessment command, `phlipped-assess`, that scores posture from 0 to 100.
-- Detection rules in Sigma and Wazuh formats.
-- A hardening playbook that costs each mitigation in euros and hours.
-- A whitepaper and conference talk.
+Five parts, all built from one validated dataset:
 
-The catalog, the assessment command and the detection rules exist in this release in alpha form; the hardening playbook is partly in place as mitigations, and the whitepaper and talk are still to come. The [about page](../about.md) gives the exact state. For what the framework does and does not cover, read the [scope](scope.md); for how the pieces connect, the [architecture](architecture.md).
+- A technique catalogue, with the entry layer, prerequisites, observables and data sources of each attack.
+- A posture assessment that produces the Physical Security Posture Score (PSPS), from 0 to 100.
+- Detection rules over the organisation's own telemetry, with the logic kept in each detection and Wazuh rules for a real manager.
+- A hardening guide of prevention and response measures, with cost and effort where a sourced value exists.
+- A reference implementation: the `phlipped-assess` command and a detection lab that checks every rule against a real Wazuh manager.
+
+The [about page](../about.md) gives the exact state. For what the framework does and does not cover, read the [scope](scope.md); for how the pieces connect, the [architecture](architecture.md).

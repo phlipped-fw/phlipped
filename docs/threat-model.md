@@ -1,6 +1,6 @@
 # Threat model
 
-A STRIDE model of PHLIPPED itself (Shostack, 2014), covering the repo, the build, the website, the assessment CLI and the detection rules. It doesn't model the attacks PHLIPPED catalogues; the catalog covers those. The question here is how someone could misuse or damage the framework, and what stops them.
+A STRIDE model of PHLIPPED itself (Shostack, 2014), covering the repo, the build, the website, the assessment CLI and the detection rules. It doesn't model the attacks PHLIPPED catalogues; the catalogue covers those. The question here is how someone could misuse or damage the framework, and what stops them.
 
 ## What we're protecting
 
@@ -40,7 +40,7 @@ There are four trust boundaries:
 | T5 | Tampering | A tampered `assessment.json` claims a score of 100 and the report repeats it. | TB3 | The report recomputes the score from the answers and never trusts the stored value. | fixed in this change |
 | T6 | Tampering | `PSPS-001: "no"` (quoted text) is truthy, so it counts as a yes and inflates the score. | TB3 | Answers must be real booleans, and anything else is refused with a message. | fixed in this change |
 | T7 | Elevation of privilege | A YAML answers file with `!!python/object` tags runs code. | TB3 | Only `yaml.safe_load` and SafeLoader subclasses are used, and a test feeds the CLI such a file. | in place, tested |
-| T8 | Information disclosure | Script injection in the HTML report through `--base-url` or catalog text. | TB3 | The Jinja environment autoescapes, and a test checks that `<script>` is escaped. | fixed in this change |
+| T8 | Information disclosure | Script injection in the HTML report through `--base-url` or catalogue text. | TB3 | The Jinja environment autoescapes, and a test checks that `<script>` is escaped. | fixed in this change |
 | T9 | Information disclosure | `assessment.json` and `report.html` list an organisation's weaknesses in plain files. | TB3 | The CLI is local-only, has no network calls and sends no telemetry. The docs say to treat outputs as confidential. | accepted, documented |
 | T10 | Denial of service | A catastrophic-backtracking regex in a rule stalls the defender's analysisd. | TB4 | Rule patterns are anchored and use bounded alternations, and the validation run against a real manager would hang on a pathological pattern. | partial: no fuzzing of patterns yet |
 | T11 | Denial of service | A detection fires constantly in production, and alert fatigue hides real alerts. | TB4 | Benign samples in `lab/samples/` must stay silent, and each detection lists known false positives. | partial: lab samples are synthetic, not production traffic |

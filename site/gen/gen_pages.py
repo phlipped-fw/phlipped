@@ -137,7 +137,7 @@ def _index(title, intro, items, techniques=False):
 
 
 def catalog_index(techniques):
-    return _index("Technique catalog", "Every catalogued technique, by identifier.",
+    return _index("Technique catalogue", "Every catalogued technique, by identifier.",
                   sorted(techniques, key=lambda x: x["id"]))
 
 

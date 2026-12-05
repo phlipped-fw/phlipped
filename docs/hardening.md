@@ -1,6 +1,6 @@
 # Hardening
 
-The hardening playbook organises the response to each threat as prevent, detect and respond. Where a measure has a known approximate cost in euros and effort in hours, it records them, so a small organisation can rank the work against a real budget. Not every measure has those figures yet.
+The hardening guide organises the response to each threat as prevent, detect and respond. Where a measure has a known approximate cost in euros and effort in hours, it records them, so a small organisation can rank the work against a real budget. Not every measure has those figures yet.
 
 The three phases live in two places in the data. Prevent and respond measures are mitigations, each recording its phase, the techniques it addresses and a short description, plus a cost and an effort where known; browse them in the [mitigations](mitigations/index.md) section. Detection is the job of the rules in the [detections](detections/index.md) section, which is why a mitigation's phase is either prevent or respond.
 
