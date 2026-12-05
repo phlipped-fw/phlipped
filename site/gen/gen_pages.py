@@ -125,9 +125,14 @@ def mappings_table(matrix):
     return "\n".join(out) + "\n"
 
 
-def _index(title, intro, items):
-    out = [f"# {title}", "", intro, "", "| ID | Name |", "|---|---|"]
-    out += [f"| [{i['id']}]({i['id']}.md) | {_cell(i['name'])} |" for i in items]
+def _index(title, intro, items, techniques=False):
+    if not techniques:
+        out = [f"# {title}", "", intro, "", "| ID | Name |", "|---|---|"]
+        out += [f"| [{i['id']}]({i['id']}.md) | {_cell(i['name'])} |" for i in items]
+        return "\n".join(out) + "\n"
+    out = [f"# {title}", "", intro, "", "| ID | Name | Techniques |", "|---|---|---|"]
+    out += [f"| [{i['id']}]({i['id']}.md) | {_cell(i['name'])} | "
+            + ", ".join(_tech_link(t, "../") for t in i.get("techniques", [])) + " |" for i in items]
     return "\n".join(out) + "\n"
 
 
@@ -138,12 +143,12 @@ def catalog_index(techniques):
 
 def detection_index(detections):
     return _index("Detections", "Detection rules and the techniques they cover.",
-                  sorted(detections, key=lambda x: x["id"]))
+                  sorted(detections, key=lambda x: x["id"]), techniques=True)
 
 
 def mitigation_index(mitigations):
     return _index("Mitigations", "Countermeasures and the techniques they address.",
-                  sorted(mitigations, key=lambda x: x["id"]))
+                  sorted(mitigations, key=lambda x: x["id"]), techniques=True)
 
 
 def main():

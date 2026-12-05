@@ -1,5 +1,5 @@
 id: PHL-D-002
-name: HID injection typing burst
+name: Keystroke injection payload from the Run dialog
 techniques: [PHL-T-002]
 data_sources: [PHL-DS-07, PHL-DS-08]
 platform: sigma

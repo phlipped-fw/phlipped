@@ -104,3 +104,8 @@ def test_mappings_table_links_by_subject_kind():
 def test_catalog_index_lists_every_technique():
     md = g.catalog_index([T, {**T, "id": "PHL-T-001", "name": "HID"}])
     assert "PHL-T-001" in md and "PHL-T-003" in md and "PHL-T-003.md" in md
+
+
+def test_detection_index_links_covered_techniques():
+    md = g.detection_index([{"id": "PHL-D-002", "name": "X", "techniques": ["PHL-T-002"]}])
+    assert "| Techniques |" in md and "[PHL-T-002](../techniques/PHL-T-002.md)" in md
