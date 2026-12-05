@@ -8,7 +8,7 @@ MkDocs.
 import json
 import pathlib
 
-FRAMEWORK_LABELS = {"attack": "ATT&CK", "d3fend": "D3FEND"}
+FRAMEWORK_LABELS = {"attack": "ATT&CK", "d3fend": "D3FEND", "iso27001": "ISO/IEC 27001", "nis2": "NIS2", "nist-csf": "NIST CSF 2.0"}
 
 
 def _present(value):
