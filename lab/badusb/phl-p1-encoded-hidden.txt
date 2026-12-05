@@ -1,0 +1,7 @@
+REM PHL-D-002 positive 1: hidden, no-profile, encoded PowerShell from the Run dialog
+REM payload only writes a timestamp to %TEMP%\phl.txt
+DELAY 2000
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -enc cwBjACAAJABlAG4AdgA6AFQARQBNAFAAXABwAGgAbAAuAHQAeAB0ACAAKABkAGEAdABlACkA
+ENTER

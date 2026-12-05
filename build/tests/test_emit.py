@@ -12,7 +12,7 @@ def test_phlipped_json_has_every_type_and_version(tmp_path):
                 "mappings", "assessment"):
         assert data[key], key
     assert data["mappings_matrix"]
-    assert data["framework_version"] == b.FRAMEWORK_VERSION == "0.1.0"
+    assert data["framework_version"] == b.FRAMEWORK_VERSION == "0.2.0"
     assert data["generated"].endswith("Z")
 
 

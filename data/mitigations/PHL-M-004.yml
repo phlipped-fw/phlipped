@@ -1,6 +1,6 @@
 id: PHL-M-004
 name: Monitor for rogue and duplicate-SSID access points
-phase: respond
+phase: prevent
 techniques:
 - PHL-T-007
 cost_eur: 100
@@ -10,4 +10,4 @@ description: Deploy a Kismet sensor, or use the APs in wireless IDS mode, to ale
 status: experimental
 version: 0.1.0
 added: 0.1.0
-modified: '2026-10-27'
+modified: '2026-12-02'

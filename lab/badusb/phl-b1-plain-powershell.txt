@@ -1,0 +1,9 @@
+REM PHL-D-002 benign 1: plain PowerShell opened from the Run dialog, then closed
+DELAY 2000
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 2500
+STRING exit
+ENTER

@@ -3,8 +3,16 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
-## Unreleased
+## 0.2.0 (2026-12-05)
 
+Version evaluated in the postgraduate project report.
+
+- Techniques carry a required `entry_layer` (0 radio or credentials, 1 physical link), in the schema, site and tests.
+- Mappings with no support in the review dropped (card cloning to T1556 and D3-HBPI, T1200 on layer 0 and USB storage, D3-IO); T1110.002 added for handshake cracking and D3-IOPR for USB ports.
+- PHL-M-004 moved from respond to prevent, its NIS2 mapping from Art.21(2)(b) to Art.21(2)(e).
+- `lab/validate.py --stock` runs the samples against the stock Wazuh ruleset as the baseline.
+- `lab/badusb/`: the five keystroke injection scripts used for the real-device run of PHL-D-002 (harmless payloads).
+- `docs/worked-thread.md` rewritten for an industrial SME.
 - Assessment CLI refuses answers that are not true or false, refuses non-mapping answer files, recomputes the score in `report` instead of trusting the stored value, and autoescapes the HTML report (found by a pen test of the tool, see `docs/evaluation.md`).
 - Site sends security headers through `docs/_headers` (CSP, frame denial, permissions policy, COOP/CORP).
 - CI token is read-only.

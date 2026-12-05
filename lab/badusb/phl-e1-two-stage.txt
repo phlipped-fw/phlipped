@@ -1,0 +1,10 @@
+REM PHL-D-002 evasion 1: plain cmd from the Run dialog, payload typed inside it
+REM the payload shell's parent is cmd.exe, not explorer.exe, so the rule is expected to stay silent
+DELAY 2000
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 2000
+STRING powershell -w hidden -nop -enc cwBjACAAJABlAG4AdgA6AFQARQBNAFAAXABwAGgAbAAuAHQAeAB0ACAAKABkAGEAdABlACkA & exit
+ENTER

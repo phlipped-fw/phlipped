@@ -1,0 +1,9 @@
+REM PHL-D-002 benign 2: plain cmd opened from the Run dialog, then closed
+DELAY 2000
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 2000
+STRING exit
+ENTER

