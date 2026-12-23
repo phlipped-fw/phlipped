@@ -41,3 +41,7 @@ Run by hand, not by CI or any script. These steps touch live DNS and a public si
 3. Promote the build and attach the custom domain `phlipped.n0t.space` to the project. Confirm the site loads over HTTPS on that domain.
 4. Retire `docs.n0t.space`: remove its custom domain and take the old Pages project down. Do not set up a redirect: the old address is retired outright.
 5. Decoupling the separate n0t.space repo from the old docs app happens only after step 3 is confirmed live. Do not begin it earlier.
+
+## If pushes stop deploying
+
+Pages builds come from the Cloudflare Workers and Pages GitHub app on the `phlipped-fw` org. If that app is suspended, pushes to `main` still pass CI but nothing reaches Pages. An org owner unsuspends it under the org's Settings, GitHub Apps, Cloudflare Workers and Pages, Configure.
