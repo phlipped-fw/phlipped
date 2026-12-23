@@ -1,0 +1,16 @@
+/* the site name does one flip on load and again on hover */
+.md-header__topic:first-child .md-ellipsis {
+  display: inline-block;
+  transform-origin: 50% 55%;
+  animation: phl-flip 1.1s cubic-bezier(.65, 0, .35, 1) .4s 1;
+}
+.md-header__title:hover .md-header__topic:first-child .md-ellipsis {
+  animation: phl-flip-hover 1.1s cubic-bezier(.65, 0, .35, 1) 1;
+}
+@keyframes phl-flip { from { transform: perspective(400px) rotateX(0); } to { transform: perspective(400px) rotateX(360deg); } }
+@keyframes phl-flip-hover { from { transform: perspective(400px) rotateX(0); } to { transform: perspective(400px) rotateX(360deg); } }
+.md-header__title .md-ellipsis { font-weight: 700; letter-spacing: .06em; }
+@media (prefers-reduced-motion: reduce) {
+  .md-header__topic:first-child .md-ellipsis,
+  .md-header__title:hover .md-header__topic:first-child .md-ellipsis { animation: none; }
+}

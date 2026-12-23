@@ -6,7 +6,7 @@ The name expands to Physical Layered Intrusion Prevention, Protection and Evalua
 
 <div class="grid cards" markdown>
 
-- Read the [introduction](start/introduction.md), then follow the [worked thread](worked-thread.md), which takes one badge-cloning attack from threat to fix.
+- Read the [introduction](start/introduction.md) and the [research](start/research.md) behind it, then follow the [worked thread](worked-thread.md), which takes one badge-cloning attack from threat to fix.
 - Browse the [catalogue](techniques/index.md), the [detections](detections/index.md) and the [mitigations](mitigations/index.md), or the [tactic matrix](matrix.md).
 - See how the [assessment](assessment.md) scores posture and how the [hardening](hardening.md) guide turns gaps into work.
 - Start from the [data model](data-model.md) and the [build guide](building.md).

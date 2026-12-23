@@ -26,6 +26,22 @@ Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creatio
 
 The stock baseline is the one that matters to a defender: out of the box, Wazuh raises nothing on a keystroke-injection process chain, a cloned-badge pattern or a single-board computer joining the LAN. These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
 
+### Real-device run of PHL-D-002
+
+The results above replay synthetic events. On 02/12/2026 the HID injection rule (PHL-D-002, Wazuh rule 100202) was also tested end to end on real hardware: a workstation on an isolated network segment, running Windows 11 IoT Enterprise LTSC 2024 with Sysmon 15 and the Wazuh 4.9.0 agent, attacked by a pocket keystroke injector posing as a USB keyboard. The segment let only the agent's events out to the manager. Five BadUSB scripts, two attacks and three benign cases, ran in one session of about four minutes. The scripts are in [`lab/badusb/`](https://github.com/phlipped-fw/phlipped/tree/main/lab/badusb).
+
+| # | Case | Expected | Observed |
+|---|---|---|---|
+| p1 | Hidden encoded PowerShell from the Run dialog | fires | **fires** |
+| p2 | `DownloadString` cradle to a documentation address (RFC 5737) | fires | **fires** |
+| b1 | Plain PowerShell window from the Run dialog | silent | silent |
+| b2 | Plain cmd window from the Run dialog | silent | silent |
+| e1 | Plain cmd from the Run dialog, then the p1 payload typed inside it | silent (known weakness) | silent |
+
+Both attacks raised the rule at level 10 about half a second after the process started, with the ATT&CK references attached (T1200 for the device, T1059.001 for the shell). The benign cases raised nothing.
+
+The e1 case is the useful one. The same payload that fires in p1 stays silent when it is typed inside a cmd window, because its parent process becomes `cmd.exe` and the rule requires `explorer.exe`. A marker file the payload writes confirms it ran. This is a known gap in the rule as written, now reproduced on real hardware; the fix is a companion rule that walks the parent chain back to `explorer.exe`. One session on one workstation is a small sample: this shows the rule works on a real machine, not its false positive rate in production.
+
 ### Functional and coverage
 
 85 tests pass (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards). Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
