@@ -1,0 +1,15 @@
+{
+  "psps": 59.1,
+  "answers": {
+    "PSPS-001": false,
+    "PSPS-002": true,
+    "PSPS-003": false,
+    "PSPS-004": true,
+    "PSPS-005": true,
+    "PSPS-006": true
+  },
+  "gaps": [
+    "PSPS-001",
+    "PSPS-003"
+  ]
+}

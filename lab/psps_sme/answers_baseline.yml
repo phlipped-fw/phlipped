@@ -1,0 +1,7 @@
+# constructed industrial sme from report section 1.2, not a real organisation
+PSPS-001: false  # 125 kHz and mifare classic cards (stated in the case)
+PSPS-002: false  # shared factory-floor workstations, small it team, no usb lockdown (stated + assumed)
+PSPS-003: false  # little separation between office and production networks (stated)
+PSPS-004: false  # no in-house operations centre, no wireless monitoring (stated)
+PSPS-005: true   # assumed: anti-passback on at the main staff entrance, a stock pacs feature
+PSPS-006: false  # assumed: cameras installed but coverage never walked against blind spots

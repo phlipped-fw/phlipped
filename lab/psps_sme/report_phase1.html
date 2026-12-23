@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHLIPPED posture report</title>
+<style>
+ body{font-family:system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;line-height:1.5}
+ .score{font-size:3rem;font-weight:700}
+ table{border-collapse:collapse;width:100%}
+ th,td{text-align:left;padding:.4rem .6rem;border-bottom:1px solid #ccc;vertical-align:top}
+ .w{text-align:right}
+</style>
+</head>
+<body>
+<h1>Physical Security Posture Score</h1>
+<p class="score">59.1 / 100</p>
+
+<h2>Top gaps (priority order)</h2>
+<table>
+<thead><tr><th>ID</th><th class="w">Weight</th><th>Recommendation</th><th>Probes</th></tr></thead>
+<tbody>
+
+<tr>
+ <td>PSPS-001</td>
+ <td class="w">9</td>
+ <td>Migrate to iCLASS SE / Seos or DESFire EV3 with mutual authentication.</td>
+ <td><a href="/techniques/PHL-T-001.html">PHL-T-001</a></td>
+</tr>
+
+<tr>
+ <td>PSPS-003</td>
+ <td class="w">9</td>
+ <td>Enable 802.1X with MAB fallback on access switches; alert on MAB-only authentications.</td>
+ <td><a href="/techniques/PHL-T-005.html">PHL-T-005</a></td>
+</tr>
+
+</tbody>
+</table>
+
+</body>
+</html>

@@ -40,7 +40,9 @@ The results above replay synthetic events. On 02/12/2026 the HID injection rule 
 
 Both attacks raised the rule at level 10 about half a second after the process started, with the ATT&CK references attached (T1200 for the device, T1059.001 for the shell). The benign cases raised nothing.
 
-Case e1 found a real gap. The payload that fires in p1 stays silent when it is typed inside a cmd window, because its parent process becomes `cmd.exe` and the rule requires `explorer.exe`. A marker file the payload writes confirms it ran. This is a known gap in the rule as written, now reproduced on real hardware; the planned fix is a companion rule that walks the parent chain back to `explorer.exe`. One session on one workstation shows the rule works on a real machine. Its false positive rate in production is still unmeasured.
+Case e1 found a real gap. The payload that fires in p1 stays silent when it is typed inside a cmd window, because its parent process becomes `cmd.exe` and the rule requires `explorer.exe`. A marker file the payload writes confirms it ran. This is a known gap in the rule as written, now reproduced on real hardware; the planned fix is a companion rule that walks the parent chain back to `explorer.exe`. One session on one workstation shows the rule works on a real machine.
+
+The agent stayed connected afterwards. Over the next three weeks (02/12 to 23/12/2026) the workstation sent 4,290 real process creation events, 241 of them PowerShell and 53 cmd, and the PHLIPPED rules raised nothing beyond the two intended positives. The machine was mostly unattended, though: only 18 processes were started from the desktop, and the five shells among them were the test cases. So the rule is quiet on real background activity, but how it treats an administrator opening PowerShell by hand is still unmeasured.
 
 ### Functional and coverage
 

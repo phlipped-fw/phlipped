@@ -1,0 +1,7 @@
+# same sme after a first phase with no hardware replacement: usb hid policy + rogue ap alerts from existing aps
+PSPS-001: false
+PSPS-002: true
+PSPS-003: false
+PSPS-004: true
+PSPS-005: true
+PSPS-006: true   # one walkthrough to check camera coverage

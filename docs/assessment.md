@@ -10,6 +10,22 @@ The weights are set by hand, and each item links to the techniques or mitigation
 
 The checklist is short and grows with the catalogue. The [data model](data-model.md) describes the item fields.
 
+## A worked example
+
+The [worked thread](worked-thread.md) follows an industrial SME, a constructed case and not a real organisation: 125 kHz and MIFARE Classic badges, loading bay gates on sub-GHz remotes, shared factory-floor workstations and a flat network. Its answers, results and HTML reports are in [`lab/psps_sme/`](https://github.com/phlipped-fw/phlipped/tree/main/lab/psps_sme).
+
+| Item | Weight | Today | After a first phase |
+|---|---|---|---|
+| PSPS-001 mutually authenticated badges | 9 | No | No |
+| PSPS-002 USB HID blocked on locked sessions | 8 | No | Yes |
+| PSPS-003 802.1X on reachable sockets | 9 | No | No |
+| PSPS-004 rogue access point monitoring | 7 | No | Yes |
+| PSPS-005 anti-passback (assumed on) | 6 | Yes | Yes |
+| PSPS-006 CCTV checked against blind spots | 5 | No | Yes |
+| **PSPS** | | **13.6** | **59.1** |
+
+The first phase is policy and configuration only, and it moves the score by 45 points while a cloned badge still opens every door and a drop device on a floor socket still reaches the office. The case also shows what the checklist misses: MIFARE Classic key recovery (PHL-T-003) has no item, the gate remotes (PHL-T-004) are only reached through CCTV, and yes or no cannot say "802.1X in the offices but not on the floor". Read the score as a coverage count, never as risk.
+
 ## Running it
 
 The reference implementation is `phlipped-assess`, in `tools/assess` of the [repository](https://github.com/phlipped-fw/phlipped). It reads the items from the built `phlipped.json`.
