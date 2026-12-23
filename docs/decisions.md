@@ -199,7 +199,7 @@ The systematic review sorted the literature by where an attack enters the organi
 
 ## What the review changed
 
-The systematic literature review (see [research](start/research.md)) closed on 24/11/2026, after D1 to D10 were taken. Its effect on each decision:
+The systematic literature review (see [research](start/research.md)) ran from 24/11/2026; full-text screening closed on 25/11 and snowballing on 30/11, after D1 to D10 were taken. The statuses below were re-checked against the closed review:
 
 | # | Status after the review |
 |---|---|
@@ -212,7 +212,7 @@ The systematic literature review (see [research](start/research.md)) closed on 2
 | D8 | Open: the review gives no basis for the PSPS weights. |
 | D9 | Open: the review found no defensive taxonomy across layers 0 and 1, so the axis stays provisional. |
 | D10 | Open. |
-| D11 | Introduced by the review. |
+| D11 | Added during the review, on the entry layers the protocol already used. |
 
 ## Open modelling question: the telemetry mismatch
 

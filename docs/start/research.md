@@ -37,7 +37,7 @@ Prevention is far more common in the literature than response (57 of the 118 stu
 
 ## Limits of the review
 
-One reviewer made the selection, supported by a generative AI tool that proposed decisions with a recorded reason, each reviewed by the reviewer. The 10 % agreement sample was decided by a second, independent instance of the same tool, so the kappa measures the consistency of that assisted process, not agreement between two people. Only IEEE Xplore was searched through its own interface; the other three databases were reached through open indexes. The snowballing closed with 104 of its full texts unread, behind publisher paywalls. The 27 snowballing studies that were read added no defensive taxonomy and no framework mapping, so the gaps are unlikely to close, but a human second reviewer and the unread full texts are future work.
+One reviewer made the selection, supported by a generative AI tool that proposed decisions with a recorded reason, each reviewed by the reviewer. The 10 % agreement sample was decided by a second, independent instance of the same tool, so the kappa measures the consistency of that assisted process, not agreement between two people. The search strings name ATT&CK and D3FEND but not NIST CSF, ISO/IEC 27001 or NIS2, so the mapping gap is checked in the included studies, not in the literature at large. Only IEEE Xplore was searched through its own interface; the other three databases were reached through open indexes. The snowballing closed with 104 of its full texts unread, behind publisher paywalls. The 27 snowballing studies that were read added no defensive taxonomy and no framework mapping, so the gaps are unlikely to close, but a human second reviewer and the unread full texts are future work.
 
 ## Reference
 
