@@ -80,7 +80,7 @@ Why: the compliance translation layer is one of the framework's two novelty clai
 Modelling it as data, with a single source of truth and a generated matrix, makes it
 an artifact an auditor can consume rather than prose a reader has to trust. The
 `framework` field already allows `nist-csf`, `iso27001`, `nis2`, and `cis`, which the
-review will populate.
+review will populate. (Done after the review for all but CIS; see below.)
 
 Cost if wrong: low. The relations are separate files; changing their shape does not
 touch the techniques.
@@ -196,6 +196,23 @@ The systematic review sorted the literature by where an attack enters the organi
 | D8 | PSPS weights derived from the severity of the probed techniques | That would invent a metric before its inputs are validated, which D4 rules out. |
 | D9 | No tactic axis until the review, or reuse ATT&CK's tactics | A matrix needs columns, and ATT&CK puts these attacks into a single technique (T1200) with no pre-network phases. |
 | D10 | CVSS or another normalised severity scale | CVSS scores vulnerabilities, not attack techniques, and a cited value doesn't exist yet. |
+
+## What the review changed
+
+The systematic literature review (see [research](start/research.md)) closed on 24/11/2026, after D1 to D10 were taken. Its effect on each decision:
+
+| # | Status after the review |
+|---|---|
+| D1 | Not tested: the review compares no data formats. The precedents for the form are ATT&CK and D3FEND. |
+| D2 | Confirmed: the review changed content and fields (D11), not the structure. |
+| D3 | Changed in practice: validated Wazuh rules in `rules/wazuh/` sit alongside `logic`; generating one from the other is still open. |
+| D4 | Confirmed: no included study reports the cost of a countermeasure in operation. |
+| D5 | Confirmed by the mapping gap: the NIST CSF 2.0, ISO/IEC 27001 and NIS2 mappings were added after the review, and the ATT&CK and D3FEND ones corrected. |
+| D6, D7 | Neutral, engineering decisions. |
+| D8 | Open: the review gives no basis for the PSPS weights. |
+| D9 | Open: the review found no defensive taxonomy across layers 0 and 1, so the axis stays provisional. |
+| D10 | Open. |
+| D11 | Introduced by the review. |
 
 ## Open modelling question: the telemetry mismatch
 

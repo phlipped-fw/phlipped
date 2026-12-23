@@ -2,7 +2,7 @@
 
 PHLIPPED is the defender's answer to the physical electronic attacks that cheap pocket hardware like the Flipper Zero has made routine: badge cloning, keystroke injection, drop devices and rogue radios.
 
-The name expands to Physical Layered Intrusion Prevention, Protection and Evaluation Defense. It covers attacks that enter the organisation through layer 0 (radio and physical credentials) and layer 1 (the physical link), and is organised as purple team work: each technique records the attacker's side and the defender's side in three phases, prevent, detect and respond. Techniques map to MITRE ATT&CK and MITRE D3FEND, and mitigations to NIST CSF 2.0, ISO/IEC 27001:2022 Annex A and NIS2 Article 21(2).
+The name expands to Physical Layered Intrusion Prevention, Protection and Evaluation Defense. It covers attacks that enter the organisation through layer 0 (radio and physical credentials) and layer 1 (the physical link), and is organised as purple team work: each technique records the attacker's side and the defender's side in three phases, prevent, detect and respond. Techniques map to MITRE ATT&CK and MITRE D3FEND where an entry exists, and mitigations to NIST CSF 2.0, ISO/IEC 27001:2022 Annex A and NIS2 Article 21(2).
 
 <div class="grid cards" markdown>
 

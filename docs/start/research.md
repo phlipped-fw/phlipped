@@ -1,6 +1,6 @@
 # Research
 
-PHLIPPED rests on a systematic literature review, run with the Kitchenham and Charters (2007) method, which asked what the literature already offers a defender against physical electronic proximity attacks. The framework is built to fill the gaps it found.
+PHLIPPED is backed by a systematic literature review, run with the Kitchenham and Charters (2007) method, that asked what the literature already offers a defender against physical electronic proximity attacks. An exploratory alpha came first and bounded the domain; the review then confirmed, changed or left open each of its decisions, as the [decisions](../decisions.md
 
 ## The questions
 
@@ -22,7 +22,7 @@ PHLIPPED rests on a systematic literature review, run with the Kitchenham and Ch
 | Quality score | mean 4.01 out of 5; studies below 2.5 excluded |
 | Agreement on a 10 % sample | 95.2 %, Cohen's kappa 0.90 |
 
-The studies fall into four families: USB and HID devices, malicious cables and implants; rogue access points and hostile radio devices; sub-GHz, rolling codes and keyless entry; and RFID, NFC and physical access control. Sorting them by where the attack enters the organisation gives the two layers PHLIPPED uses: layer 0 is radio and physical credentials, layer 1 is the physical link.
+The studies fall into four families: USB and HID devices, malicious cables and implants; rogue access points and hostile radio devices; sub-GHz, rolling codes and keyless entry; and RFID, NFC and physical access control. The protocol organised the search by where the attack enters the organisation, and PHLIPPED keeps the same two layers: layer 0 is radio and physical credentials, layer 1 is the physical link.
 
 ## What it found, and how PHLIPPED answers
 
@@ -30,14 +30,14 @@ The studies fall into four families: USB and HID devices, malicious cables and i
 |---|---|---|
 | No defensive taxonomy across layers 0 and 1 | Attacks are demonstrated one class at a time. The only general taxonomy takes the attacker's side, and MITRE ATT&CK reaches this space only through T1200 (Hardware Additions). | A [technique catalogue](../techniques/index.md) with stable identifiers, entry layer, prerequisites, observables and data sources, under a provisional [tactic matrix](../matrix.md). |
 | Detection is evaluated in the lab | Of 69 primary detection studies, 54 never leave the laboratory or simulation, and only 19 report any false positive measure. | [Detection rules](../detections/index.md) checked against positive and benign samples on a real Wazuh manager on every change, and one rule tested on real hardware (see the [evaluation](../evaluation.md)). |
-| No mapping to frameworks | No included study maps these attacks to NIST CSF 2.0, ISO/IEC 27001, NIS2 or MITRE D3FEND, and only one maps to ATT&CK. | 97 [mappings](../mappings.md) modelled as data: ATT&CK and D3FEND per technique, NIST CSF 2.0, ISO/IEC 27001:2022 Annex A and NIS2 Article 21(2) per mitigation. |
+| No mapping to frameworks | No included study maps these attacks to NIST CSF 2.0, ISO/IEC 27001, NIS2 or MITRE D3FEND, and only one maps to ATT&CK. | 97 [mappings](../mappings.md) modelled as data: ATT&CK and D3FEND per technique where an entry exists (four layer 0 techniques have no ATT&CK entry at all), NIST CSF 2.0, ISO/IEC 27001:2022 Annex A and NIS2 Article 21(2) per mitigation. |
 | Useful telemetry stays out of the SIEM | Detection runs inside the device or the workstation agent. Access control logs appear in three studies, DHCP only as a forensic artefact, network access control not at all. | Data sources are objects of their own, and the rules run on telemetry an organisation already collects: process creation, access control events, DHCP leases. |
 
-Prevention is far more common in the literature than response (57 of the 118 studies against 20), and the response measures found are local and often forensic. That is why each technique here carries prevention and response as [mitigations](../mitigations/index.md), next to the detection rules.
+Prevention is far more common in the literature than response (57 of the 118 studies against 20), and the response measures found are local and often forensic. So each technique here carries prevention and response as [mitigations](../mitigations/index.md), next to the detection rules.
 
 ## Limits of the review
 
-One reviewer made the selection, supported by a generative AI tool that proposed decisions with a recorded reason, each reviewed by the reviewer. The 10 % agreement sample was decided by a second, independent instance of the same tool, so the kappa measures the consistency of that assisted process, not agreement between two people. Only IEEE Xplore was searched through its own interface; the other three databases were reached through open indexes. The snowballing closed with 104 of its full texts unread, behind publisher paywalls. None of this changes the four gaps, but a human second reviewer and the remaining full texts are future work.
+One reviewer made the selection, supported by a generative AI tool that proposed decisions with a recorded reason, each reviewed by the reviewer. The 10 % agreement sample was decided by a second, independent instance of the same tool, so the kappa measures the consistency of that assisted process, not agreement between two people. Only IEEE Xplore was searched through its own interface; the other three databases were reached through open indexes. The snowballing closed with 104 of its full texts unread, behind publisher paywalls. The 27 snowballing studies that were read added no defensive taxonomy and no framework mapping, so the gaps are unlikely to close, but a human second reviewer and the unread full texts are future work.
 
 ## Reference
 

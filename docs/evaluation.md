@@ -1,6 +1,6 @@
 # Evaluation
 
-How the v0.1 artefact was tested, against which baseline, and what came out. The metrics and pass criteria were fixed before running anything. All runs happened on 2026-11-24 in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site.
+How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged in `v0.2.0`) was tested, against which baseline, and what came out. The metrics and pass criteria were fixed before running anything. All runs happened on 2026-11-24 in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site.
 
 ## 1. Plan
 
@@ -40,11 +40,11 @@ The results above replay synthetic events. On 02/12/2026 the HID injection rule 
 
 Both attacks raised the rule at level 10 about half a second after the process started, with the ATT&CK references attached (T1200 for the device, T1059.001 for the shell). The benign cases raised nothing.
 
-The e1 case is the useful one. The same payload that fires in p1 stays silent when it is typed inside a cmd window, because its parent process becomes `cmd.exe` and the rule requires `explorer.exe`. A marker file the payload writes confirms it ran. This is a known gap in the rule as written, now reproduced on real hardware; the fix is a companion rule that walks the parent chain back to `explorer.exe`. One session on one workstation is a small sample: this shows the rule works on a real machine, not its false positive rate in production.
+Case e1 found a real gap. The payload that fires in p1 stays silent when it is typed inside a cmd window, because its parent process becomes `cmd.exe` and the rule requires `explorer.exe`. A marker file the payload writes confirms it ran. This is a known gap in the rule as written, now reproduced on real hardware; the planned fix is a companion rule that walks the parent chain back to `explorer.exe`. One session on one workstation shows the rule works on a real machine. Its false positive rate in production is still unmeasured.
 
 ### Functional and coverage
 
-85 tests pass (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards). Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
+85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, has been added since. Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
 
 ### Static analysis
 
@@ -86,4 +86,4 @@ The scan against the live domain repeats once the header file is deployed.
 
 ## 3. What this does and doesn't show
 
-It shows the rules load and behave as specified on labelled data. It shows the tooling resists the obvious hostile inputs, and that the public site's header posture improved against a measured baseline. It doesn't show detection performance in a real organisation. That needs consented field data, which is the main item for the next version.
+It shows the rules load and behave as specified on labelled data, and that the HID injection rule fires on one real workstation under a real keystroke injector. It shows the tooling resists the obvious hostile inputs, and that the public site's header posture improved against a measured baseline. It doesn't show detection performance in a real organisation. That needs consented field data, which is the main item for the next version.
