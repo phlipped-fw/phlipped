@@ -1,6 +1,6 @@
 # Research
 
-PHLIPPED is backed by a systematic literature review, run with the Kitchenham and Charters (2007) method, that asked what the literature already offers a defender against physical electronic proximity attacks. An exploratory alpha came first and bounded the domain; the review then confirmed, changed or left open each of its decisions, as the [decisions](../decisions.md
+PHLIPPED is backed by a systematic literature review, run with the Kitchenham and Charters (2007) method, that asked what the literature already offers a defender against physical electronic proximity attacks. An exploratory alpha came first and bounded the domain; the review then confirmed, changed or left open each of its decisions, as the [decisions](../decisions.md) page shows.
 
 ## The questions
 
@@ -16,7 +16,7 @@ PHLIPPED is backed by a systematic literature review, run with the Kitchenham an
 |---|---|
 | Sources | IEEE Xplore, ACM Digital Library, SpringerLink, ScienceDirect; 2021 to 2026; journal and conference papers |
 | Records identified | 444 (420 after removing duplicates) |
-| Full texts read from the search | 127, of which 91 included |
+| Reports assessed from the search | 127 (9 on the abstract), of which 91 included |
 | Snowballing (one backward and one forward round) | 2,039 records, 27 more studies included |
 | Studies included | 118 (112 primary, 6 secondary) |
 | Quality score | mean 4.01 out of 5; studies below 2.5 excluded |
