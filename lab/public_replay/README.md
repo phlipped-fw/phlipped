@@ -15,6 +15,6 @@ Run on 26/12/2026 with the `v0.2.0` rules on `wazuh/wazuh-manager:4.9.0` (`resul
 
 | Events | PHLIPPED alerts | On what |
 |---|---|---|
-| 1,028 (4 hosts, 46 shells, 2 started from explorer) | 1 (rule 100202) | Day 2 record 772422, an emulated attack step: PowerShell started from explorer, running a payload read from an alternate data stream with `IEX` |
+| 1,028 (4 hosts, 38 shells, 2 started from explorer) | 1 (rule 100202) | Day 2 record 772422, an emulated attack step: PowerShell started from explorer, running a payload read from an alternate data stream with `IEX` |
 
 No alert on the other 1,027 events. The dataset has few cases the rule looks at, so this is outside data, not a false positive rate.
