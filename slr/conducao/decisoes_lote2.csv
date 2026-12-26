@@ -1,0 +1,211 @@
+id,crivo1,crivo2,criterio,qi,camada,classe,nota
+R211,excluir,,E4,,n/a,,antena UWB para cápsula endoscópica
+R212,incluir,excluir,E4,,n/a,,RF fingerprinting genérico para autenticação IoT
+R213,incluir,excluir,E4,,n/a,,RFFI open-set genérico; menciona dispositivos não autorizados mas sem cenário hostil físico (limite)
+R214,incluir,excluir,E4,,n/a,,"middleware SDR, ferramenta sem ataque/deteção avaliada"
+R215,excluir,,E4,,n/a,,desenho de antena LoRa
+R216,excluir,,E4,,n/a,,"coexistência LoRaWAN/Wi-Fi, sem ataque"
+R217,incluir,excluir,E4,,n/a,,RF fingerprinting genérico para autenticação IoT
+R218,incluir,excluir,E4,,n/a,,survey genérico de segurança IoT
+R219,incluir,excluir,E4,,n/a,,"fuzzing da pilha USB gadget, robustez interna do dispositivo (limite)"
+R220,incluir,incluir,,QI2,0,RFID/NFC,"deteção de relay/spoofing NFC por camada física, contexto inclui controlo de acesso"
+R221,incluir,incluir,,QI3,0,sub-GHz/RKE,ranging seguro com PUF contra relay em entrada sem chave
+R222,excluir,,E4,,n/a,,"handover 802.11ah, sem segurança"
+R223,excluir,,E4,,n/a,,"ranging de fase, sem enquadramento de ataque"
+R224,excluir,,E4,,n/a,,"rastreio de veículos, fora do domínio"
+R225,incluir,excluir,E4,,n/a,,"avaliação de desempenho de Channel Sounding, sem ataque"
+R226,incluir,excluir,E4,,n/a,,RF fingerprinting genérico LoRa
+R227,excluir,,E4,,n/a,,posicionamento indoor 802.11ah
+R228,excluir,,E4,,n/a,,comunicação multi-hop LoRa
+R229,incluir,incluir,,QI2,0,RFID/NFC,deteção de relay em campo próximo
+R230,incluir,incluir,,QI2,0,RFID/NFC,"reprodutibilidade de deteção de relay NFC por sensores; contexto pagamento/transportes, mecanismo transferível (limite)"
+R231,incluir,excluir,E4,,n/a,,sistema de pagamento móvel sem componente de acesso físico (limite)
+R232,incluir,incluir,,QI3,0,RFID/NFC,"distance-bounding genérico contra relay, teórico (limite)"
+R233,incluir,incluir,,QI2,0,PACS,deteção ML de atividade maliciosa integrando segurança física
+R234,excluir,,E4,,n/a,,spoofing biométrico facial
+R235,excluir,,E4,,n/a,,"reconhecimento facial adversarial, biometria"
+R236,excluir,,E4,,n/a,,"deteção de ataques de apresentação em impressão digital, biometria"
+R237,excluir,,E4,,n/a,,"ferramentas biométricas, biometria"
+R238,excluir,,E4,,n/a,,capítulo de guia de certificação sobre bases de dados
+R239,incluir,incluir,,QI2+QI3,0,PACS,"PIAM com IA e zero trust ciberfísico (limite, genérico)"
+R240,excluir,,E6,,n/a,,platooning veicular V2V
+R241,incluir,excluir,E4,,n/a,,"priorização de vulnerabilidades OT via ATT&CK ICS, sem ataques físicos"
+R242,incluir,excluir,E4,,n/a,,"malware ICS mapeado em ATT&CK, lógico"
+R243,excluir,,E4,,n/a,,apoio à decisão de operadores ICS
+R244,incluir,excluir,E4,,n/a,,"ATT&CK aplicado a ataques Modbus, lógico"
+R245,incluir,incluir,,QI1+QI3,n/a,framework/matriz,"mapeamento conjunto ATT&CK + ESTM (matriz embebida com técnicas de hardware), precedente estrutural (limite)"
+R246,incluir,excluir,E4,,n/a,,honeypot IoT para reconhecimento lógico
+R247,incluir,excluir,E4,,n/a,,"kill chain APT para sistemas de potência, lógico"
+R248,incluir,excluir,E4,,n/a,,"cenários de ataque em carregamento de VE, lógico"
+R249,excluir,,E4,,n/a,,"dataset IDS para fotovoltaico, lógico"
+R250,excluir,,E4,,n/a,,"deteção de ataques em host, lógico"
+R251,excluir,,E4,,n/a,,"defesa autónoma IIoT com LLM, lógico"
+R252,incluir,excluir,E4,,n/a,,"ameaças smart grid em ATT&CK ICS, lógico"
+R253,excluir,,E4,,n/a,,"propagação de ataques em BESS, lógico"
+R254,incluir,excluir,E4,,n/a,,"DLT no setor energético via ATT&CK ICS, lógico"
+R255,incluir,excluir,E4,,n/a,,"linguagem ATT&CK para cyber range, lógico"
+R256,excluir,,E4,,n/a,,malware Android
+R257,incluir,excluir,E4,,n/a,,"testbeds smart grid comparados por ATT&CK, lógico"
+R258,excluir,,E4,,n/a,,"EDR e hooks user-land, lógico"
+R259,incluir,excluir,E4,,n/a,,"emulação de ameaças CPS com LLM, lógico"
+R260,excluir,,E4,,n/a,,estudo de caso ficcional (filme)
+R261,excluir,,E4,,n/a,,RAG para deteção em sistemas de transporte
+R262,incluir,excluir,E4,,n/a,,"planeamento de caminhos de ataque ATM, lógico"
+R263,incluir,excluir,E4,,n/a,,"alocação de recursos com dados ATT&CK Evaluations, lógico"
+R264,excluir,,E4,,n/a,,emulação de microrrede
+R265,excluir,,E4,,n/a,,roubo de cookies web
+R266,incluir,excluir,E4,,n/a,,"plataforma de treino SOC, lógico"
+R267,incluir,excluir,E4,,n/a,,"telemetria de decoys EVCS, ataques via Internet"
+R268,incluir,excluir,E6,,n/a,,avaliação de risco de veículos conectados (interior do veículo)
+R269,incluir,excluir,E4,,n/a,,"dispositivos médicos radiológicos, perspetiva do dispositivo"
+R270,excluir,,E4,,n/a,,"redes da aviação civil, lógico"
+R271,incluir,incluir,,QI1+QI3,n/a,framework/matriz,mapping study LoRaWAN com matriz de ameaças tipo MITRE incluindo camada física (limite)
+R272,excluir,,E4,,n/a,,"acesso remoto ICS, lógico"
+R273,incluir,excluir,E4,,n/a,,"modelação de ameaças em SMR, lógico"
+R274,incluir,incluir,,QI1+QI3,1,framework/matriz,"análise empírica de 14k registos com exploração de interface de hardware no topo, ATT&CK/OWASP; rever texto integral (limite)"
+R275,excluir,,E4,,n/a,,"orquestração de segurança, lógico"
+R276,excluir,,E4,,n/a,,"IA explicável para IIoT, lógico"
+R277,excluir,,E6,,n/a,,"car hacking (CAN), interior do veículo"
+R278,incluir,excluir,E4,,n/a,,"pentest da pilha IT de sistemas QKD, lógico"
+R279,excluir,,E4,,n/a,,atribuição de técnicas em IDS de microrrede
+R280,excluir,,E4,,n/a,,ransomware em inversores
+R281,excluir,,E4,,n/a,,revisão genérica de fator humano
+R282,excluir,,E4,,n/a,,IA generativa para conhecimento de segurança
+R283,excluir,,E4,,n/a,,DoS em IIoT
+R284,excluir,,E4,,n/a,,"deteção de malware por consumo, interno ao dispositivo"
+R285,excluir,,E4,,n/a,,risco em robôs de farmácia
+R286,incluir,excluir,E4,,n/a,,"geração de regras SIEM via ATT&CK/D3FEND, lógico"
+R287,excluir,,E4,,n/a,,avaliação automática de vulnerabilidades
+R288,excluir,,E4,,n/a,,"O-RAN, lógico"
+R289,excluir,,E4,,n/a,,formação de sensibilização com IA genérica
+R290,excluir,,E4,,n/a,,risco em subestações digitais
+R291,excluir,,E4,,n/a,,"formação de sensibilização IIoT, lógico"
+R292,excluir,,E4,,n/a,,formação de sensibilização com IA genérica
+R293,excluir,,E4,,n/a,,análise dinâmica de malware
+R294,excluir,,E4,,n/a,,risco em contentores Docker
+R295,excluir,,E4,,n/a,,CTI de ransomware com LLM
+R296,excluir,,E4,,n/a,,classificação de ataques ICS com LLM
+R297,excluir,,E4,,n/a,,métrica de resiliência genérica
+R298,excluir,,E4,,n/a,,"moving target defense, lógico"
+R299,excluir,,E4,,n/a,,"emulação de adversário em hipervisor, lógico"
+R300,excluir,,E4,,n/a,,resposta a intrusões ICS com RL
+R301,excluir,,E4,,n/a,,resposta a incidentes OT
+R302,incluir,excluir,E4,,n/a,,"análise forense de APT28/Sandworm, lógico"
+R303,excluir,,E4,,n/a,,planeamento de caminhos de ataque ATM
+R304,excluir,,E4,,n/a,,"robustez de IDS OT, lógico"
+R305,excluir,,E4,,n/a,,biossegurança
+R306,incluir,excluir,E4,,n/a,,"mapeamento de ameaças espaço-terra, lógico"
+R307,excluir,,E1,,n/a,,"livro Packt, sem revisão por pares"
+R308,excluir,,E4,,n/a,,"ataques IEC 61850, lógico"
+R309,excluir,,E4,,n/a,,plataforma gamificada de risco
+R310,excluir,,E4,,n/a,,"deteção em redes OT, lógico"
+R311,excluir,,E4,,n/a,,armazenamento cloud
+R312,excluir,,E4,,n/a,,"autenticação de PLC, lógico"
+R313,excluir,,E4,,n/a,,SOC agentico OT
+R314,incluir,excluir,E4,,n/a,,"risco smart grid com CSF 2.0 e ATT&CK ICS, sem ataques físicos"
+R315,excluir,,E1,,n/a,,livro Packt de forense
+R316,excluir,,E4,,n/a,,honeypots ICS
+R317,excluir,,E4,,n/a,,representação de conhecimento
+R318,excluir,,E4,,n/a,,caminhos de ataque ICS
+R319,excluir,,E4,,n/a,,"grupos de ameaça OT, lógico"
+R320,excluir,,E4,,n/a,,Kubernetes em O-RAN
+R321,excluir,,E6,,n/a,,comunicações de veículo autónomo
+R322,excluir,,E6,,n/a,,vulnerabilidades de veículos autónomos (ECU/telemática)
+R323,excluir,,E4,,n/a,,currículo de curso de pentest
+R324,excluir,,E1,,n/a,,"livro Packt, sem revisão por pares"
+R325,excluir,,E4,,n/a,,visualização de ameaças IoT
+R326,excluir,,E4,,n/a,,risco sistémico PNT
+R327,excluir,,E4,,n/a,,IDS OT em central térmica
+R328,excluir,,E4,,n/a,,consciência situacional DER
+R329,excluir,,E4,,n/a,,grafos de ataque
+R330,excluir,,E4,,n/a,,redes bayesianas em sistemas de potência
+R331,excluir,,E4,,n/a,,sifonagem de dados ICS
+R332,excluir,,E4,,n/a,,resposta a incidentes com LLM
+R333,excluir,,E4,,n/a,,consultas a grafos CTI
+R334,excluir,,E4,,n/a,,telemetria cloud
+R335,excluir,,E4,,n/a,,riscos de IA
+R336,excluir,,E4,,n/a,,"DoS no protocolo Matter, lógico"
+R337,excluir,,E4,,n/a,,saúde pública
+R338,excluir,,E4,,n/a,,localização de smartphone no veículo
+R339,incluir,incluir,,QI2+QI3,1,HID/USB,"reintegrado 25/11/2026: R365 (versão de revista) não obtido, fica esta versão (D6)"
+R340,excluir,,E4,,n/a,,medicina
+R341,incluir,incluir,,QI2,0,RFID/NFC,deteção de clonagem RFID por trajetórias
+R342,incluir,incluir,,QI2,1,HID/USB,"deteção de injeção HID via IP KVM por temporização, avaliada em hardware real"
+R343,incluir,incluir,,QI2+QI3,1,HID/USB,NoBU/eNoBU contra BadUSB por vibração física
+R344,incluir,incluir,,QI1+QI3,1,HID/USB,toolkit de simulação de campanhas BadUSB e modelo de ameaça
+R345,incluir,incluir,,QI3,1,HID/USB,"formação gamificada para prevenção de ataques USB (limite, educação)"
+R346,incluir,incluir,,QI1+QI2+QI3,0,sub-GHz/RKE,survey de 103 trabalhos com taxonomia por camadas de entrada sem chave
+R347,incluir,incluir,,QI3,0,RFID/NFC,"validação de acesso RFID+face contra clonagem de cartão (limite, componente biométrica)"
+R348,incluir,incluir,,QI3,0,sub-GHz/RKE,"sem resumo, rever; contramedidas para RKE/PKE"
+R349,excluir,,E4,,n/a,,espectroscopia EPR
+R350,incluir,incluir,,QI2,0,RFID/NFC,"sem resumo, rever; deteção de clonagem RFID"
+R351,incluir,incluir,,QI2+QI3,1,HID/USB,framework USBIPS contra periféricos USB maliciosos
+R352,excluir,,E4,,n/a,,contentores logísticos
+R353,incluir,incluir,,QI2+QI3,0,sub-GHz/RKE,PUF + perfil RF contra RollJam e clonagem
+R354,excluir,,E4,,n/a,,radiologia
+R355,incluir,incluir,,QI1+QI3,0,sub-GHz/RKE,avaliação SDR de replay/relay/jamming em vários modelos
+R356,excluir,,E4,,n/a,,"spoofing de verificação de locutor, biometria"
+R357,excluir,,E4,,n/a,,espectroscopia
+R358,incluir,incluir,,QI1+QI3,0,sub-GHz/RKE,análise de segurança UWB HRP usado em PKES
+R359,incluir,incluir,,QI1,0,sub-GHz/RKE,ataque RollBack a códigos rotativos
+R360,incluir,excluir,E4,,n/a,,"modelação de ameaças em carregamento de VE, lógico; provável versão preliminar de R248"
+R361,excluir,,E4,,n/a,,ortopedia
+R362,incluir,incluir,,QI1,0+1,framework/matriz,"sem resumo, rever; survey e caracterização de close access operations"
+R363,incluir,incluir,,QI2,0,RFID/NFC,deteção de clones RFID por radio fingerprinting
+R364,excluir,,E4,,n/a,,câmara IoT por satélite
+R365,incluir,incluir,,QI2+QI3,1,HID/USB,"sem resumo, rever; versão de revista de R339"
+R366,incluir,incluir,,QI2,1,rogue AP,"sem resumo, rever; deteção de rogue AP por deriva de erro de fase"
+R367,excluir,,E4,,n/a,,sistemas de vídeo AIoT
+R368,incluir,excluir,E6,,n/a,,"RollJam transposto para o barramento CAN, interior do veículo (limite)"
+R369,incluir,incluir,,QI2,1,HID/USB,"sem resumo, rever; envenenamento de detetores de teclados USB maliciosos (limite)"
+R370,excluir,,E4,,n/a,,espectrómetro
+R371,incluir,excluir,E4,,n/a,,"HIDS no dispositivo IoT contra jamming/injeção, genérico (limite)"
+R372,incluir,excluir,E4,,n/a,,"desenho de entrada sem chave acústica, sem análise de ataque (limite)"
+R373,excluir,,E4,,n/a,,oncologia
+R374,excluir,,E4,,n/a,,"spoofing de voz, biometria"
+R375,incluir,incluir,,QI2,1,dispositivo hostil,RF-DNA para rejeitar dispositivos rogue com credenciais clonadas sob acesso físico
+R376,excluir,,E4,,n/a,,biologia
+R377,incluir,incluir,,QI1+QI3,0,BLE/proximidade,"flooding BLE com Flipper Zero/HackRF e defesa (limite, alvo IoMT)"
+R378,excluir,,E4,,n/a,,medicina
+R379,incluir,excluir,E4,,n/a,,"sistema de gestão de fechaduras, sem ataque/deteção"
+R380,incluir,incluir,,QI3,n/a,framework/matriz,"sem resumo, rever; ATT&CK + D3FEND no setor marítimo (limite)"
+R381,excluir,,E4,,n/a,,"ataque à lógica de PLC, lógico"
+R382,incluir,excluir,E4,,n/a,,"correlação de eventos smart grid para ATT&CK, lógico"
+R383,excluir,,E4,,n/a,,testbed ICS
+R384,incluir,excluir,E4,,n/a,,"ontologia ICS de impacto físico no processo, lógico"
+R385,excluir,,E4,,n/a,,gémeo digital de rede de água
+R386,excluir,,E4,,n/a,,"flooding Modbus, lógico"
+R387,excluir,,E4,,n/a,,"jogo estocástico CPS, sem resumo"
+R388,incluir,excluir,E4,,n/a,,"risco de navios autónomos com ATT&CK, comunicações"
+R389,excluir,,E4,,n/a,,análise de texto para mobilidade elétrica
+R390,incluir,excluir,E4,,n/a,,catálogo genérico de ameaças IoT/IIoT
+R391,excluir,,E4,,n/a,,"spoofing de voz, biometria"
+R392,incluir,excluir,I1,,n/a,,"capítulo de manual de telecomunicações; sem resumo, rever"
+R393,excluir,,E4,,n/a,,medicina
+R394,excluir,,E4,,n/a,,materiais/baterias
+R395,excluir,,E4,,n/a,,controlo de infeção hospitalar
+R396,incluir,excluir,I1,,n/a,,"capítulo de livro (não revista/conferência) sobre NFC/BLE; sem resumo, rever (limite)"
+R397,excluir,,E4,,n/a,,associação CVE-ATT&CK
+R398,incluir,excluir,E4,,n/a,,"arquitetura zero trust guiada por D3FEND para IoMT, lógico"
+R399,incluir,excluir,I1,,n/a,,"capítulo de livro sobre segurança marítima; sem resumo, rever"
+R400,excluir,,E4,,n/a,,mapeamento CVE para tática ICS
+R401,excluir,,E4,,n/a,,redes de Petri ICS
+R402,incluir,excluir,E1,,n/a,,divulgação de invenção sem revisão por pares; desenho sem ataque
+R403,incluir,incluir,,QI1,0,sub-GHz/RKE,"sem resumo, rever; rastreio de veículos pelos sinais de entrada sem chave (limite)"
+R404,incluir,incluir,,QI3,0,sub-GHz/RKE,cifra LED em hardware para entrada sem chave; eficácia contra relay duvidosa (limite)
+R405,incluir,incluir,,QI1+QI3,1,HID/USB,survey de canais laterais via USB (carregadores maliciosos)
+R406,excluir,,E4,,n/a,,sensores em túneis
+R407,excluir,,E4,,n/a,,recolha de energia
+R408,incluir,incluir,,QI2,1,HID/USB,forense de memória de Rubber Ducky e Bash Bunny
+R409,incluir,incluir,,QI2,0,sub-GHz/RKE,deteção de replay RKE com SDR e ML
+R410,incluir,excluir,I1,,n/a,,"capítulo de ebook de título opaco; sem resumo, rever"
+R411,excluir,,E4,,n/a,,astrofísica
+R412,excluir,,E4,,n/a,,transferência de energia sem fios
+R413,excluir,,E4,,n/a,,engenharia oceânica
+R414,excluir,,E4,,n/a,,saúde pública
+R415,excluir,,E4,,n/a,,fiscalidade
+R416,excluir,,E4,,n/a,,ciência planetária
+R417,excluir,,E4,,n/a,,smart metering 868 MHz
+R418,excluir,,E4,,n/a,,teoria de jogos em sistemas de potência
+R419,excluir,,E4,,n/a,,dataset APT
+R420,excluir,,E4,,n/a,,"moving target defense, lógico"

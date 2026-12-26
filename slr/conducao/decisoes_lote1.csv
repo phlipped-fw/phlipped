@@ -1,0 +1,211 @@
+id,crivo1,crivo2,criterio,qi,camada,classe,nota
+R001,incluir,incluir,,QI2+QI3,1,HID/USB,deteção de injeção de teclas por velocidade de escrita
+R002,incluir,incluir,,QI2+QI3,1,HID/USB,monitorização de velocidade de teclas contra Rubber Ducky
+R003,incluir,incluir,,QI3,0,sub-GHz/RKE,revista IEEE CE Magazine (com revisão por pares); contramedida a replay em RKE e garagens
+R004,incluir,incluir,,QI3,0,sub-GHz/RKE,mitigação de jamming (base do RollJam) em RKE
+R005,incluir,incluir,,QI2,1,HID/USB,regras heurísticas para detetar Rubber Ducky
+R006,incluir,incluir,,QI2+QI3,1,HID/USB,monitorização de teclas contra BadUSB
+R007,incluir,incluir,,QI1+QI3,0,sub-GHz/RKE,autenticação RKE contra replay e RollJam
+R008,incluir,incluir,,QI1,1,HID/USB,workshop IEEE SPW (com revisão); BadUSB em USB Type-C
+R009,incluir,incluir,,QI2+QI3,1,HID/USB,monitorização e proteção USB/BadUSB no posto
+R010,incluir,incluir,,QI2,1,rogue AP,deteção de rogue AP/evil twin do lado do cliente em Wi-Fi público; limítrofe (não é organização)
+R011,incluir,incluir,,QI2+QI3,1,rogue AP,deteção e mitigação de rogue AP com ML
+R012,incluir,incluir,,QI2+QI3,1,HID/USB,deteção e prevenção de injeção HID
+R013,incluir,incluir,,QI2,1,implante de rede,dispositivo ligado fisicamente ao barramento de campo ICS; deteção adaptativa
+R014,incluir,incluir,,QI2,1,HID/USB,deteção de injeção de teclas adversarial com transformer
+R015,excluir,,E4,,n/a,,fraude financeira; card cloning de pagamento
+R016,incluir,incluir,,QI2+QI3,1,HID/USB,IDS para pens USB maliciosas (malware/exfiltração)
+R017,incluir,incluir,,QI3,1,rogue AP,defesa contra evil twin por atraso na desassociação
+R018,incluir,incluir,,QI2,1,rogue AP,localização de rogue AP com DNN
+R019,incluir,incluir,,QI2,1,HID/USB,deteção de BadUSB em camadas
+R020,incluir,incluir,,QI2,1,rogue AP,deteção de rogue AP/evil twin/ARP spoofing em Wi-Fi público; limítrofe
+R021,incluir,incluir,,QI2,0,dispositivo rádio hostil,RF fingerprinting LoRa contra dispositivos rogue que se fazem passar por legítimos; limítrofe
+R022,incluir,incluir,,QI2,1,rogue AP,localização de rogue AP por sparse recovery
+R023,incluir,incluir,,QI2,1,rogue AP,deteção de rogue AP por falhas ARP
+R024,incluir,incluir,,QI3,0,sub-GHz/RKE,ranging sub-GHz contra relay em RKE
+R025,excluir,,E4,,n/a,,"cartão de acesso para rastreio COVID, sem ataque"
+R026,incluir,incluir,,QI3,0,sub-GHz/RKE,geração segura de rolling code
+R027,incluir,incluir,,QI2+QI3,1,rogue AP,deteção de rogue AP em IoT por camada física
+R028,incluir,excluir,E4,,0,sub-GHz/RKE,"robustez de redes neuronais de localização UWB, não relay/replay em si; limítrofe (par de R064)"
+R029,incluir,incluir,,QI1+QI2,1,deauth Wi-Fi (dispositivo de bolso),sinais de desautenticação do Flipper Zero captados por SDR; Wi-Fi a partir de dispositivo de bolso
+R030,excluir,,E4,,n/a,,"segurança mineira, sub-GHz só como rádio"
+R031,incluir,incluir,,QI1+QI3,0,sub-GHz/RKE,"replay em comandos de chave, KeeLoq e mitigação"
+R032,incluir,incluir,,QI3,0,sub-GHz/RKE,"entrada sem chave por proximidade via MEC; limítrofe, resumo cortado, confirmar se trata relay"
+R033,incluir,incluir,,QI2,1,rogue AP,deteção de evil twin em edge
+R034,incluir,incluir,,QI2,1,rogue AP,"deteção de APs por channel hopping; limítrofe, resumo cortado"
+R035,incluir,excluir,E4,,1,rogue AP,"IDS genérico de anfitrião para Wi-Fi público (DNS, C2); rogue AP é só um item"
+R036,excluir,,E4,,n/a,,"segurança mineira, sub-GHz só como rádio"
+R037,incluir,incluir,,QI3,0,sub-GHz/RKE,solução de segurança RKE
+R038,excluir,,E4,,n/a,,segurança de armazém e robótica educativa
+R039,incluir,incluir,,QI2,1,implante de rede,fingerprinting de canal contra dispositivos intrusivos no barramento de campo
+R040,incluir,incluir,,QI1+QI3,0,sub-GHz/RKE,"protocolo PUF contra replay, RollJam e RollBack"
+R041,incluir,incluir,,QI2,1,rogue AP,app Android para detetar hotspots falsos
+R042,incluir,incluir,,QI2+QI3,1,HID/USB,prevenção de Rubber Ducky com redes neuronais
+R043,excluir,,E4,,n/a,,"antenas sub-GHz de pulso, sem ataque"
+R044,incluir,incluir,,QI1+QI2,1,rogue AP,revisão sobre deteção de evil twin com IA
+R045,incluir,incluir,,QI3,0,RFID/NFC,rolling code RSA/SHA-256 contra duplicação de cartões de estudante
+R046,excluir,,E4,,n/a,,"fraude com cartões ATM, sem acesso físico"
+R047,incluir,incluir,,QI2+QI3,0,sub-GHz/RKE,análise de sinal LF contra relay em PKES
+R048,incluir,excluir,E4,,n/a,,"anomalias por canal lateral no próprio dispositivo, sem dispositivo hostil"
+R049,incluir,incluir,,QI2,1,rogue AP,deteção de rogue AP/evil twin em edge
+R050,excluir,,E4,,n/a,,"rede elétrica com carregamento VE, ataques lógicos"
+R051,incluir,incluir,,QI2,1,implante de rede,"dispositivo ligado fisicamente a DER; possível continuação de R013 (mesmo método), confirmar E5 no texto integral"
+R052,excluir,,E4,,n/a,,quiosque de cartões de saúde
+R053,incluir,excluir,E4,,n/a,,classificação genérica de ataques em redes sem fios
+R054,incluir,incluir,,QI2,0,RFID/NFC,"deteção de clonagem de etiquetas RFID; limítrofe (inventário, não credenciais de acesso)"
+R055,incluir,incluir,,QI2,1,rogue AP,seguimento de rogue AP móvel
+R056,incluir,incluir,,QI2,1,implante de rede,deteção de dispositivo rogue numa sala crítica por emanações não intencionais
+R057,incluir,incluir,,QI2,1,rogue AP,deteção de Channel Switch Announcement para atrair a rogue AP
+R058,incluir,incluir,,QI2,1,rogue AP,deteção de rogue AP por posição; workshop EuroS&PW (com revisão)
+R059,incluir,incluir,,QI3,0,sub-GHz/RKE,"ranging sub-GHz contra relay; continuação de R024, não duplicado"
+R060,incluir,incluir,,QI2,1,rogue AP,deteção de evil twin do lado do cliente por RTT
+R061,excluir,,E4,,n/a,,monitorização ótica
+R062,incluir,incluir,,QI1,1,rogue AP,avaliação experimental de WLAN contra rogue AP
+R063,incluir,incluir,,QI2,1,rogue AP,deteção de rogue AP por padrões RSS
+R064,incluir,excluir,E4,,0,sub-GHz/RKE,"exemplos adversariais contra localização UWB por rede neuronal, não relay/replay; limítrofe"
+R065,excluir,,E4,,n/a,,coexistência LoRa/Wi-Fi
+R066,incluir,incluir,,QI2,1,rogue AP,deteção de RAP do lado do cliente
+R067,incluir,incluir,,QI1+QI2,1,HID/USB,ferramenta de ataque HID e deteção por comportamento
+R068,incluir,incluir,,QI1,1,rogue AP,meta-análise fraca (5 fontes) e simulação de rogue Wi-Fi; limítrofe por qualidade
+R069,excluir,,E4,,n/a,,transístores GaN
+R070,incluir,incluir,,QI2+QI3,0,sub-GHz/RKE,replay RKE a partir da estratosfera; limítrofe (cenário exótico)
+R071,incluir,incluir,,QI1,1,HID/USB,implantação de payloads via HID programável (ofensivo)
+R072,incluir,excluir,E4,,n/a,,"testbed de microrrede, ataques a comunicações lógicas"
+R073,incluir,incluir,,QI1,0,sub-GHz/RKE,"estado da arte de sistemas antirroubo automóvel; limítrofe, confirmar se trata entrada sem chave"
+R074,excluir,,E4,,n/a,,rede de sensores ambiental
+R075,excluir,,E4,,n/a,,monitorização de atividade com sensores sub-GHz
+R076,excluir,,E4,,n/a,,redes quânticas
+R077,incluir,incluir,,QI1+QI2,1,HID/USB + implante de rede,"resumo não corresponde ao título (fala de protótipo SenseAR), sem resumo válido, rever"
+R078,excluir,,E4,,n/a,,ASIC transmissor sub-GHz
+R079,incluir,incluir,,QI1,1,deauth Wi-Fi (dispositivo de bolso),ESP8266 Deauther e Flipper Zero contra IoT; dispositivo hostil levado ao local
+R080,excluir,,E4,,n/a,,carrier sense em LPWAN
+R081,incluir,incluir,,QI3,0,sub-GHz/RKE,acesso por UWB contra relay e amplificação
+R082,incluir,excluir,E4,,n/a,,"keylogging no browser, ataque lógico"
+R083,incluir,incluir,,QI2,1,HID/USB,limite de quantização do polling USB para deteção de injeção HID
+R084,incluir,incluir,,QI2,1,rogue AP,deteção de evil twin com análise de sinal
+R085,excluir,,E4,,n/a,,"corrupção de memória em IoT, ataque lógico"
+R086,incluir,incluir,,QI2,1,HID/USB,fingerprinting multidimensional de dispositivos HID
+R087,excluir,,E4,,n/a,,radar fotónico
+R088,excluir,,E4,,n/a,,compressão de redes neuronais
+R089,excluir,,E4,,n/a,,recetor sub-GHz
+R090,excluir,,E4,,n/a,,ataques de comunicação em controlo de geração elétrica
+R091,incluir,excluir,E4,,n/a,,"autenticação biométrica de veia para automóvel, sem cenário de ataque"
+R092,excluir,,E4,,n/a,,nós IoT com energy harvesting
+R093,incluir,incluir,,QI1,0,RFID/NFC,relay em vários sistemas de acesso RFID
+R094,excluir,,E4,,n/a,,carrier sense LoRaWAN
+R095,incluir,incluir,,QI2+QI3,1,HID/USB,proxy USB no kernel Linux com deteção de ameaças
+R096,excluir,,E4,,n/a,,dispositivos médicos implantáveis
+R097,excluir,,E4,,n/a,,propagação sub-GHz em interiores
+R098,excluir,,E4,,n/a,,sensor de metassuperfície
+R099,incluir,excluir,E4,,n/a,,"deteção genérica de anomalias em CPS, sem ataque físico; workshop"
+R100,excluir,,E4,,n/a,,manutenção preditiva com LoRa
+R101,excluir,,E4,,n/a,,FeFET
+R102,incluir,incluir,,QI2,0,dispositivo rádio hostil,deteção de dispositivos rogue em redes sem fios industriais; limítrofe (RF fingerprinting enquadrado contra rogue)
+R103,incluir,incluir,,QI1,1,HID/USB,"BadUSB sem fios com P4wnP1, ataque em vários passos"
+R104,incluir,incluir,,QI2,1,implante de rede,deteção e localização de dispositivo rogue em barramento por TDR (CPS/OT)
+R105,excluir,,E4,,n/a,,sensor de iões
+R106,incluir,incluir,,QI2,0,RFID/NFC,"identificação de clonagem probabilística em RFID; limítrofe (inventário), par de R054"
+R107,incluir,incluir,,QI1,0,sub-GHz/RKE,"tendências de roubo de viaturas e limites das chaves atuais, biometria rádio; limítrofe, confirmar foco em relay"
+R108,excluir,,E4,,n/a,,antena de bandagem
+R109,incluir,incluir,,QI2,1,rogue AP,identificação passiva de rogue AP industriais
+R110,incluir,excluir,E4,,n/a,,"autenticação PUF genérica em IIoT, não é dispositivo físico hostil no local; limítrofe"
+R111,incluir,incluir,,QI1,0+1,ferramenta multi-protocolo (tipo Flipper),ferramenta ESP32 para pentest Wi-Fi/BLE/NFC/RFID
+R112,incluir,incluir,,QI3,1,cabo malicioso/HID,cifra HID contra keylogger em hardware e cabos O.MG
+R113,excluir,,E4,,n/a,,carrier sense LPWAN
+R114,excluir,,E4,,n/a,,LNA Zigbee
+R115,excluir,,E4,,n/a,,6TiSCH sub-GHz
+R116,incluir,excluir,E6,,n/a,,"TARA automóvel com LLM, segurança interna do veículo"
+R117,excluir,,E4,,n/a,,transístores GaN
+R118,excluir,,E4,,n/a,,biometria em ATM
+R119,excluir,,E4,,n/a,,confiança em redes sociais com blockchain
+R120,incluir,excluir,E4,,n/a,,"fechadura com OTP, sem ataque nomeado; limítrofe"
+R121,excluir,,E4,,n/a,,fotónica
+R122,incluir,incluir,,QI2,0,dispositivo rádio hostil,deteção de RF fingerprint contrafeito por dispositivo rogue LoRa; limítrofe
+R123,incluir,incluir,,QI1,0+1,pentest físico,formação em pentest físico com OSINT e Arduino
+R124,incluir,incluir,,QI3,0,sub-GHz/RKE,"novo modelo de entrada sem chave; limítrofe, resumo vago, rever"
+R125,excluir,,E4,,n/a,,antena 900 MHz
+R126,excluir,,E4,,n/a,,eletrónica de potência
+R127,excluir,,E4,,n/a,,comunicação in-body em animais
+R128,excluir,,E4,,n/a,,comutador de antena CMOS
+R129,incluir,incluir,,QI3,0,sub-GHz/RKE,gestos como segundo fator contra relay em PKES
+R130,incluir,incluir,,QI3,0,RFID/NFC + PACS,entrada RFID+Wi-Fi contra clonagem de etiquetas no local de trabalho
+R131,incluir,incluir,,QI1+QI3,1,HID/USB,"panorama de casos USB maliciosos, simulação e prevenção"
+R132,excluir,,E4,,n/a,,"pagamentos digitais offline (CBDC), relay NFC só em pagamento"
+R133,incluir,incluir,,QI2,0,dispositivo rádio hostil,RF fingerprinting com GAN para detetar transmissores rogue; limítrofe
+R134,excluir,,E4,,n/a,,antenas para implantes médicos
+R135,excluir,,E4,,n/a,,reconhecimento facial doméstico
+R136,incluir,incluir,,QI3,0,RFID/NFC,2FA e cifra em AGV contra clonagem RFID e spoofing; limítrofe (alvo é veículo industrial)
+R137,incluir,excluir,E4,,0,RFID/NFC,"leitura NFC de cartões de crédito, fraude de pagamento sem acesso físico; limítrofe"
+R138,incluir,excluir,E4,,n/a,,"RF fingerprinting Wi-Fi genérico para identificação, sem enquadramento hostil"
+R139,excluir,,E4,,n/a,,honeypots IoT
+R140,incluir,incluir,,QI2,1,HID/USB,forense para distinguir humano de Rubber Ducky em ataque de incriminação
+R141,incluir,excluir,E4,,n/a,,"autenticação em Wi-Fi Calling, segurança Wi-Fi/telecom genérica"
+R142,excluir,,E4,,n/a,,ressonadores MEMS
+R143,excluir,,E4,,n/a,,alerta de colisão LoRa
+R144,excluir,,E4,,n/a,,estimação de distância UWB em WSN
+R145,excluir,,E4,,n/a,,wearables de natação
+R146,excluir,,E4,,n/a,,potência de transmissão LPWAN
+R147,excluir,,E4,,n/a,,"comandos maliciosos em smart grid, ataque lógico"
+R148,excluir,,E4,,n/a,,memristores
+R149,incluir,incluir,,QI2,0,RFID/NFC,"identificação de clonagem probabilística em RFID (TIFS); limítrofe (inventário), mesmo tema de R054/R106"
+R150,incluir,excluir,E4,,n/a,,"precisão de ranging BLE, sem enquadramento de ataque no resumo; limítrofe"
+R151,excluir,,E4,,n/a,,LoRa com PLC
+R152,incluir,excluir,E4,,n/a,,"autenticação IoT auto-sincronizada genérica, sem acesso físico"
+R153,incluir,incluir,,QI1,1,rogue AP,túnel encoberto 802.11 a partir de perto para atravessar rede isolada; limítrofe (exige malware no alvo)
+R154,excluir,,E4,,n/a,,computação em memória
+R155,incluir,incluir,,QI2,0,dispositivo rádio hostil,survey de ML para detetar dispositivos IoT rogue; limítrofe
+R156,incluir,excluir,E4,,0,RFID/NFC,"clonagem de cartão de pagamento de lavandaria, pagamento sem acesso físico; limítrofe"
+R157,incluir,incluir,,QI3,0,sub-GHz/RKE,segurança de ranging UWB HRP contra relay em PKES
+R158,incluir,incluir,,QI1,1,rogue AP,"evil twin contra WPA3-Enterprise; mesma equipa e ano de R178, possível E5, decidir no texto integral"
+R159,excluir,,E4,,n/a,,injeção de dados falsos em rede elétrica
+R160,incluir,excluir,E4,,n/a,,"glitching de tensão no SoC, segurança interna do dispositivo"
+R161,incluir,excluir,E4,,n/a,,"replay no join LoRaWAN, não é sistema de acesso; limítrofe"
+R162,excluir,,E4,,n/a,,giroscópio piezoelétrico
+R163,incluir,incluir,,QI3,0,sub-GHz/RKE,compensação de fase para ranging contra relay em RKE
+R164,excluir,,E4,,n/a,,MOSFET SiC
+R165,incluir,incluir,,QI2,0,dispositivo rádio hostil,RFFI open-set para detetar dispositivos rogue; Early Access (aceite); limítrofe
+R166,excluir,,E4,,n/a,,telemetria ótica (demo)
+R167,excluir,,E4,,n/a,,fraude de cartões de crédito
+R168,excluir,,E4,,n/a,,díodos SiC
+R169,incluir,incluir,,QI1+QI2,1,HID/USB,ataque HID ao ecrã de bloqueio Android e deteção forense
+R170,excluir,,E4,,n/a,,MOSFET SiC
+R171,incluir,excluir,E4,,n/a,,"estações de carregamento sem fios contra VE, ciberfísico elétrico"
+R172,excluir,,E4,,n/a,,deteção interior/exterior por CSI
+R173,incluir,excluir,E4,,n/a,,"ataques adversariais ao classificador LoRa, foco em robustez de ML; limítrofe"
+R174,excluir,,E4,,n/a,,telemetria ótica
+R175,excluir,,E4,,n/a,,interferência LoRaWAN/Sigfox
+R176,excluir,,E4,,n/a,,coexistência LoRaWAN/Sigfox
+R177,excluir,,E4,,n/a,,monitorização de qualidade de energia
+R178,incluir,incluir,,QI1,1,rogue AP,"evil twin em WPA3-Enterprise; mesma equipa e ano de R158, possível E5, decidir no texto integral"
+R179,incluir,incluir,,QI3,1,HID/USB,proteção contra injeção HID com autenticação por smartphone; workshop ICDCSW (com revisão)
+R180,excluir,,E4,,n/a,,protocolo LoRa mesh no Ártico
+R181,incluir,incluir,,QI1,1,implante de hardware,"implante de hardware em PLC (MalTag); limítrofe (cadeia de abastecimento, não instalação no local)"
+R182,incluir,incluir,,QI3,0,sub-GHz/RKE,cifra leve em hardware contra replay em RKE e fechaduras
+R183,excluir,,E6,,n/a,,deteção de ECU no barramento CAN
+R184,excluir,,E4,,n/a,,recetor CMOS sub-GHz
+R185,incluir,incluir,,QI3,0,sub-GHz/RKE,autenticação multifator Android para PKES
+R186,excluir,,E4,,n/a,,sensing de coexistência LPWAN
+R187,excluir,,E4,,n/a,,biometria facial em ATM
+R188,incluir,excluir,E4,,n/a,,pentest lógico a sistemas operativos
+R189,excluir,,E4,,n/a,,recuperação de pacotes LoRa
+R190,excluir,,E4,,n/a,,antena LoRa vestível
+R191,excluir,,E4,,n/a,,exposição EMF 5G
+R192,excluir,,E4,,n/a,,rastreio mamário por micro-ondas
+R193,excluir,,E4,,n/a,,redes sem fios em casas inteligentes
+R194,excluir,,E4,,n/a,,segurança de pagamentos móveis NFC
+R195,incluir,excluir,E4,,n/a,,"proteção de AES contra DPA, interna ao dispositivo"
+R196,excluir,,E4,,n/a,,elastografia
+R197,excluir,,E4,,n/a,,interferência em LoRaWAN
+R198,excluir,,E4,,n/a,,plataforma IoT têxtil
+R199,excluir,,E4,,n/a,,previsão de espetro
+R200,incluir,excluir,E4,,n/a,,"ignição de mota por Wi-Fi, sem ataque nomeado; limítrofe"
+R201,excluir,,E4,,n/a,,segurança de ATM
+R202,excluir,,E4,,n/a,,MAC LoRaWAN
+R203,incluir,incluir,,QI3,1,HID/USB,scanner portátil de malware para pens USB (baiting)
+R204,excluir,,E4,,n/a,,LoRa base-corpo
+R205,excluir,,E4,,n/a,,iluminação pública Wi-SUN
+R206,excluir,,E4,,n/a,,antena patch
+R207,excluir,,E4,,n/a,,interferência Wi-Fi em LoRa
+R208,excluir,,E4,,n/a,,CSMA LoRaWAN/Wi-Fi
+R209,excluir,,E4,,n/a,,biometria em motociclos
+R210,incluir,excluir,E4,,n/a,,RFFI LoRa genérico para autenticação de dispositivos
