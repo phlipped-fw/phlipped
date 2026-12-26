@@ -23,7 +23,7 @@ for k in 'Q1 Q2 Q3 Q4 Q5'.split(): w(f"{k} mean {st.mean(float(r[k]) for r in in
 w("\nyears: " + str(sorted(Counter(r['ano'] for r in inc).items())) + "\n")
 w("types: " + str(Counter(r['tipo_estudo'] for r in inc).most_common()) + "\n\n")
 # table: family x layer
-w("Table 2.2: Attack families by entry layer (included studies)\n\n| Family | Layer 0 | Layer 1 | Both | Total | Secondary |\n|---|---|---|---|---|---|\n")
+w("Table 2.1: Attack families by entry layer (included studies)\n\n| Family | Layer 0 | Layer 1 | Both | Total | Secondary |\n|---|---|---|---|---|---|\n")
 tot = Counter()
 for f in 'ABCD':
     rs = [r for r in inc if fam(r) == f]
@@ -33,7 +33,7 @@ for f in 'ABCD':
 w(f"| Total | {tot['0']} | {tot['1']} | {tot['Both']} | {tot['n']} | {tot['s']} |\n\n")
 # detection studies: telemetry x environment
 det = [r for r in inc if 'detetar' in r['fase'] and r['tipo_estudo'] != 'survey']
-w(f"Table 2.3: Primary detection studies by telemetry and evaluation setting (n = {len(det)})\n\n| Telemetry | Laboratory | Simulation | Real | n.a. | Total | Studies |\n|---|---|---|---|---|---|---|\n")
+w(f"Table 2.2: Primary detection studies by telemetry and evaluation setting (n = {len(det)})\n\n| Telemetry | Laboratory | Simulation | Real | n.a. | Total | Studies |\n|---|---|---|---|---|---|---|\n")
 g = defaultdict(list)
 for r in det: g[tel(r)].append(r)
 for k, rs in sorted(g.items(), key=lambda kv: -len(kv[1])):

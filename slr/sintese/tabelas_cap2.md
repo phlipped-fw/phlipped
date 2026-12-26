@@ -3,7 +3,7 @@ quality: mean 4.01, median 4.0, at 5: 16, 4.5: 36, at threshold 2.5: 7; Q1 mean 
 years: [('2021', 20), ('2022', 15), ('2023', 15), ('2024', 22), ('2025', 20), ('2026', 26)]
 types: [('proposta', 76), ('avaliacao', 34), ('survey', 6), ('estudo de caso', 2)]
 
-Table 2.2: Attack families by entry layer (included studies)
+Table 2.1: Attack families by entry layer (included studies)
 
 | Family | Layer 0 | Layer 1 | Both | Total | Secondary |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Table 2.2: Attack families by entry layer (included studies)
 | D. RFID/NFC, PACS, frameworks | 14 | 0 | 1 | 15 | 2 |
 | Total | 47 | 68 | 3 | 118 | 6 |
 
-Table 2.3: Primary detection studies by telemetry and evaluation setting (n = 69)
+Table 2.2: Primary detection studies by telemetry and evaluation setting (n = 69)
 
 | Telemetry | Laboratory | Simulation | Real | n.a. | Total | Studies |
 |---|---|---|---|---|---|---|
