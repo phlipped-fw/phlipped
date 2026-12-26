@@ -5,7 +5,7 @@
 **Versão:** 0.2, 24/11/2026 (v0.1 de 23/11/2026; alterações registadas no §11)
 **Método:** Kitchenham e Charters (2007), com as adaptações exigidas pelo guia do Seminário e Projeto
 
-A versão 0.2 é a versão 0.1 mais a alteração A1, fixada a 24/11/2026 antes da pesquisa. O protocolo nunca foi submetido a aprovação (DV4), e o repositório não o data antes de 26/12/2026. Os desvios são numerados DV1 a DV10 para os distinguir das decisões de desenho D1 a D11 (`docs/decisions.md`).
+A versão 0.2 é a versão 0.1 mais a alteração A1, fixada a 24/11/2026 antes da pesquisa. O protocolo nunca foi submetido a aprovação (DV4), e o repositório não o data antes de 26/12/2026. Os únicos vestígios anteriores são datas de ficheiros na pasta de trabalho do autor: a versão 0.1 guardada como `slr/protocolo_RSL__2026-11-23.md`, a exportação piloto de 23/11/2026 (14:35) e as exportações das bases de 24/11/2026 (cerca das 20:28). Uma cópia pode alterar estas datas, por isso apoiam a ordem dos acontecimentos mas não a provam. Os desvios são numerados DV1 a DV10 para os distinguir das decisões de desenho D1 a D11 (`docs/decisions.md`).
 
 ## 1. Contexto e objetivo
 
