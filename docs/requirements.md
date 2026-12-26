@@ -4,6 +4,8 @@ What PHLIPPED has to do and how each requirement is checked. Each acceptance cri
 
 The requirements come from two places: the gaps found in the literature review (detection content that is validated, mappings to compliance frameworks, telemetry beyond the SIEM) and the way the framework gets used (a defender reading the site, an assessor running the CLI, a contributor adding a technique).
 
+Note added 26/12/2026: FR1 to FR4 and FR7 already existed in the exploratory alpha (decisions D1, D5, D6, D7 and the rule rewrite of 17/11); the review confirmed them and supplied the compliance content of FR3.
+
 ## Functional
 
 | ID | Requirement | Acceptance criterion | Checked by |

@@ -33,7 +33,7 @@ The studies fall into four families: USB and HID devices, malicious cables and i
 | No mapping to frameworks | No included study maps these attacks to NIST CSF 2.0, ISO/IEC 27001, NIS2 or MITRE D3FEND, and only one maps to ATT&CK. | 97 [mappings](../mappings.md) modelled as data: ATT&CK and D3FEND per technique where an entry exists (four layer 0 techniques have no ATT&CK entry at all), NIST CSF 2.0, ISO/IEC 27001:2022 Annex A and NIS2 Article 21(2) per mitigation. |
 | Useful telemetry stays out of the SIEM | Detection runs inside the device or the workstation agent. Access control logs appear in three studies, DHCP only as a forensic artefact, network access control not at all. | Data sources are objects of their own, and the rules run on telemetry an organisation already collects: process creation, access control events, DHCP leases. |
 
-Prevention is far more common in the literature than response (57 of the 118 studies against 20), and the response measures found are local and often forensic. So each technique here carries prevention and response as [mitigations](../mitigations/index.md), next to the detection rules.
+Prevention is far more common in the literature than response (57 of the 118 studies against 20), and the response measures found are local, two of them forensic only. So each technique here carries prevention and response as [mitigations](../mitigations/index.md), next to the detection rules.
 
 ## Limits of the review
 
