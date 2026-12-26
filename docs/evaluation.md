@@ -46,7 +46,7 @@ The agent stayed connected afterwards. Over the next three weeks (02/12 to 23/12
 
 ### Functional and coverage
 
-85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, has been added since. Line coverage of the Python source is 89 % (481 statements, 52 missed). Most of the misses are in `site/hooks.py`, the MkDocs hook, which only runs inside a site build that CI already exercises.
+85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, has been added since. Line coverage of the Python source is 89 % (482 statements, 52 missed), spread over the page generator (23), the build (12), the assessment command line (9) and `site/hooks.py` (8).
 
 ### Static analysis
 
