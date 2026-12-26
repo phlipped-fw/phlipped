@@ -22,9 +22,13 @@ The [worked thread](worked-thread.md) follows an industrial SME, a constructed c
 | PSPS-004 rogue access point monitoring | 7 | No | Yes |
 | PSPS-005 anti-passback (assumed on) | 6 | Yes | Yes |
 | PSPS-006 CCTV checked against blind spots | 5 | No | Yes |
-| **PSPS** | | **13.6** | **59.1** |
+| PSPS-007 no MIFARE Classic accepted | 8 | No | No |
+| PSPS-008 inventory-tracked cables, data blockers | 9 | No | No |
+| PSPS-009 USB mass storage off on shared endpoints | 7 | No | Yes |
+| PSPS-010 enterprise Wi-Fi, no shared key | 6 | No | No |
+| **PSPS** | | **8.1** | **44.6** |
 
-The first phase is policy and configuration only, and it moves the score by 45 points while a cloned badge still opens every door and a drop device on a floor socket still reaches the office. The case also shows what the checklist misses: MIFARE Classic key recovery (PHL-T-003) has no item, the gate remotes (PHL-T-004) are only reached through CCTV, and yes or no cannot say "802.1X in the offices but not on the floor". Read the score as a coverage count, never as risk.
+The first phase is policy and configuration only, and it moves the score by 36 points while a cloned badge still opens every door and a drop device on a floor socket still reaches the office. Until v0.3.0 the checklist had no item for MIFARE Classic cloning (PHL-T-003) and three other techniques, and the same phase lifted the score from 13.6 to 59.1; every technique now has at least one item, and both badge items stay open after the first phase. The gate remotes (PHL-T-004) are still reached only through CCTV, and yes or no cannot say "802.1X in the offices but not on the floor". Read the score as a coverage count, never as risk.
 
 ## Running it
 

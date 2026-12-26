@@ -125,6 +125,16 @@ def mappings_table(matrix):
     return "\n".join(out) + "\n"
 
 
+def rationale_table(rows):
+    """One line per compliance relation with the clause it rests on."""
+    out = ["| Subject | Framework | Control | Rationale |", "|---|---|---|---|"]
+    for r in rows:
+        if r.get("rationale"):
+            out.append(f"| {_subject_link(r['subject_id'])} | {FRAMEWORK_LABELS.get(r['framework'], r['framework'])} "
+                       f"| {_cell(r['external_id'])} | {_cell(r['rationale'])} |")
+    return "\n".join(out) + "\n"
+
+
 def _index(title, intro, items, techniques=False):
     if not techniques:
         out = [f"# {title}", "", intro, "", "| ID | Name |", "|---|---|"]
@@ -181,7 +191,8 @@ def main():
     write("matrix.md", "# Tactic matrix\n\nTechniques placed under every tactic they serve.\n\n"
           + matrix_table(data["tactics"], data["techniques"]), "data/tactics")
     write("mappings.md", "# Mappings\n\nTechniques mapped to external frameworks.\n\n"
-          + mappings_table(matrix), "data/mappings")
+          + mappings_table(matrix)
+          + "\n## Why each compliance mapping holds\n\n" + rationale_table(data["mappings"]), "data/mappings")
 
 
 # mkdocs-gen-files executes this file with runpy.run_path, which names it "<run_path>".

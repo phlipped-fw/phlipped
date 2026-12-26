@@ -7,7 +7,7 @@ from phlipped_assess.cli import cli, load_items
 
 def test_load_items_reads_assessment_from_built_artifact(data_path):
     items = load_items(data_path)
-    assert [i.id for i in items] == [f"PSPS-00{n}" for n in range(1, 7)]
+    assert [i.id for i in items] == [f"PSPS-{n:03d}" for n in range(1, 11)]
     assert all(i.probes for i in items)
     assert items[0].probes == ["PHL-T-001"]
 
@@ -93,3 +93,11 @@ def test_report_escapes_html_in_base_url(tmp_path, data_path):
     r = CliRunner().invoke(cli, ["report", "--data", str(data_path), "--in", str(a), "--out", str(out), "--base-url", '"><script>alert(1)</script>'])
     assert r.exit_code == 0, r.output
     assert "<script>alert(1)</script>" not in out.read_text()
+
+
+def test_every_technique_is_probed(data_path):
+    # each technique has at least one question, so no attack class is invisible to the score
+    import json
+    techs = {t["id"] for t in json.loads(data_path.read_text())["technique"]}
+    probed = {p for i in load_items(data_path) for p in i.probes}
+    assert techs <= probed, techs - probed

@@ -2,60 +2,80 @@
 - subject_id: PHL-M-001
   framework: nis2
   external_id: "Art.21(2)(i)"
+  rationale: "Art.21(2)(i) \"human resources security, access control policies and asset management\": badges that cannot be cloned enforce physical access control."
 - subject_id: PHL-M-001
   framework: nis2
   external_id: "Art.21(2)(h)"
+  rationale: "Art.21(2)(h) \"policies and procedures regarding the use of cryptography\": mutually authenticated cards depend on a defined use of cryptography."
 - subject_id: PHL-M-002
   framework: nis2
   external_id: "Art.21(2)(g)"
+  rationale: "Art.21(2)(g) \"basic cyber hygiene practices and cybersecurity training\": locking down USB HID on endpoints is a basic hygiene practice."
 - subject_id: PHL-M-003
   framework: nis2
   external_id: "Art.21(2)(i)"
+  rationale: "Art.21(2)(i) \"access control policies\": 802.1X applies an access control policy to network ports."
 - subject_id: PHL-M-003
   framework: nis2
   external_id: "Art.21(2)(j)"
+  rationale: "Debatable, under review (section 7.3): Art.21(2)(j) \"multi-factor authentication or continuous authentication solutions\"; 802.1X re-authenticates the device but is not multi-factor."
 - subject_id: PHL-M-004
   framework: nis2
   external_id: "Art.21(2)(e)"
+  rationale: "Debatable, under review (section 7.3): Art.21(2)(e) \"security in network and information systems acquisition, development and maintenance\"; read under maintenance of the wireless network."
 - subject_id: PHL-M-005
   framework: nis2
   external_id: "Art.21(2)(i)"
+  rationale: "Art.21(2)(i) \"access control policies\": anti-passback and mantraps enforce the physical access policy."
 - subject_id: PHL-M-006
   framework: nis2
   external_id: "Art.21(2)(i)"
+  rationale: "Art.21(2)(i) \"access control policies and asset management\": rolling-code receivers enforce access control at gates."
 - subject_id: PHL-M-007
   framework: nis2
   external_id: "Art.21(2)(g)"
+  rationale: "Art.21(2)(g) \"basic cyber hygiene practices\": disabling legacy name resolution and requiring SMB signing are hygiene settings."
 - subject_id: PHL-M-008
   framework: nis2
   external_id: "Art.21(2)(h)"
+  rationale: "Art.21(2)(h) \"policies and procedures regarding the use of cryptography and, where appropriate, encryption\": EAP-TLS uses certificates and encrypts each session."
 - subject_id: PHL-M-008
   framework: nis2
   external_id: "Art.21(2)(j)"
+  rationale: "Debatable, under review (section 7.3): Art.21(2)(j) \"multi-factor authentication or continuous authentication solutions\"; certificate-based Wi-Fi access is strong authentication, not strictly multi-factor."
 - subject_id: PHL-M-009
   framework: nis2
   external_id: "Art.21(2)(j)"
+  rationale: "Art.21(2)(j) \"the use of multi-factor authentication\": WebAuthn/FIDO2 is multi-factor authentication."
 - subject_id: PHL-M-011
   framework: nis2
   external_id: "Art.21(2)(i)"
+  rationale: "Art.21(2)(i) \"asset management\": sealed, inventory-tracked cables are managed assets."
 - subject_id: PHL-M-012
   framework: nis2
   external_id: "Art.21(2)(g)"
+  rationale: "Art.21(2)(g) \"basic cyber hygiene practices\": blocking mass storage and short session timeouts on shared endpoints are hygiene practices."
 - subject_id: PHL-M-012
   framework: nis2
   external_id: "Art.21(2)(h)"
+  rationale: "Art.21(2)(h) \"where appropriate, encryption\": disk encryption on shared endpoints."
 - subject_id: PHL-M-014
   framework: nis2
   external_id: "Art.21(2)(b)"
+  rationale: "Art.21(2)(b) \"incident handling\": isolating the endpoint and revoking credentials handle an HID injection incident."
 - subject_id: PHL-M-015
   framework: nis2
   external_id: "Art.21(2)(b)"
+  rationale: "Art.21(2)(b) \"incident handling\": revoking the cloned UID handles a badge-cloning incident."
 - subject_id: PHL-M-016
   framework: nis2
   external_id: "Art.21(2)(b)"
+  rationale: "Art.21(2)(b) \"incident handling\": quarantine and credential reset handle a rogue-device incident."
 - subject_id: PHL-M-017
   framework: nis2
   external_id: "Art.21(2)(b)"
+  rationale: "Art.21(2)(b) \"incident handling\": credential and certificate rotation handle a wireless compromise."
 - subject_id: PHL-M-018
   framework: nis2
   external_id: "Art.21(2)(b)"
+  rationale: "Art.21(2)(b) \"incident handling\": treating a replay as an intrusion and rotating codes handle the incident."

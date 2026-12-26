@@ -32,6 +32,11 @@
     },
     "note": {
       "type": "string"
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why the relation holds: quotes the control wording and says how the subject implements it."
     }
   },
   "allOf": [

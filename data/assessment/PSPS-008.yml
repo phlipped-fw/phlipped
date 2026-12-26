@@ -1,0 +1,9 @@
+id: PSPS-008
+question: "Staff use only IT-issued, inventory-tracked USB cables and peripherals, with data blockers on shared charging points?"
+weight: 9
+probes: [PHL-T-006]
+recommendation: "Issue sealed, inventory-tracked cables and use USB data blockers where devices are charged (PHL-M-011)."
+status: experimental
+version: 0.1.0
+added: 0.3.0
+modified: '2026-12-26'

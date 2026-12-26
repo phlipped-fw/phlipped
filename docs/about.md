@@ -14,15 +14,15 @@ detection layer, a hardening guide and a reference implementation. The
 [architecture](start/architecture.md) page describes each one and how they
 connect.
 
-This is version 0.2.0. In place: ten techniques under five provisional tactics,
-eight data sources, three detections, eighteen mitigations, six assessment items
+This is version 0.3.0. In place: ten techniques under five provisional tactics,
+eight data sources, four detections, eighteen mitigations, ten assessment items
 and 97 mappings (ATT&CK and D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and
 NIS2 per mitigation), a worked thread on badge cloning, and a lab in which all
-three rules fire on their attack samples and stay quiet on the benign ones. The
+four rules fire on their attack samples and stay quiet on the benign ones. The
 HID injection rule was also tested on real hardware.
 
-Future work: detections for the other seven techniques, above all a layer 0 rule
-over radio; field validation of each rule on a week of consented real traffic;
+Future work: detections for the other six techniques; RF fingerprinting for
+PHL-D-004 on a real SDR sensor; field validation of each rule on a week of consented real traffic;
 independent review of the mappings; PSPS weights derived from technique severity
 and mapped controls instead of set by hand; and Sigma ports generated from each
 detection's logic.

@@ -1,0 +1,9 @@
+id: PSPS-009
+question: "USB mass storage is disabled on shared and unattended endpoints (kiosks, factory-floor workstations)?"
+weight: 7
+probes: [PHL-T-008]
+recommendation: "Disable USB mass storage by policy on shared endpoints, encrypt their disks and shorten the session timeout (PHL-M-012)."
+status: experimental
+version: 0.1.0
+added: 0.3.0
+modified: '2026-12-26'

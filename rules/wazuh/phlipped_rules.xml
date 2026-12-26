@@ -89,6 +89,46 @@
     <group>phlipped,phl-d-003,</group>
   </rule>
 
+  <!-- PHL-D-004 - sub-GHz replay of an enrolled gate code. Expects SDR sensor frames and gate
+       controller events normalised to JSON lines:
+       {"rf_event":"frame","sensor":..,"code":..,"enrolled":"yes|no","fp_match":"yes|no"}
+       {"gate_event":"open","gate_id":..,"trigger":"remote|keypad|..","code":..}
+       fp_match is the sensor's verdict on the transmitter fingerprint (after R409); this rule
+       does not compute it. -->
+  <rule id="100240" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="rf_event">^frame$</field>
+    <description>PHLIPPED: sub-GHz frame from the SDR sensor.</description>
+    <group>phlipped,sdr,</group>
+  </rule>
+
+  <!-- an enrolled code from a transmitter that is not the enrolled remote -->
+  <rule id="100241" level="10">
+    <if_sid>100240</if_sid>
+    <field name="enrolled">^yes$</field>
+    <field name="fp_match">^no$</field>
+    <description>PHL-D-004: enrolled gate code sent by an unknown transmitter (possible sub-GHz replay).</description>
+    <group>phlipped,phl-d-004,</group>
+  </rule>
+
+  <!-- helper at level 2: tracked for correlation, under the default alert level -->
+  <rule id="100242" level="2">
+    <decoded_as>json</decoded_as>
+    <field name="gate_event">^open$</field>
+    <field name="trigger">^remote$</field>
+    <description>PHLIPPED: gate opened by a remote.</description>
+    <group>phlipped,gate,</group>
+  </rule>
+
+  <!-- the replay worked: the gate opened on the code the unknown transmitter sent -->
+  <rule id="100243" level="12" timeframe="30">
+    <if_sid>100242</if_sid>
+    <if_matched_sid>100241</if_matched_sid>
+    <same_field>code</same_field>
+    <description>PHL-D-004: gate opened on a code just sent by an unknown transmitter (sub-GHz replay).</description>
+    <group>phlipped,phl-d-004,</group>
+  </rule>
+
   <!-- PHL-D-011 - drop-device MAC OUI on a non-IT VLAN. Expects DHCP/NAC events normalised to
        JSON lines: {"dhcp_event":"lease","src_mac":..,"vlan_id":..,"switch_port":..}.
        IT VLANs 10 and 11 are lab placeholders, set your own. -->

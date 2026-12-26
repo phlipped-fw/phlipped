@@ -3,6 +3,15 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.0 (2026-12-26)
+
+Changes made from the closed review, after the version evaluated in the report.
+
+- PHL-D-004, sub-GHz replay of an enrolled gate code: the SDR sensor's fingerprint verdict (after R409) plus the gate opening, as four Wazuh rules (100240 to 100243) and six lab samples. Decision D12.
+- Four assessment items (PSPS-007 to PSPS-010) for the techniques no item probed: MIFARE Classic cloning, malicious cables, USB mass storage, WPA handshake capture. A test now fails if a technique has no item. Weights set by hand, like the first six (D8).
+- Every NIST CSF 2.0, ISO/IEC 27001 and NIS2 mapping carries a `rationale` quoting the clause it rests on, in the schema, a test and the site's mappings page. Three are marked debatable.
+- Worked SME case rerun with the new items: 8.1 today, 44.6 after the first phase (was 13.6 and 59.1).
+
 ## 0.2.0 (2026-12-05)
 
 Version evaluated in the postgraduate project report.

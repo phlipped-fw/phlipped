@@ -2,75 +2,100 @@
 - subject_id: PHL-M-001
   framework: nist-csf
   external_id: "PR.AA-06"
+  rationale: "PR.AA-06 \"Physical access to assets is managed, monitored, and enforced commensurate with risk\": badges that cannot be cloned make the door enforce who enters."
 - subject_id: PHL-M-001
   framework: nist-csf
   external_id: "PR.AA-03"
+  rationale: "PR.AA-03 \"Users, services, and hardware are authenticated\": mutual card-reader authentication authenticates the credential itself, not only its identifier."
 - subject_id: PHL-M-002
   framework: nist-csf
   external_id: "PR.PS-01"
+  rationale: "PR.PS-01 \"Configuration management practices are established and applied\": the HID lockdown is an endpoint configuration baseline enforced by policy."
 - subject_id: PHL-M-003
   framework: nist-csf
   external_id: "PR.IR-01"
+  rationale: "PR.IR-01 \"Networks and environments are protected from unauthorized logical access and usage\": 802.1X keeps an unauthenticated device off a public port."
 - subject_id: PHL-M-003
   framework: nist-csf
   external_id: "PR.AA-03"
+  rationale: "PR.AA-03 \"Users, services, and hardware are authenticated\": 802.1X authenticates the device on the port before it gets network access."
 - subject_id: PHL-M-003
   framework: nist-csf
   external_id: "DE.CM-01"
+  rationale: "DE.CM-01 \"Networks and network services are monitored to find potentially adverse events\": the MAB fallback alert is the monitoring part of this mitigation."
 - subject_id: PHL-M-004
   framework: nist-csf
   external_id: "DE.CM-01"
+  rationale: "DE.CM-01 \"Networks and network services are monitored to find potentially adverse events\": rogue and duplicate-SSID monitoring watches the wireless network for them."
 - subject_id: PHL-M-005
   framework: nist-csf
   external_id: "PR.AA-06"
+  rationale: "PR.AA-06 \"Physical access to assets is managed, monitored, and enforced commensurate with risk\": anti-passback and mantraps enforce one entry per credential."
 - subject_id: PHL-M-006
   framework: nist-csf
   external_id: "PR.AA-06"
+  rationale: "PR.AA-06 \"Physical access to assets is managed, monitored, and enforced commensurate with risk\": rolling codes stop a recorded gate signal from opening it again."
 - subject_id: PHL-M-007
   framework: nist-csf
   external_id: "PR.PS-01"
+  rationale: "PR.PS-01 \"Configuration management practices are established and applied\": disabling LLMNR and NBT-NS and requiring SMB signing are baseline settings."
 - subject_id: PHL-M-008
   framework: nist-csf
   external_id: "PR.AA-03"
+  rationale: "PR.AA-03 \"Users, services, and hardware are authenticated\": EAP-TLS authenticates each user or device with a certificate instead of a shared key."
 - subject_id: PHL-M-008
   framework: nist-csf
   external_id: "PR.DS-02"
+  rationale: "PR.DS-02 \"The confidentiality, integrity, and availability of data-in-transit are protected\": per-session keys from EAP-TLS stop a captured handshake from exposing traffic."
 - subject_id: PHL-M-009
   framework: nist-csf
   external_id: "PR.AA-03"
+  rationale: "PR.AA-03 \"Users, services, and hardware are authenticated\": FIDO2 authentication cannot be replayed from credentials harvested by a captive portal."
 - subject_id: PHL-M-010
   framework: nist-csf
   external_id: "PR.IR-01"
+  rationale: "PR.IR-01 \"Networks and environments are protected from unauthorized logical access and usage\": guest Wi-Fi is kept apart from the internal network."
 - subject_id: PHL-M-011
   framework: nist-csf
   external_id: "ID.AM-01"
+  rationale: "ID.AM-01 \"Inventories of hardware managed by the organization are maintained\": sealed, inventory-tracked cables make an unknown cable stand out."
 - subject_id: PHL-M-012
   framework: nist-csf
   external_id: "PR.DS-01"
+  rationale: "PR.DS-01 \"The confidentiality, integrity, and availability of data-at-rest are protected\": disk encryption and blocked mass storage protect stored data."
 - subject_id: PHL-M-012
   framework: nist-csf
   external_id: "PR.PS-01"
+  rationale: "PR.PS-01 \"Configuration management practices are established and applied\": the mass-storage block and session timeout are enforced endpoint settings."
 - subject_id: PHL-M-013
   framework: nist-csf
   external_id: "PR.AA-06"
+  rationale: "PR.AA-06 \"Physical access to assets is managed, monitored, and enforced commensurate with risk\": the vehicle is a physical asset whose keyless entry is closed to relay."
 - subject_id: PHL-M-014
   framework: nist-csf
   external_id: "RS.MI-01"
+  rationale: "RS.MI-01 \"Incidents are contained\": isolating the injected endpoint contains the incident."
 - subject_id: PHL-M-014
   framework: nist-csf
   external_id: "RS.MI-02"
+  rationale: "RS.MI-02 \"Incidents are eradicated\": revoking the credentials the payload could have taken removes the attacker's foothold."
 - subject_id: PHL-M-015
   framework: nist-csf
   external_id: "RS.MI-01"
+  rationale: "RS.MI-01 \"Incidents are contained\": revoking the anomalous badge UID stops the clone from opening more doors."
 - subject_id: PHL-M-016
   framework: nist-csf
   external_id: "RS.MI-01"
+  rationale: "RS.MI-01 \"Incidents are contained\": quarantining the rogue LAN device contains the incident."
 - subject_id: PHL-M-017
   framework: nist-csf
   external_id: "RS.MI-02"
+  rationale: "RS.MI-02 \"Incidents are eradicated\": rotating exposed credentials and certificates removes what the wireless attack captured."
 - subject_id: PHL-M-018
   framework: nist-csf
   external_id: "DE.CM-02"
+  rationale: "DE.CM-02 \"The physical environment is monitored to find potentially adverse events\": the response starts from monitoring of gate activations and radio frames."
 - subject_id: PHL-M-018
   framework: nist-csf
   external_id: "RS.MI-01"
+  rationale: "RS.MI-01 \"Incidents are contained\": rotating the gate codes contains a replay in progress."

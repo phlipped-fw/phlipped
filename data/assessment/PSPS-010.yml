@@ -1,0 +1,9 @@
+id: PSPS-010
+question: "Staff Wi-Fi uses WPA2/WPA3-Enterprise (802.1X with EAP-TLS), with no shared pre-shared key?"
+weight: 6
+probes: [PHL-T-009]
+recommendation: "Move staff Wi-Fi to EAP-TLS and retire PSK SSIDs (PHL-M-008)."
+status: experimental
+version: 0.1.0
+added: 0.3.0
+modified: '2026-12-26'

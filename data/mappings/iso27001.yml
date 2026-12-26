@@ -2,99 +2,132 @@
 - subject_id: PHL-M-001
   framework: iso27001
   external_id: "A.7.2"
+  rationale: "A.7.2 \"Physical entry\": secure areas protected by entry controls and access points; badges that cannot be cloned make the entry control hold."
 - subject_id: PHL-M-001
   framework: iso27001
   external_id: "A.5.17"
+  rationale: "A.5.17 \"Authentication information\": the card's keys are authentication information; mutual authentication keeps them from being read and copied."
 - subject_id: PHL-M-002
   framework: iso27001
   external_id: "A.8.1"
+  rationale: "A.8.1 \"User endpoint devices\": information on endpoints is protected; blocking new HID devices on locked sessions protects the endpoint."
 - subject_id: PHL-M-002
   framework: iso27001
   external_id: "A.8.9"
+  rationale: "A.8.9 \"Configuration management\": the USB lockdown is a security configuration that is established, documented and enforced."
 - subject_id: PHL-M-003
   framework: iso27001
   external_id: "A.8.20"
+  rationale: "A.8.20 \"Networks security\": networks and network devices are secured; 802.1X on public ports keeps unknown devices off the network."
 - subject_id: PHL-M-003
   framework: iso27001
   external_id: "A.8.5"
+  rationale: "A.8.5 \"Secure authentication\": 802.1X is the authentication technology that controls access to the network port."
 - subject_id: PHL-M-004
   framework: iso27001
   external_id: "A.8.16"
+  rationale: "A.8.16 \"Monitoring activities\": networks are monitored for anomalous behaviour; a BSSID advertising the corporate SSID is such an anomaly."
 - subject_id: PHL-M-004
   framework: iso27001
   external_id: "A.8.20"
+  rationale: "A.8.20 \"Networks security\": detecting rogue access points protects the wireless network from an impostor."
 - subject_id: PHL-M-005
   framework: iso27001
   external_id: "A.7.2"
+  rationale: "A.7.2 \"Physical entry\": anti-passback and mantraps are entry controls at the access points."
 - subject_id: PHL-M-005
   framework: iso27001
   external_id: "A.7.3"
+  rationale: "A.7.3 \"Securing offices, rooms and facilities\": a mantrap on a sensitive perimeter secures the facility behind it."
 - subject_id: PHL-M-006
   framework: iso27001
   external_id: "A.7.2"
+  rationale: "A.7.2 \"Physical entry\": a gate or garage receiver is an access point; rolling codes keep a recorded signal from opening it."
 - subject_id: PHL-M-007
   framework: iso27001
   external_id: "A.8.9"
+  rationale: "A.8.9 \"Configuration management\": disabling LLMNR and NBT-NS and requiring SMB signing are secure configuration settings."
 - subject_id: PHL-M-007
   framework: iso27001
   external_id: "A.8.20"
+  rationale: "A.8.20 \"Networks security\": removing name-resolution poisoning and unsigned SMB protects traffic on the network."
 - subject_id: PHL-M-008
   framework: iso27001
   external_id: "A.8.5"
+  rationale: "A.8.5 \"Secure authentication\": EAP-TLS replaces a shared Wi-Fi key with certificate-based authentication."
 - subject_id: PHL-M-008
   framework: iso27001
   external_id: "A.8.20"
+  rationale: "A.8.20 \"Networks security\": retiring PSK SSIDs secures the wireless network against handshake cracking."
 - subject_id: PHL-M-008
   framework: iso27001
   external_id: "A.8.24"
+  rationale: "A.8.24 \"Use of cryptography\": EAP-TLS rests on certificates and per-session keys, a defined use of cryptography."
 - subject_id: PHL-M-009
   framework: iso27001
   external_id: "A.8.5"
+  rationale: "A.8.5 \"Secure authentication\": phishing-resistant MFA is a secure authentication technology."
 - subject_id: PHL-M-010
   framework: iso27001
   external_id: "A.8.22"
+  rationale: "A.8.22 \"Segregation of networks\": guest Wi-Fi is a separate group of users kept apart from internal services."
 - subject_id: PHL-M-011
   framework: iso27001
   external_id: "A.5.9"
+  rationale: "A.5.9 \"Inventory of information and other associated assets\": inventory-tracked cables are assets in the inventory."
 - subject_id: PHL-M-011
   framework: iso27001
   external_id: "A.8.1"
+  rationale: "A.8.1 \"User endpoint devices\": data blockers protect endpoints from a cable that injects keystrokes or opens a radio link."
 - subject_id: PHL-M-012
   framework: iso27001
   external_id: "A.7.10"
+  rationale: "A.7.10 \"Storage media\": disabling mass storage on shared endpoints controls removable media."
 - subject_id: PHL-M-012
   framework: iso27001
   external_id: "A.8.1"
+  rationale: "A.8.1 \"User endpoint devices\": the session timeout and the media block protect unattended endpoints."
 - subject_id: PHL-M-012
   framework: iso27001
   external_id: "A.8.12"
+  rationale: "A.8.12 \"Data leakage prevention\": blocking USB mass storage closes a leakage channel on kiosks."
 - subject_id: PHL-M-012
   framework: iso27001
   external_id: "A.8.24"
+  rationale: "A.8.24 \"Use of cryptography\": disk encryption protects the data if the endpoint or its disk is taken."
 - subject_id: PHL-M-013
   framework: iso27001
   external_id: "A.7.9"
+  rationale: "A.7.9 \"Security of assets off-premises\": vehicles and their keys are assets used off-premises; pouches and disabled keyless entry protect them."
 - subject_id: PHL-M-014
   framework: iso27001
   external_id: "A.5.26"
+  rationale: "A.5.26 \"Response to information security incidents\": isolating and revoking follows a documented response procedure."
 - subject_id: PHL-M-015
   framework: iso27001
   external_id: "A.5.26"
+  rationale: "A.5.26 \"Response to information security incidents\": revoking the UID and inspecting the last user is the response procedure for a cloned badge."
 - subject_id: PHL-M-015
   framework: iso27001
   external_id: "A.7.2"
+  rationale: "A.7.2 \"Physical entry\": revoking a cloned UID restores the entry control."
 - subject_id: PHL-M-016
   framework: iso27001
   external_id: "A.5.26"
+  rationale: "A.5.26 \"Response to information security incidents\": quarantine and credential reset are the response procedure for a rogue device."
 - subject_id: PHL-M-017
   framework: iso27001
   external_id: "A.5.17"
+  rationale: "A.5.17 \"Authentication information\": rotating exposed credentials and certificates manages authentication information after compromise."
 - subject_id: PHL-M-017
   framework: iso27001
   external_id: "A.5.26"
+  rationale: "A.5.26 \"Response to information security incidents\": rotation is the response step after a wireless compromise."
 - subject_id: PHL-M-018
   framework: iso27001
   external_id: "A.5.26"
+  rationale: "A.5.26 \"Response to information security incidents\": handling a sub-GHz replay as an intrusion follows the response procedure."
 - subject_id: PHL-M-018
   framework: iso27001
   external_id: "A.7.4"
+  rationale: "A.7.4 \"Physical security monitoring\": premises are monitored for unauthorised physical access; a replayed gate opening is such an access."

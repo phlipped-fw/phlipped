@@ -96,7 +96,7 @@ def test_real_detections_are_loaded_with_inline_logic():
     graph, errs = build()
     assert errs == []
     dets = {d["id"]: d for d in graph["detection"]}
-    assert set(dets) == {"PHL-D-002", "PHL-D-003", "PHL-D-011"}
+    assert set(dets) == {"PHL-D-002", "PHL-D-003", "PHL-D-004", "PHL-D-011"}
     for d in dets.values():
         assert "rule_file" not in d
         assert "detection:" in d["logic"] and "condition:" in d["logic"]

@@ -1,0 +1,45 @@
+id: PHL-D-004
+name: Sub-GHz replay of an enrolled gate code
+techniques: [PHL-T-004]
+data_sources: [PHL-DS-03, PHL-DS-01]
+platform: sigma
+logic: |
+  description: |
+    Detects a fixed-code gate or garage replay (PHL-T-004). A replayed frame carries the
+    enrolled code but comes from a different transmitter, so its RF fingerprint does not
+    match the enrolled remote's (Quintero et al., 2023, R409 in the review, detect replay
+    from the emitter's fingerprint with SDR). The SDR sensor near the gate decodes each
+    frame (for example with rtl_433) and compares its fingerprint with the enrolled
+    remote's; this detection takes its verdict as input. It alerts on an enrolled code
+    sent by a transmitter that is not the enrolled one, and raises the alert when the gate
+    controller opens on that code within 30 seconds. The fingerprint comparison itself
+    stays in the sensor; this release validates the SIEM side on synthetic events.
+  references:
+    - https://github.com/phlipped-fw/phlipped/blob/main/data/techniques/PHL-T-004.md
+    - https://doi.org/10.1016/j.rineng.2023.101243
+  logsource:
+    product: sdr_sensor, gate_controller
+    category: rf_frame, gate_event
+  detection:
+    replayed_frame:
+      rf_event: 'frame'
+      enrolled: 'yes'
+      fp_match: 'no'
+    gate_opened_on_it:
+      gate_event: 'open'
+      trigger: 'remote'
+      code_seen_in_replayed_frame_within: 30s
+    condition: replayed_frame or gate_opened_on_it
+  fields:
+    - sensor
+    - code
+    - gate_id
+    - fp_match
+  level: high
+false_positives:
+  - Enrolled remote with a new battery or after repair, whose fingerprint drifts; re-enrol it
+  - Sensor placed too far from the gate, where multipath distorts the fingerprint
+status: experimental
+version: 0.1.0
+added: 0.3.0
+modified: 2026-12-26

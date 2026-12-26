@@ -48,15 +48,15 @@ phlipped-assess report --in assessment.json --out report.html
 
 ## Status
 
-Version 0.2.0. Ten techniques, a provisional tactic axis, eight data sources, three
-detections, eighteen mitigations, six assessment items and 97 mappings (ATT&CK and
+Version 0.3.0. Ten techniques, a provisional tactic axis, eight data sources, four
+detections, eighteen mitigations, ten assessment items and 97 mappings (ATT&CK and
 D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and NIS2 per mitigation), all
 validated by the build and covered by tests. The tactic axis stays provisional: the
 systematic literature review found no defensive taxonomy to replace it. The
 documentation site is built with Material for MkDocs from `phlipped.json` and
-deploys through Cloudflare Pages (see `DEPLOY.md`). The three detections have Wazuh
+deploys through Cloudflare Pages (see `DEPLOY.md`). The four detections have Wazuh
 rules that `lab/validate.py` checks against synthetic attack and benign events in a
-real Wazuh manager, in CI. Detection coverage for the other seven techniques and
+real Wazuh manager, in CI. Detection coverage for the other six techniques and
 tuning on production telemetry are future work.
 
 ## License

@@ -1,0 +1,9 @@
+id: PSPS-007
+question: "No reader accepts MIFARE Classic credentials (cards migrated to DESFire EV2/EV3 or an equivalent with mutual authentication)?"
+weight: 8
+probes: [PHL-T-003]
+recommendation: "Retire MIFARE Classic: migrate badges to DESFire EV2/EV3 or Seos with diversified keys (PHL-M-001)."
+status: experimental
+version: 0.1.0
+added: 0.3.0
+modified: '2026-12-26'

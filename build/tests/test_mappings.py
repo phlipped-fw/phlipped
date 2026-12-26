@@ -118,3 +118,13 @@ def test_mapping_ids_must_match_their_framework_format():
     good = [_row(framework="nist-csf", external_id="PR.AA-06"), _row(framework="iso27001", external_id="A.7.2"),
             _row(framework="nis2", external_id="Art.21(2)(i)")]
     assert validate_mappings(good, "x.yml") == []
+
+
+def test_every_compliance_mapping_cites_its_clause():
+    # acceptance criterion for the compliance relations: each one quotes the clause it rests on
+    rows, errs = load_mappings()
+    assert errs == []
+    compliance = [r for r in rows if r["framework"] in {"nist-csf", "iso27001", "nis2"}]
+    assert len(compliance) == 78
+    for r in compliance:
+        assert r["external_id"] in r.get("rationale", ""), r

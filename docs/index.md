@@ -13,4 +13,4 @@ The name expands to Physical Layered Intrusion Prevention, Protection and Evalua
 
 </div>
 
-This is version 0.2.0. The [about page](about.md), under Reference, lists what is complete and what is future work.
+This is version 0.3.0. The [about page](about.md), under Reference, lists what is complete and what is future work.

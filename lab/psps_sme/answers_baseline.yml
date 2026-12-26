@@ -5,3 +5,7 @@ PSPS-003: false  # little separation between office and production networks (sta
 PSPS-004: false  # no in-house operations centre, no wireless monitoring (stated)
 PSPS-005: true   # assumed: anti-passback on at the main staff entrance, a stock pacs feature
 PSPS-006: false  # assumed: cameras installed but coverage never walked against blind spots
+PSPS-007: false  # mifare classic cards (stated in the case)
+PSPS-008: false  # assumed: cables and chargers bought ad hoc, no inventory
+PSPS-009: false  # shared factory-floor workstations, no usb lockdown (stated + assumed)
+PSPS-010: false  # assumed: one shared wi-fi key for staff, usual in a small sme

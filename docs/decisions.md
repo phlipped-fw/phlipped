@@ -184,6 +184,16 @@ The systematic review sorted the literature by where an attack enters the organi
 
 **Cost to reverse:** low. One schema field, ten data edits.
 
+## D12. A layer 0 detection taken from the review
+
+**Date:** 2026-12-26. **Status:** accepted.
+
+All three detections of v0.2.0 came from the alpha, and none watched radio, although the review names the radio physical layer as the telemetry of layer 0 and finds its detectors only inside fobs, cars and readers. PHL-D-004 brings one of those detectors into the SIEM. Quintero et al. (2023, R409 in the review) detect a replayed signal from the transmitter's RF fingerprint, captured with an SDR. The SDR sensor at the gate applies that check and reports its verdict per frame; Wazuh alerts on an enrolled code from an unknown transmitter, and raises the alert when the gate opens on that code within 30 seconds. The fingerprinting stays in the sensor, so v0.3.0 validates the SIEM correlation on synthetic events, not the radio side.
+
+**Alternative considered:** alerting on out-of-hours gate openings with no matching tenant credential, as the technique page had planned. Rejected for now, because it needs a tenant schedule the lab does not have and the review gives it no support.
+
+**Cost to reverse:** low. One detection, four Wazuh rules, six samples.
+
 ## Alternatives considered, D1 to D10
 
 | # | Alternative | Why it was rejected |
@@ -215,6 +225,7 @@ The systematic literature review (see [research](start/research.md)) ran from 24
 | D9 | Open: the review found no defensive taxonomy across layers 0 and 1, so the axis stays provisional. |
 | D10 | Open. |
 | D11 | Added during the review, on the entry layers the protocol already used. |
+| D12 | Added after the review (v0.3.0), on R409's replay detection by transmitter fingerprint. |
 
 ## Open modelling question: the telemetry mismatch
 

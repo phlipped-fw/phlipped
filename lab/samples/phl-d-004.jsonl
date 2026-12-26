@@ -1,0 +1,6 @@
+{"expect": null, "event": {"rf_event": "frame", "sensor": "SDR-GATE-1", "code": "A5F00F", "enrolled": "yes", "fp_match": "yes"}}
+{"expect": null, "event": {"gate_event": "open", "gate_id": "GATE-YARD", "trigger": "remote", "code": "A5F00F"}}
+{"expect": null, "event": {"rf_event": "frame", "sensor": "SDR-GATE-1", "code": "3C0FF0", "enrolled": "no", "fp_match": "no"}}
+{"expect": null, "event": {"gate_event": "open", "gate_id": "GATE-YARD", "trigger": "keypad", "code": "none"}}
+{"expect": "100241", "event": {"rf_event": "frame", "sensor": "SDR-GATE-1", "code": "7E1E1E", "enrolled": "yes", "fp_match": "no"}}
+{"expect": "100243", "event": {"gate_event": "open", "gate_id": "GATE-YARD", "trigger": "remote", "code": "7E1E1E"}}

@@ -5,3 +5,7 @@ PSPS-003: false
 PSPS-004: true
 PSPS-005: true
 PSPS-006: true   # one walkthrough to check camera coverage
+PSPS-007: false  # cards not replaced in this phase
+PSPS-008: false  # no hardware bought in this phase
+PSPS-009: true   # same gpo change as the usb hid policy
+PSPS-010: false  # needs a pki, not in this phase

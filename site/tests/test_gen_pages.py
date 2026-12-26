@@ -109,3 +109,12 @@ def test_catalog_index_lists_every_technique():
 def test_detection_index_links_covered_techniques():
     md = g.detection_index([{"id": "PHL-D-002", "name": "X", "techniques": ["PHL-T-002"]}])
     assert "| Techniques |" in md and "[PHL-T-002](../techniques/PHL-T-002.md)" in md
+
+
+def test_rationale_table_lists_only_rows_with_a_rationale():
+    md = g.rationale_table([
+        {"subject_id": "PHL-M-001", "framework": "nis2", "external_id": "Art.21(2)(i)", "rationale": "Art.21(2)(i) access | control"},
+        {"subject_id": "PHL-T-001", "framework": "attack", "external_id": "T1200"},
+    ])
+    assert md.count("\n") == 3 and "Art.21(2)(i)" in md and "T1200" not in md
+    assert "access \\| control" in md

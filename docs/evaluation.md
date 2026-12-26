@@ -24,6 +24,8 @@ How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged
 
 Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creation) 2/2 positive, 3/3 benign. PHL-D-003 (badge cloning, three correlation rules on access-control events) 3/3 positive, 7/7 benign. PHL-D-011 (rogue single-board computer through DHCP lease OUIs) 2/2 positive, 2/2 benign. The same check runs on every push as the CI `detections` job.
 
+**v0.3.0 (2026-12-26).** PHL-D-004 (sub-GHz replay of an enrolled gate code) added 6 samples: 2/2 positive (the replayed frame, then the gate opening on it), 4/4 benign (enrolled remote and its opening, a neighbour's remote, a keypad opening). All 25 samples match (9 positive, 16 benign). Stock Wazuh 4.9.0 on the same 25: 16/16 benign quiet, 0/9 positives. The samples are synthetic and the fingerprint verdict is an input, so this checks the correlation, not RF fingerprinting.
+
 The stock baseline is the one that matters to a defender: out of the box, Wazuh raises nothing on a keystroke-injection process chain, a cloned-badge pattern or a single-board computer joining the LAN. These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
 
 ### Real-device run of PHL-D-002
@@ -46,7 +48,7 @@ The agent stayed connected afterwards. Over the next three weeks (02/12 to 23/12
 
 ### Functional and coverage
 
-85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, has been added since. Line coverage of the Python source is 89 % (482 statements, 52 missed), spread over the page generator (23), the build (12), the assessment command line (9) and `site/hooks.py` (8).
+85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, was added after the release, and v0.3.0 brings the suite to 88 (rationale per compliance mapping, every technique probed by the assessment, the rationale table on the site). Line coverage of the Python source is 89 % (482 statements, 52 missed), spread over the page generator (23), the build (12), the assessment command line (9) and `site/hooks.py` (8).
 
 ### Static analysis
 
