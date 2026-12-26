@@ -58,7 +58,9 @@ Date: 2026-10-27.
 `cost_eur` and `effort_hours` are optional on a mitigation. Only the five
 mitigations that came from the real assessment checklist carry those figures, copied
 over verbatim. The thirteen mitigations derived from technique prose carry neither
-field. The systematic review fills them with sourced values.
+field. The plan was for the systematic review to fill them with sourced values; it
+found none (no included study reports the cost of a countermeasure in operation, see
+the table below), so they stay empty (note added 26/12/2026).
 
 Why: a framework headed for academic review must not ship invented cost and effort
 estimates. An absent field is honest; a made-up figure with a comment is not.

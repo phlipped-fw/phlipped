@@ -127,7 +127,7 @@ R335,excluir,,E4,,n/a,,riscos de IA
 R336,excluir,,E4,,n/a,,"DoS no protocolo Matter, lógico"
 R337,excluir,,E4,,n/a,,saúde pública
 R338,excluir,,E4,,n/a,,localização de smartphone no veículo
-R339,incluir,incluir,,QI2+QI3,1,HID/USB,"reintegrado 25/11/2026: R365 (versão de revista) não obtido, fica esta versão (D6)"
+R339,incluir,incluir,,QI2+QI3,1,HID/USB,"reintegrado 25/11/2026: R365 (versão de revista) não obtido, fica esta versão (DV6)"
 R340,excluir,,E4,,n/a,,medicina
 R341,incluir,incluir,,QI2,0,RFID/NFC,deteção de clonagem RFID por trajetórias
 R342,incluir,incluir,,QI2,1,HID/USB,"deteção de injeção HID via IP KVM por temporização, avaliada em hardware real"
