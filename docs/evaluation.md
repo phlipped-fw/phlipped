@@ -1,6 +1,6 @@
 # Evaluation
 
-How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged in `v0.2.0`) was tested, against which baseline, and what came out. The metrics and pass criteria were fixed before running anything. All runs happened on 2026-11-24 in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site.
+How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged in `v0.2.0`) was tested, against which baseline, and what came out. The metrics and pass criteria were fixed before running anything. All runs happened on 2026-11-24 in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site. The detection lab and the tests were rerun on `v0.3.0` on 2026-12-26 (below).
 
 ## 1. Plan
 
@@ -48,7 +48,7 @@ The agent stayed connected afterwards. Over the next three weeks (02/12 to 23/12
 
 ### Functional and coverage
 
-85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, was added after the release, and v0.3.0 brings the suite to 88 (rationale per compliance mapping, every technique probed by the assessment, the rationale table on the site). Line coverage of the Python source is 89 % (482 statements, 52 missed), spread over the page generator (23), the build (12), the assessment command line (9) and `site/hooks.py` (8).
+85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, was added after the release, and v0.3.0 brings the suite to 89 (rationale per compliance mapping, every technique probed by the assessment, the rationale table on the site). Line coverage of the Python source at v0.3.0 is 90 % (492 statements, 51 missed), spread over the page generator (22), the build (12), the assessment command line (9) and `site/hooks.py` (8).
 
 ### Static analysis
 
