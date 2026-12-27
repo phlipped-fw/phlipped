@@ -24,7 +24,7 @@ RULES = LAB.parent / "rules" / "wazuh"
 PY = "/var/ossec/framework/python/bin/python3"
 DOCKER = shutil.which("docker") or shutil.which("podman") or "docker"
 
-# runs inside the container: one json event per stdin line, prints the rule ids it alerted on
+# runs inside the container: one json event per stdin line, prints the rule ids that event raised
 CLIENT = r"""
 import json, socket, sys, time
 ALERTS = "/var/ossec/logs/alerts/alerts.json"
@@ -38,7 +38,9 @@ for line in sys.stdin:
     s.send((head + json.dumps(ev)).encode())
     time.sleep(float(sys.argv[1]))
     lines = [l for l in open(ALERTS).readlines() if l.endswith("\n")]  # skip a half-written line
-    print(json.dumps([json.loads(l)["rule"]["id"] for l in lines[seen:]]), flush=True)
+    # keep alerts raised by our injected events only; the manager's own startup scans (sca, monitord) land mid-replay
+    alerts = [json.loads(l) for l in lines[seen:]]
+    print(json.dumps([a["rule"]["id"] for a in alerts if a.get("location") in ("EventChannel", "phlipped-lab")]), flush=True)
     seen = len(lines)
 """
 

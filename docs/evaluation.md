@@ -26,6 +26,8 @@ Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creatio
 
 **v0.3.0 (2026-12-26).** PHL-D-004 (sub-GHz replay of an enrolled gate code) added 6 samples: 2/2 positive (the replayed frame, then the gate opening on it), 4/4 silent (enrolled remote and its opening, a neighbour's remote, a keypad opening). All 25 samples match (9 that must alert, 16 that must stay silent). Stock Wazuh 4.9.0 on the same 25: all 16 events that must stay silent are silent, 0/9 positives. The samples are synthetic and the fingerprint verdict is an input, so this checks the correlation, not RF fingerprinting.
 
+Since `v0.3.11` the stock run counts only alerts raised by the replayed events. Before that, the manager's own startup scans (rules 19003 to 19009 and 502) could land in a sample's window, so the stock count could vary between runs; the stock figures above match the filtered runs, repeated on 27/12/2026 for the 19 samples of `v0.2.0` and the 25 of `v0.3.0`.
+
 The stock baseline is the one that matters to a defender: out of the box, Wazuh raises nothing on a keystroke-injection process chain, a cloned-badge pattern or a single-board computer joining the LAN. These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
 
 ### Real-device run of PHL-D-002

@@ -3,6 +3,10 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.11 (2026-12-27)
+
+`lab/validate.py` counts only alerts raised by the replayed events. The manager's own startup scans (SCA rules 19003 to 19009, monitord 502) could land mid-replay, which made `--stock` vary between runs: a silent sample could fail and a missed positive could pass. The PHLIPPED run was unaffected (it already kept only 1002xx rules). Rerun on Docker and on rootless Podman with SELinux enforcing: 25/25, and stock 16/25 with 0 of 9 positives on every run, as published; stock on the `v0.2.0` samples 12/19 with 0 of 7, as published.
+
 ## 0.3.10 (2026-12-27)
 
 Home page: "Where to start" becomes "Are you…", and the audience headings read as questions ("A defender or SOC analyst?", "A developer or contributor?" instead of "Builder").

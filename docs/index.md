@@ -63,4 +63,4 @@ Each technique records the attacker's side and the defender's side across three 
 
 </div>
 
-This is version 0.3.10, a first open version. The [about page](about.md) lists what is complete and what is future work.
+This is version 0.3.11, a first open version. The [about page](about.md) lists what is complete and what is future work.
