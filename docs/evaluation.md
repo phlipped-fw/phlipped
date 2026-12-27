@@ -1,6 +1,6 @@
 # Evaluation
 
-How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged in `v0.2.0`) was tested, against which baseline, and what came out. The metrics and pass criteria were written before the tests ran, but in the same commit as the results, so the history does not prove the order; the stock baseline was added after the first run. The synthetic tests ran on 2026-11-24, the real-device run on 2026-12-02, and the scan of the published site and the build walkthrough on 2026-12-05, all in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site. The detection lab and the tests were rerun on `v0.3.0` on 2026-12-26 (below).
+How `v0.2.0` (rules and tooling unchanged since `v0.1.0-alpha`) was tested, against which baseline, and what came out. The metrics and pass criteria were written before the tests ran, but in the same commit as the results, so the history does not prove the order; the stock baseline was added after the first run. The synthetic tests ran on 2026-11-24, the real-device run on 2026-12-02, and the scan of the published site and the build walkthrough on 2026-12-05, all in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site. The detection lab and the tests were rerun on `v0.3.0` on 2026-12-26 (below).
 
 ## 1. Plan
 
@@ -18,13 +18,13 @@ How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged
 
 | Rule set | Manager starts | Samples | Matched | FP | FN |
 |---|---|---|---|---|---|
-| Stock Wazuh 4.9.0 only | yes | 19 | 12 (benign only) | 0 | 7: no alert of any rule, stock or custom, at the default alert level on any sample |
-| Before v0.1 | no: `analysisd` CRITICAL 1220, syntax error on `win.eventdata.image` in rule 100202 | 19 | 0 | n.a. | 7 (no rule ever ran) |
-| v0.1 | yes | 19 (7 positive, 12 benign) | 19 | 0 | 0 |
+| Stock Wazuh 4.9.0 only | yes | 19 | 12 (expected silent only) | 0 | 7: no alert of any rule, stock or custom, at the default alert level on any sample |
+| Before `v0.1.0-alpha` | no: `analysisd` CRITICAL 1220, syntax error on `win.eventdata.image` in rule 100202 | 19 | 0 | n.a. | 7 (no rule ever ran) |
+| `v0.2.0` | yes | 19 (7 positive, 12 expected silent) | 19 | 0 | 0 |
 
-Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creation) 2/2 positive, 3/3 benign. PHL-D-003 (badge cloning, three correlation rules on access-control events) 3/3 positive, 7/7 benign. PHL-D-011 (rogue single-board computer through DHCP lease OUIs) 2/2 positive, 2/2 benign. The same check runs on every push as the CI `detections` job.
+Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creation) 2/2 positive, 3/3 silent. PHL-D-003 (badge cloning, three correlation rules on access-control events) 3/3 positive, 7/7 silent (four of them sub-threshold attack reads). PHL-D-011 (rogue single-board computer through DHCP lease OUIs) 2/2 positive, 2/2 silent. The same check runs on every push as the CI `detections` job.
 
-**v0.3.0 (2026-12-26).** PHL-D-004 (sub-GHz replay of an enrolled gate code) added 6 samples: 2/2 positive (the replayed frame, then the gate opening on it), 4/4 benign (enrolled remote and its opening, a neighbour's remote, a keypad opening). All 25 samples match (9 positive, 16 benign). Stock Wazuh 4.9.0 on the same 25: all 16 events that must stay silent are silent, 0/9 positives. The samples are synthetic and the fingerprint verdict is an input, so this checks the correlation, not RF fingerprinting.
+**v0.3.0 (2026-12-26).** PHL-D-004 (sub-GHz replay of an enrolled gate code) added 6 samples: 2/2 positive (the replayed frame, then the gate opening on it), 4/4 silent (enrolled remote and its opening, a neighbour's remote, a keypad opening). All 25 samples match (9 that must alert, 16 that must stay silent). Stock Wazuh 4.9.0 on the same 25: all 16 events that must stay silent are silent, 0/9 positives. The samples are synthetic and the fingerprint verdict is an input, so this checks the correlation, not RF fingerprinting.
 
 The stock baseline is the one that matters to a defender: out of the box, Wazuh raises nothing on a keystroke-injection process chain, a cloned-badge pattern or a single-board computer joining the LAN. These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
 
