@@ -2,9 +2,8 @@
 
 Reads phlipped.json (plus the Wazuh rules and lab samples for the detection
 pages) and writes per-object pages, the tactic matrix and the mappings page
-into the docs tree, in English and Portuguese (`<page>.pt.md`). site/hooks.py
-calls `generate()` before MkDocs collects files, so the i18n plugin sees the
-pages as ordinary docs. The builders are pure functions returning markdown so
+into the docs tree. site/hooks.py calls `generate()` before MkDocs collects
+files, so the pages are ordinary docs. The builders are pure functions returning markdown so
 they can be tested without MkDocs.
 """
 import json
@@ -16,70 +15,35 @@ import yaml
 FRAMEWORK_LABELS = {"attack": "ATT&CK", "d3fend": "D3FEND", "iso27001": "ISO/IEC 27001", "nis2": "NIS2", "nist-csf": "NIST CSF 2.0"}
 COMPLIANCE = ("iso27001", "nis2", "nist-csf")
 REPO_BLOB = "https://github.com/phlipped-fw/phlipped/blob/main/"
-LANGS = {"en": "", "pt": ".pt"}
 
 L = {
-    "en": {
-        "layer": {0: "0 (radio, physical credentials)", 1: "1 (physical link)"},
-        "attacker": "Attacker side", "defender": "Defender side",
-        "entry_layer": "Entry layer", "severity": "Severity", "access": "Physical access", "time": "Time on target",
-        "skill": "Skill level", "hardware": "Hardware", "tools": "Known tools", "tactics": "Tactics",
-        "detect": "Detect", "prevent": "Prevent", "respond": "Respond", "telemetry": "Telemetry",
-        "none_yet": "none yet", "observables": "What it leaves behind", "notes": "Analyst notes",
-        "skill_of": "of 5", "data_note": "",
-        "cat_title": "Technique catalogue",
-        "cat_intro": "Every physical proximity technique PHLIPPED covers, with where it enters, how severe it is and what the framework offers against it. Open a technique for the attacker and defender sides.",
-        "id": "ID", "name": "Name", "layer_col": "Layer", "detection_col": "Detection", "mitigations_col": "Mitigations",
-        "det_title": "Detections", "det_intro": "Detection rules over access control, network, endpoint and radio telemetry. Each one is validated on a real Wazuh manager in the lab.",
-        "mit_title": "Mitigations", "mit_intro": "Prevention and response measures, each linked to the techniques it addresses and to the compliance controls it satisfies.",
-        "techniques": "Techniques", "phase": "Phase",
-        "validated": "Validated", "validated_body": "Replayed through a real Wazuh 4.9.0 manager by `lab/validate.py` on every push: {n} samples ({p} attack, {b} benign), and each must raise exactly the rule it expects. Samples: {links}.",
-        "covers": "Covers", "wazuh": "Wazuh rules", "rule": "Rule", "level": "Level", "fires": "What it fires on",
-        "logic": "Rule logic (portable YAML)", "fps": "Known false positives",
-        "addresses": "Addresses", "indicative_cost": "Indicative cost", "effort": "Effort", "hours": "h",
-        "controls": "Compliance controls", "framework": "Framework", "control": "Control", "why": "Why it holds",
-        "matrix_title": "Tactic matrix",
-        "matrix_intro": "Which tactic each technique serves. The tactics axis is still a draft.",
-        "technique": "Technique", "tactic_defs": "The five tactics",
-        "map_title": "Mappings",
-        "map_intro": "How PHLIPPED lines up with the frameworks a defender already uses: techniques to MITRE ATT&CK and D3FEND, mitigations to ISO/IEC 27001:2022 Annex A, NIS2 Article 21(2) and NIST CSF 2.0. Four layer 0 techniques have no ATT&CK entry at all.",
-        "map_t": "Techniques to ATT&CK and D3FEND", "map_m": "Mitigations to compliance controls",
-        "mitigation": "Mitigation", "why_title": "Why each compliance mapping holds", "subject": "Subject",
-        "overview": "Overview",
-    },
-    "pt": {
-        "layer": {0: "0 (rádio, credenciais físicas)", 1: "1 (ligação física)"},
-        "attacker": "Lado do atacante", "defender": "Lado do defensor",
-        "entry_layer": "Camada de entrada", "severity": "Severidade", "access": "Acesso físico", "time": "Tempo no alvo",
-        "skill": "Nível de competência", "hardware": "Hardware", "tools": "Ferramentas conhecidas", "tactics": "Táticas",
-        "detect": "Detetar", "prevent": "Prevenir", "respond": "Responder", "telemetry": "Telemetria",
-        "none_yet": "ainda nenhuma", "observables": "O que deixa para trás", "notes": "Notas do analista",
-        "skill_of": "de 5",
-        "data_note": "!!! note \"Texto do catálogo\"\n    As etiquetas desta página estão em português; as descrições dos objetos do catálogo vêm dos dados do framework, que estão em inglês.",
-        "cat_title": "Catálogo de técnicas",
-        "cat_intro": "Todas as técnicas de proximidade física que o PHLIPPED cobre, com a camada por onde entram, a severidade e o que o framework oferece contra elas. Abra uma técnica para ver o lado do atacante e o do defensor.",
-        "id": "ID", "name": "Nome", "layer_col": "Camada", "detection_col": "Deteção", "mitigations_col": "Mitigações",
-        "det_title": "Deteções", "det_intro": "Regras de deteção sobre telemetria de controlo de acessos, rede, postos e rádio. Cada uma é validada num gestor Wazuh real, em laboratório.",
-        "mit_title": "Mitigações", "mit_intro": "Medidas de prevenção e de resposta, cada uma ligada às técnicas que trata e aos controlos de conformidade que cumpre.",
-        "techniques": "Técnicas", "phase": "Fase",
-        "validated": "Validada", "validated_body": "Reproduzida num gestor Wazuh 4.9.0 real pelo `lab/validate.py` em cada push: {n} amostras ({p} de ataque, {b} benignas), e cada uma tem de disparar exatamente a regra esperada. Amostras: {links}.",
-        "covers": "Cobre", "wazuh": "Regras Wazuh", "rule": "Regra", "level": "Nível", "fires": "Quando dispara",
-        "logic": "Lógica da regra (YAML portável)", "fps": "Falsos positivos conhecidos",
-        "addresses": "Trata", "indicative_cost": "Custo indicativo", "effort": "Esforço", "hours": "h",
-        "controls": "Controlos de conformidade", "framework": "Referencial", "control": "Controlo", "why": "Porque se aplica",
-        "matrix_title": "Matriz de táticas",
-        "matrix_intro": "A que tática serve cada técnica. O eixo das táticas ainda é um rascunho.",
-        "technique": "Técnica", "tactic_defs": "As cinco táticas",
-        "map_title": "Mapeamentos",
-        "map_intro": "Como o PHLIPPED se alinha com os referenciais que o defensor já usa: técnicas para MITRE ATT&CK e D3FEND, mitigações para o Anexo A da ISO/IEC 27001:2022, o artigo 21.º, n.º 2, da NIS2 e o NIST CSF 2.0. Quatro técnicas da camada 0 não têm qualquer entrada no ATT&CK.",
-        "map_t": "Técnicas para ATT&CK e D3FEND", "map_m": "Mitigações para controlos de conformidade",
-        "mitigation": "Mitigação", "why_title": "Porque se aplica cada mapeamento de conformidade", "subject": "Objeto",
-        "overview": "Visão geral",
-    },
+    "layer": {0: "0 (radio, physical credentials)", 1: "1 (physical link)"},
+    "attacker": "Attacker side", "defender": "Defender side",
+    "entry_layer": "Entry layer", "severity": "Severity", "access": "Physical access", "time": "Time on target",
+    "skill": "Skill level", "hardware": "Hardware", "tools": "Known tools", "tactics": "Tactics",
+    "detect": "Detect", "prevent": "Prevent", "respond": "Respond", "telemetry": "Telemetry",
+    "none_yet": "none yet", "observables": "What it leaves behind", "notes": "Analyst notes",
+    "skill_of": "of 5",
+    "cat_title": "Technique catalogue",
+    "cat_intro": "Every physical proximity technique PHLIPPED covers, with where it enters, how severe it is and what the framework offers against it. Open a technique for the attacker and defender sides.",
+    "id": "ID", "name": "Name", "layer_col": "Layer", "detection_col": "Detection", "mitigations_col": "Mitigations",
+    "det_title": "Detections", "det_intro": "Detection rules over access control, network, endpoint and radio telemetry. Each one is validated on a real Wazuh manager in the lab.",
+    "mit_title": "Mitigations", "mit_intro": "Prevention and response measures, each linked to the techniques it addresses and to the compliance controls it satisfies.",
+    "techniques": "Techniques", "phase": "Phase",
+    "validated": "Validated", "validated_body": "Replayed through a real Wazuh 4.9.0 manager by `lab/validate.py` on every push: {n} samples ({p} attack, {b} benign), and each must raise exactly the rule it expects. Samples: {links}.",
+    "covers": "Covers", "wazuh": "Wazuh rules", "rule": "Rule", "level": "Level", "fires": "What it fires on",
+    "logic": "Rule logic (portable YAML)", "fps": "Known false positives",
+    "addresses": "Addresses", "indicative_cost": "Indicative cost", "effort": "Effort", "hours": "h",
+    "controls": "Compliance controls", "framework": "Framework", "control": "Control", "why": "Why it holds",
+    "matrix_title": "Tactic matrix",
+    "matrix_intro": "Which tactic each technique serves. The tactics axis is still a draft.",
+    "technique": "Technique", "tactic_defs": "The five tactics",
+    "map_title": "Mappings",
+    "map_intro": "How PHLIPPED lines up with the frameworks a defender already uses: techniques to MITRE ATT&CK and D3FEND, mitigations to ISO/IEC 27001:2022 Annex A, NIS2 Article 21(2) and NIST CSF 2.0. Four layer 0 techniques have no ATT&CK entry at all.",
+    "map_t": "Techniques to ATT&CK and D3FEND", "map_m": "Mitigations to compliance controls",
+    "mitigation": "Mitigation", "why_title": "Why each compliance mapping holds", "subject": "Subject",
+    "overview": "Overview",
 }
-PHASE = {"en": {"prevent": "prevent", "respond": "respond"}, "pt": {"prevent": "prevenção", "respond": "resposta"}}
-ACCESS = {"en": {}, "pt": {"touch": "toque", "proximity": "proximidade", "line-of-sight": "linha de vista",
-                           "remote": "remoto", "none": "nenhum", "brief": "breve", "unattended": "sem vigilância"}}
 
 
 def _present(value):
@@ -158,8 +122,8 @@ def _card(title, rows):
     return lines
 
 
-def technique_page(t, matrix, ctx=None, lang="en"):
-    l, c = L[lang], _ctx(ctx)
+def technique_page(t, matrix, ctx=None):
+    l, c = L, _ctx(ctx)
     prereq = t.get("prerequisites", {})
     ds = {d["id"]: d["name"] for d in c["data_sources"]}
     tac = {x["id"]: x["name"] for x in c["tactics"]}
@@ -169,8 +133,6 @@ def technique_page(t, matrix, ctx=None, lang="en"):
     if _present(t.get("category")):
         out += ["---", "tags:", f"  - {t['category']}", "---", ""]
     out += [f"# {t['id']}: {t['name']}", ""]
-    if lang != "en" and l["data_note"]:
-        out += [l["data_note"], ""]
     if lede:
         out += [f'<p class="phl-lede">{lede}</p>', ""]
     sev = f"{t['severity']:.1f} / 10" if t.get("severity") is not None else None
@@ -180,7 +142,7 @@ def technique_page(t, matrix, ctx=None, lang="en"):
         (l["entry_layer"], l["layer"].get(t.get("entry_layer"))),
         (l["severity"], sev),
         (l["tactics"], ", ".join(tac.get(x, x) for x in t.get("tactics", []))),
-        (l["access"], ACCESS[lang].get(access, access) if access else None),
+        (l["access"], access),
         (l["time"], f"{prereq['time_seconds']} s" if prereq.get("time_seconds") is not None else None),
         (l["skill"], skill),
         (l["hardware"], ", ".join(prereq["hardware"]) if _present(prereq.get("hardware")) else None),
@@ -236,13 +198,11 @@ def sample_counts(sample_dir):
     return out
 
 
-def detection_page(d, ctx=None, lab=None, lang="en"):
-    l, c = L[lang], _ctx(ctx)
+def detection_page(d, ctx=None, lab=None):
+    l, c = L, _ctx(ctx)
     lab = lab or {}
     ds = {x["id"]: x["name"] for x in c["data_sources"]}
     out = [f"# {d['id']}: {d['name']}", ""]
-    if lang != "en" and l["data_note"]:
-        out += [l["data_note"], ""]
     try:
         desc = (yaml.safe_load(d.get("logic") or "") or {}).get("description")
     except yaml.YAMLError:
@@ -270,17 +230,15 @@ def detection_page(d, ctx=None, lab=None, lang="en"):
     return "\n".join(out) + "\n"
 
 
-def mitigation_page(m, ctx=None, mappings=None, lang="en"):
-    l, c = L[lang], _ctx(ctx)
+def mitigation_page(m, ctx=None, mappings=None):
+    l, c = L, _ctx(ctx)
     names = {t["id"]: t["name"] for t in ctx.get("techniques", [])} if ctx else {}
     out = [f"# {m['id']}: {m['name']}", ""]
-    if lang != "en" and l["data_note"]:
-        out += [l["data_note"], ""]
     if _present(m.get("description")):
         out += [f'<p class="phl-lede">{_cell(m["description"])}</p>', ""]
     facts = []
     if _present(m.get("phase")):
-        facts.append(f"**{l['phase']}:** {PHASE[lang].get(m['phase'], m['phase'])}")
+        facts.append(f"**{l['phase']}:** {m['phase']}")
     if m.get("cost_eur") is not None:
         facts.append(f"**{l['indicative_cost']}:** {m['cost_eur']} EUR")
     if m.get("effort_hours") is not None:
@@ -298,8 +256,8 @@ def mitigation_page(m, ctx=None, mappings=None, lang="en"):
     return "\n".join(out) + "\n"
 
 
-def matrix_table(tactics, techniques, lang="en"):
-    l = L[lang]
+def matrix_table(tactics, techniques):
+    l = L
     cols = sorted(tactics, key=lambda x: x["order"])
     out = [f"| {l['technique']} | " + " | ".join(_cell(c["name"]) for c in cols) + " |",
            "|---|" + ":---:|" * len(cols)]
@@ -312,8 +270,8 @@ def matrix_table(tactics, techniques, lang="en"):
     return "\n".join(out) + "\n"
 
 
-def mappings_table(matrix, names=None, lang="en"):
-    l, names = L[lang], names or {}
+def mappings_table(matrix, names=None):
+    l, names = L, names or {}
     techs = sorted(s for s in matrix if s.startswith("PHL-T-"))
     others = sorted(s for s in matrix if not s.startswith("PHL-T-"))
     out = []
@@ -332,9 +290,9 @@ def mappings_table(matrix, names=None, lang="en"):
     return "\n".join(out).lstrip("\n") + "\n"
 
 
-def rationale_table(rows, lang="en"):
+def rationale_table(rows):
     """One line per compliance relation with the clause it rests on."""
-    l = L[lang]
+    l = L
     out = [f"| {l['subject']} | {l['framework']} | {l['control']} | {l['why']} |", "|---|---|---|---|"]
     for r in rows:
         if r.get("rationale"):
@@ -343,8 +301,8 @@ def rationale_table(rows, lang="en"):
     return "\n".join(out) + "\n"
 
 
-def catalog_index(techniques, ctx=None, lang="en"):
-    l, c = L[lang], _ctx(ctx)
+def catalog_index(techniques, ctx=None):
+    l, c = L, _ctx(ctx)
     out = [f"# {l['cat_title']}", "", l["cat_intro"], "",
            f"| {l['id']} | {l['name']} | {l['layer_col']} | {l['severity']} | {l['detection_col']} | {l['mitigations_col']} |",
            "|---|---|:---:|:---:|---|:---:|"]
@@ -357,8 +315,8 @@ def catalog_index(techniques, ctx=None, lang="en"):
     return "\n".join(out) + "\n"
 
 
-def _index(title, intro, items, lang, extra=None):
-    l = L[lang]
+def _index(title, intro, items, extra=None):
+    l = L
     head = f"| {l['id']} | {l['name']} | {l['techniques']} |" + (f" {extra[0]} |" if extra else "")
     out = [f"# {title}", "", intro, "", head, "|---|---|---|" + ("---|" if extra else "")]
     for i in items:
@@ -368,15 +326,15 @@ def _index(title, intro, items, lang, extra=None):
     return "\n".join(out) + "\n"
 
 
-def detection_index(detections, lang="en"):
-    l = L[lang]
-    return _index(l["det_title"], l["det_intro"], sorted(detections, key=lambda x: x["id"]), lang)
+def detection_index(detections):
+    l = L
+    return _index(l["det_title"], l["det_intro"], sorted(detections, key=lambda x: x["id"]))
 
 
-def mitigation_index(mitigations, lang="en"):
-    l = L[lang]
-    return _index(l["mit_title"], l["mit_intro"], sorted(mitigations, key=lambda x: x["id"]), lang,
-                  extra=(l["phase"], lambda m: PHASE[lang].get(m.get("phase"), m.get("phase", ""))))
+def mitigation_index(mitigations):
+    l = L
+    return _index(l["mit_title"], l["mit_intro"], sorted(mitigations, key=lambda x: x["id"]),
+                  extra=(l["phase"], lambda m: m.get("phase", "")))
 
 
 def generate(root, docs_dir):
@@ -395,22 +353,21 @@ def generate(root, docs_dir):
         if not p.exists() or p.read_text(encoding="utf-8") != text:
             p.write_text(text, encoding="utf-8")
 
-    for lang, sfx in LANGS.items():
-        l = L[lang]
-        for t in data["techniques"]:
-            write(f"techniques/{t['id']}{sfx}.md", technique_page(t, matrix, ctx, lang))
-        for d in data["detections"]:
-            write(f"detections/{d['id']}{sfx}.md", detection_page(d, ctx, lab, lang))
-        for m in data["mitigations"]:
-            write(f"mitigations/{m['id']}{sfx}.md", mitigation_page(m, ctx, data["mappings"], lang))
-        write(f"techniques/index{sfx}.md", catalog_index(data["techniques"], ctx, lang))
-        write(f"detections/index{sfx}.md", detection_index(data["detections"], lang))
-        write(f"mitigations/index{sfx}.md", mitigation_index(data["mitigations"], lang))
-        write(f"matrix{sfx}.md", f"# {l['matrix_title']}\n\n{l['matrix_intro']}\n\n"
-              + matrix_table(data["tactics"], data["techniques"], lang))
-        write(f"mappings{sfx}.md", f"# {l['map_title']}\n\n{l['map_intro']}\n\n" + mappings_table(matrix, names, lang)
-              + f"\n## {l['why_title']}\n\n" + rationale_table(data["mappings"], lang))
-    # literate-nav sources, one per section, titles in english (the i18n plugin translates "Overview")
+    l = L
+    for t in data["techniques"]:
+        write(f"techniques/{t['id']}.md", technique_page(t, matrix, ctx))
+    for d in data["detections"]:
+        write(f"detections/{d['id']}.md", detection_page(d, ctx, lab))
+    for m in data["mitigations"]:
+        write(f"mitigations/{m['id']}.md", mitigation_page(m, ctx, data["mappings"]))
+    write("techniques/index.md", catalog_index(data["techniques"], ctx))
+    write("detections/index.md", detection_index(data["detections"]))
+    write("mitigations/index.md", mitigation_index(data["mitigations"]))
+    write("matrix.md", f"# {l['matrix_title']}\n\n{l['matrix_intro']}\n\n"
+          + matrix_table(data["tactics"], data["techniques"]))
+    write("mappings.md", f"# {l['map_title']}\n\n{l['map_intro']}\n\n" + mappings_table(matrix, names)
+          + f"\n## {l['why_title']}\n\n" + rationale_table(data["mappings"]))
+    # literate-nav sources, one per section
     for section, items in (("techniques", data["techniques"]), ("detections", data["detections"]),
                            ("mitigations", data["mitigations"])):
         lines = ["* [Overview](index.md)\n"] + [f"* [{i['id']}: {i['name']}]({i['id']}.md)\n"

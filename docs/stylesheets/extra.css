@@ -57,16 +57,16 @@
 /* the footer is dark in both schemes */
 .md-copyright, .md-copyright a { color: #c9c3d6; }
 
-/* the site name does one flip on load and again on hover */
+/* the site name flips on load, then every 7 s, and on hover */
 .md-header__topic:first-child .md-ellipsis {
   display: inline-block;
   transform-origin: 50% 55%;
-  animation: phl-flip 1.1s cubic-bezier(.65, 0, .35, 1) .4s 1;
+  animation: phl-flip 7s cubic-bezier(.65, 0, .35, 1) .4s infinite;
 }
 .md-header__title:hover .md-header__topic:first-child .md-ellipsis {
   animation: phl-flip-hover 1.1s cubic-bezier(.65, 0, .35, 1) 1;
 }
-@keyframes phl-flip { from { transform: perspective(400px) rotateX(0); } to { transform: perspective(400px) rotateX(360deg); } }
+@keyframes phl-flip { 0% { transform: perspective(400px) rotateX(0); } 16%, 100% { transform: perspective(400px) rotateX(360deg); } }
 @keyframes phl-flip-hover { from { transform: perspective(400px) rotateX(0); } to { transform: perspective(400px) rotateX(360deg); } }
 .md-header__title .md-ellipsis { font-weight: 700; letter-spacing: .06em; }
 

@@ -42,11 +42,6 @@ def test_technique_page_puts_summary_first_and_notes_after():
     assert md.index("Summary line.") < md.index("Attacker side") < md.index("### Defensive layers")
 
 
-def test_technique_page_portuguese_labels():
-    md = g.technique_page(T, MATRIX, lang="pt")
-    assert "Lado do atacante" in md and "Lado do defensor" in md and "Texto do catálogo" in md
-
-
 def test_technique_page_omits_absent_optional_fields():
     md = g.technique_page({**T, "data_sources": [], "observables": [], "known_tools": []}, {})
     assert "None" not in md
