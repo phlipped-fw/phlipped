@@ -41,7 +41,7 @@ hide:
 
 Each technique records the attacker's side and the defender's side across three phases: prevent, detect and respond. Techniques map to MITRE ATT&CK and MITRE D3FEND where an entry exists; four layer 0 techniques have none, which is part of the gap PHLIPPED addresses.
 
-## Where to start
+## Are you…
 
 <div class="grid cards phl-audience" markdown>
 
@@ -49,18 +49,18 @@ Each technique records the attacker's side and the defender's side across three 
 
     Read the [introduction](start/introduction.md), then follow the [worked example](worked-thread.md): one badge-cloning attack from threat to fix. The [research](start/research.md) page shows the literature review behind it.
 
--   **Defender or SOC analyst?**
+-   **A defender or SOC analyst?**
 
     Browse the [techniques](techniques/index.md), take the [detections](detections/index.md) for your Wazuh manager and use the [tactic matrix](matrix.md) to see coverage.
 
--   **Auditor or compliance lead?**
+-   **An auditor or compliance lead?**
 
     The [mappings](mappings.md) tie each mitigation to ISO/IEC 27001, NIS2 and NIST CSF 2.0, with the clause it rests on. The [assessment](assessment.md) turns the catalogue into a posture score.
 
--   **Builder?**
+-   **A developer or contributor?**
 
     Everything is one validated dataset in the [repository](https://github.com/phlipped-fw/phlipped). Start from the [data model](data-model.md) and the [build guide](building.md).
 
 </div>
 
-This is version 0.3.9, a first open version. The [about page](about.md) lists what is complete and what is future work.
+This is version 0.3.10, a first open version. The [about page](about.md) lists what is complete and what is future work.

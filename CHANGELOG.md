@@ -3,6 +3,10 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.10 (2026-12-27)
+
+Home page: "Where to start" becomes "Are you…", and the audience headings read as questions ("A defender or SOC analyst?", "A developer or contributor?" instead of "Builder").
+
 ## 0.3.9 (2026-12-27)
 
 `lab/validate.py` runs on Podman and on SELinux hosts such as Fedora: it falls back to `podman` when there is no `docker`, names the image in full and labels the rules mount. Samples and results unchanged. Home page: the audience headings end in a question mark.

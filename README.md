@@ -50,7 +50,7 @@ phlipped-assess report --in assessment.json --out report.html
 
 ## Status
 
-Version 0.3.9. Ten techniques, a provisional tactic axis, eight data sources, four
+Version 0.3.10. Ten techniques, a provisional tactic axis, eight data sources, four
 detections, eighteen mitigations, ten assessment items and 97 mappings (ATT&CK and
 D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and NIS2 per mitigation), all
 validated by the build and covered by tests. The tactic axis stays provisional: the
