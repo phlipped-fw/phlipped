@@ -4,23 +4,25 @@ Each sample line is {"expect": "<rule id>" | null, "event": {...}}. null means n
 (id 1002xx) may alert. Events go into analysisd's own queue socket, the path agent events take,
 then alerts.json is read back. Windows events use the agent wire format (event XML wrapped in
 JSON) because wazuh-logtest cannot exercise the EventChannel decoder. Correlation state is
-shared across all samples, so scenarios use distinct card UIDs. Needs Docker; starts and removes
+shared across all samples, so scenarios use distinct card UIDs. Needs Docker or Podman; starts and removes
 a throwaway manager container.
 
     python lab/validate.py           # phlipped rules
     python lab/validate.py --stock   # baseline: stock wazuh ruleset only, reports any alert
 """
 import json
+import shutil
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-IMAGE = "wazuh/wazuh-manager:4.9.0"
+IMAGE = "docker.io/wazuh/wazuh-manager:4.9.0"  # fully qualified, podman refuses short names without a tty
 NAME = "phlipped-validate"
 LAB = Path(__file__).resolve().parent
 RULES = LAB.parent / "rules" / "wazuh"
 PY = "/var/ossec/framework/python/bin/python3"
+DOCKER = shutil.which("docker") or shutil.which("podman") or "docker"
 
 # runs inside the container: one json event per stdin line, prints the rule ids it alerted on
 CLIENT = r"""
@@ -49,20 +51,20 @@ STOCK = "--stock" in sys.argv
 
 
 def start():
-    sh("docker", "rm", "-f", NAME)
-    mount = [] if STOCK else ["-v", f"{RULES}:/wazuh-config-mount/etc/rules:ro"]
-    r = sh("docker", "run", "-d", "--name", NAME, *mount, IMAGE)
+    sh(DOCKER, "rm", "-f", NAME)
+    mount = [] if STOCK else ["-v", f"{RULES}:/wazuh-config-mount/etc/rules:ro,z"]  # z: selinux hosts (fedora) block the mount otherwise, no-op elsewhere
+    r = sh(DOCKER, "run", "-d", "--name", NAME, *mount, IMAGE)
     if r.returncode:
         sys.exit(f"docker run failed: {r.stderr.strip()}")
     for _ in range(90):
-        if sh("docker", "exec", NAME, "test", "-S", "/var/ossec/queue/sockets/queue").returncode == 0 \
-                and sh("docker", "exec", NAME, "test", "-f", "/var/ossec/logs/alerts/alerts.json").returncode == 0:
+        if sh(DOCKER, "exec", NAME, "test", "-S", "/var/ossec/queue/sockets/queue").returncode == 0 \
+                and sh(DOCKER, "exec", NAME, "test", "-f", "/var/ossec/logs/alerts/alerts.json").returncode == 0:
             break
         time.sleep(2)
     else:
         sys.exit("wazuh manager did not start")
     time.sleep(10)  # analysisd opens the queue before it has finished loading rules
-    log = sh("docker", "exec", NAME, "cat", "/var/ossec/logs/ossec.log").stdout
+    log = sh(DOCKER, "exec", NAME, "cat", "/var/ossec/logs/ossec.log").stdout
     # only rule problems count: CI runners also log a harmless fd-limit ERROR
     bad = [l for l in log.splitlines() if "analysisd" in l
            and ("CRITICAL" in l or (("ERROR" in l or "WARNING" in l) and "rule" in l.lower()))]
@@ -72,7 +74,7 @@ def start():
 
 def alerted(lines, wait=1.0):
     """Rule ids each input line alerted on, in order."""
-    r = sh("docker", "exec", "-i", NAME, PY, "-c", CLIENT, str(wait), input="\n".join(lines) + "\n")
+    r = sh(DOCKER, "exec", "-i", NAME, PY, "-c", CLIENT, str(wait), input="\n".join(lines) + "\n")
     res = [json.loads(l) for l in r.stdout.splitlines() if l.strip()]
     if r.returncode or len(res) != len(lines):
         sys.exit(f"queue client failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}")
@@ -92,7 +94,7 @@ def main():
                 failed += not ok
                 print(f"{'ok  ' if ok else 'FAIL'} {f.name}:{n} expect {want or 'no phlipped alert'}, got {ours or None}")
     finally:
-        sh("docker", "rm", "-f", NAME)
+        sh(DOCKER, "rm", "-f", NAME)
     print(f"\n{failed} failed" if failed else "\nall samples matched")
     sys.exit(1 if failed else 0)
 

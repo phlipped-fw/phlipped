@@ -3,6 +3,10 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.9 (2026-12-27)
+
+`lab/validate.py` runs on Podman and on SELinux hosts such as Fedora: it falls back to `podman` when there is no `docker`, names the image in full and labels the rules mount. Samples and results unchanged. Home page: the audience headings end in a question mark.
+
 ## 0.3.8 (2026-12-27)
 
 Site style only: square corners everywhere, one flat purple accent instead of the violet and the diagonal gradient, and a home page separated by rules and spacing instead of bordered boxes (counts in one line, no uppercase labels).

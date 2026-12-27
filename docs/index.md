@@ -45,22 +45,22 @@ Each technique records the attacker's side and the defender's side across three 
 
 <div class="grid cards phl-audience" markdown>
 
--   **New here**
+-   **New here?**
 
     Read the [introduction](start/introduction.md), then follow the [worked example](worked-thread.md): one badge-cloning attack from threat to fix. The [research](start/research.md) page shows the literature review behind it.
 
--   **Defender or SOC analyst**
+-   **Defender or SOC analyst?**
 
     Browse the [techniques](techniques/index.md), take the [detections](detections/index.md) for your Wazuh manager and use the [tactic matrix](matrix.md) to see coverage.
 
--   **Auditor or compliance lead**
+-   **Auditor or compliance lead?**
 
     The [mappings](mappings.md) tie each mitigation to ISO/IEC 27001, NIS2 and NIST CSF 2.0, with the clause it rests on. The [assessment](assessment.md) turns the catalogue into a posture score.
 
--   **Builder**
+-   **Builder?**
 
     Everything is one validated dataset in the [repository](https://github.com/phlipped-fw/phlipped). Start from the [data model](data-model.md) and the [build guide](building.md).
 
 </div>
 
-This is version 0.3.8, a first open version. The [about page](about.md) lists what is complete and what is future work.
+This is version 0.3.9, a first open version. The [about page](about.md) lists what is complete and what is future work.
