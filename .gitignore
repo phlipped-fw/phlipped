@@ -12,3 +12,10 @@ assessment.json
 phlipped.json
 report.html
 .coverage
+
+# site pages written by site/hooks.py at build time
+docs/techniques/
+docs/detections/
+docs/mitigations/
+docs/matrix*.md
+docs/mappings*.md

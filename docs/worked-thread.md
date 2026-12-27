@@ -56,7 +56,7 @@ been tuned on a production access control system. The HID injection rule
 `PHL-D-002` has additionally been exercised end to end on real hardware, on an
 isolated workstation attacked by a pocket keystroke injector, with the
 expected alerts firing within half a second of the process event; the real
-production false-positive rate for all three rules is still future work.
+production false-positive rate for all four rules is still future work.
 
 ## 4. The fix and the compliance thread
 
@@ -68,8 +68,8 @@ check who used it last.
 
 In PHLIPPED, both the detection and the fix are mapped to the frameworks the
 SME's auditor cares about. The mitigation PHL-M-001 (upgrade to mutual-
-authentication cards) carries mappings to NIST CSF 2.0 PR.AA-01, ISO/IEC
-27001:2022 A.7.2, and NIS2 Article 21(2)(i) and (h). The monitoring
+authentication cards) carries mappings to NIST CSF 2.0 PR.AA-06 and PR.AA-03,
+ISO/IEC 27001:2022 A.7.2 and A.5.17, and NIS2 Article 21(2)(i) and (h). The monitoring
 mitigation PHL-M-004 (wireless and rogue AP monitoring) maps to CSF DE.CM-01
 and NIS2 Article 21(2)(e). The security officer can therefore hand the
 compliance team a direct line from "here is the attack we can suffer today" to

@@ -6,7 +6,7 @@ The technique catalogue groups physical electronic attacks under a provisional a
 
 The posture assessment is an auditable checklist that produces the Physical Security Posture Score (PSPS), from 0 to 100. It is described on the [assessment](../assessment.md) page.
 
-The detection rules run over the organisation's own telemetry. Each detection keeps its logic in the object, and the Wazuh rules in `rules/` let it fire on a real manager. There are three: a shell launched from the Run dialog with a payload command line for HID injection (PHL-D-002), access control correlation for cloned MIFARE badges (PHL-D-003) and a drop-device MAC prefix on a non-IT VLAN (PHL-D-011). They are listed under [detections](../detections/index.md). No rule yet covers layer 0 over radio.
+The detection rules run over the organisation's own telemetry. Each detection keeps its logic in the object, and the Wazuh rules in `rules/` let it fire on a real manager. There are four: a shell launched from the Run dialog with a payload command line for HID injection (PHL-D-002), access control correlation for cloned MIFARE badges (PHL-D-003), a sub-GHz gate code sent by an unknown transmitter for replay (PHL-D-004) and a drop-device MAC prefix on a non-IT VLAN (PHL-D-011). They are listed under [detections](../detections/index.md). PHL-D-004 takes the radio fingerprint verdict from a sensor; that sensor side has not been tested on a real radio yet.
 
 The hardening guide gives prevention and response measures per threat as mitigations; detection is the job of the rules. Cost and effort are recorded only where a sourced value exists. See [hardening](../hardening.md).
 

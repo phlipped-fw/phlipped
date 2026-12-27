@@ -1,6 +1,8 @@
 site_name: PHLIPPED
 site_description: "PHLIPPED (Physical Layered Intrusion Prevention, Protection and Evaluation Defense): a defensive framework for physical electronic attacks."
-site_url: https://phlipped.n0t.space
+site_url: https://phlipped.n0t.space/
+site_author: Adriano (_AstroN0T)
+copyright: PHLIPPED v0.3.0 · MIT licence · Adriano (_AstroN0T)
 repo_url: https://github.com/phlipped-fw/phlipped
 repo_name: phlipped-fw/phlipped
 docs_dir: ../docs
@@ -17,28 +19,29 @@ theme:
   features:
     - navigation.tabs
     - navigation.indexes
-    - navigation.instant
     - navigation.top
+    - navigation.sections
     - navigation.footer
     - toc.follow
     - search.suggest
     - search.highlight
     - content.code.copy
+  # system font stack, no google fonts request (render-blocking on mobile, extra csp origin)
+  font: false
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: deep purple
-      accent: purple
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: deep purple
-      accent: purple
+    # dark first: it is the default whatever the os says, light stays one click away
+    - scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
 
 extra_css:
   - stylesheets/extra.css
@@ -46,8 +49,49 @@ extra_css:
 plugins:
   - search
   - tags
-  - gen-files:
-      scripts: [gen/gen_pages.py]
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: pt
+          name: Português
+          build: true
+          site_description: "PHLIPPED (Physical Layered Intrusion Prevention, Protection and Evaluation Defense): um framework defensivo para ataques físicos eletrónicos."
+          copyright: PHLIPPED v0.3.0 · licença MIT · Adriano (_AstroN0T)
+          nav_translations:
+            Home: Início
+            Start here: Começar
+            Introduction: Introdução
+            Worked example: Exemplo completo
+            Research: Investigação
+            Scope: Âmbito
+            Architecture: Arquitetura
+            Catalogue: Catálogo
+            Techniques: Técnicas
+            Detections: Deteções
+            Mitigations: Mitigações
+            Matrix: Matriz
+            Compliance: Conformidade
+            Mappings: Mapeamentos
+            Assess and harden: Avaliar e reforçar
+            Assessment: Avaliação
+            Hardening: Reforço
+            Reference: Referência
+            Data model: Modelo de dados
+            Decisions: Decisões
+            Requirements: Requisitos
+            Threat model: Modelo de ameaças
+            Evaluation: Validação
+            Building: Construção
+            About: Sobre
+            Tags: Etiquetas
+            Overview: Visão geral
   - literate-nav:
       nav_file: SUMMARY.md
   - section-index
@@ -74,16 +118,20 @@ nav:
   - Home: index.md
   - Start here:
       - Introduction: start/introduction.md
+      - Worked example: worked-thread.md
       - Research: start/research.md
       - Scope: start/scope.md
       - Architecture: start/architecture.md
-  - Catalogue: techniques/
-  - Detections: detections/
-  - Mitigations: mitigations/
-  - Matrix: matrix.md
-  - Mappings: mappings.md
-  - Assessment: assessment.md
-  - Hardening: hardening.md
+  - Catalogue:
+      - Techniques: techniques/
+      - Detections: detections/
+      - Mitigations: mitigations/
+      - Matrix: matrix.md
+  - Compliance:
+      - Mappings: mappings.md
+  - Assess and harden:
+      - Assessment: assessment.md
+      - Hardening: hardening.md
   - Reference:
       - Data model: data-model.md
       - Decisions: decisions.md
@@ -91,6 +139,5 @@ nav:
       - Threat model: threat-model.md
       - Evaluation: evaluation.md
       - Building: building.md
-      - Worked thread: worked-thread.md
       - About: about.md
       - Tags: tags.md
