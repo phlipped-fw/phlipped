@@ -11,7 +11,7 @@ hide:
 
 <p class="phl-expand">Physical Layered Intrusion Prevention, Protection and Evaluation Defense</p>
 
-<p class="phl-tagline">An open, purple team framework against the physical electronic attacks that cheap pocket hardware like the Flipper Zero has made routine: badge cloning, keystroke injection, drop devices and rogue radios. For each attack it records how it works, how to detect it, how to stop it and which compliance control that satisfies.</p>
+<p class="phl-tagline">An open, purple team framework against the physical electronic attacks that cheap pocket hardware like the Flipper Zero has made routine: badge cloning, keystroke injection, drop devices and rogue radios. For each attack it records how it works, how to detect it, how to stop it and which compliance control the fix satisfies.</p>
 
 [See one attack end to end](worked-thread.md){ .md-button .md-button--primary }
 [Browse the catalogue](techniques/index.md){ .md-button }
@@ -47,28 +47,20 @@ Each technique records the attacker's side and the defender's side across three 
 
 -   **New here**
 
-    ---
-
     Read the [introduction](start/introduction.md), then follow the [worked example](worked-thread.md): one badge-cloning attack from threat to fix. The [research](start/research.md) page shows the literature review behind it.
 
 -   **Defender or SOC analyst**
-
-    ---
 
     Browse the [techniques](techniques/index.md), take the [detections](detections/index.md) for your Wazuh manager and use the [tactic matrix](matrix.md) to see coverage.
 
 -   **Auditor or compliance lead**
 
-    ---
-
     The [mappings](mappings.md) tie each mitigation to ISO/IEC 27001, NIS2 and NIST CSF 2.0, with the clause it rests on. The [assessment](assessment.md) turns the catalogue into a posture score.
 
 -   **Builder**
-
-    ---
 
     Everything is one validated dataset in the [repository](https://github.com/phlipped-fw/phlipped). Start from the [data model](data-model.md) and the [build guide](building.md).
 
 </div>
 
-This is version 0.3.7, a first open version. The [about page](about.md) lists what is complete and what is future work.
+This is version 0.3.8, a first open version. The [about page](about.md) lists what is complete and what is future work.

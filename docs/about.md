@@ -14,7 +14,7 @@ detection layer, a hardening guide and a reference implementation. The
 [architecture](start/architecture.md) page describes each one and how they
 connect.
 
-This is version 0.3.7. In place: ten techniques under five provisional tactics,
+This is version 0.3.8. In place: ten techniques under five provisional tactics,
 eight data sources, four detections, eighteen mitigations, ten assessment items
 and 97 mappings (ATT&CK and D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and
 NIS2 per mitigation), a worked thread on badge cloning, and a lab in which all

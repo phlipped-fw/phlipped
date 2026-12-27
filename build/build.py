@@ -56,7 +56,7 @@ MAPPINGS_DIR = "data/mappings"
 MAPPING_SCHEMA = "schema/mapping.schema.json"
 ARTIFACT = "phlipped.json"
 DIST = "dist"
-FRAMEWORK_VERSION = "0.3.7"
+FRAMEWORK_VERSION = "0.3.8"
 
 # object type -> key in the emitted artifact
 ARTIFACT_KEYS = {

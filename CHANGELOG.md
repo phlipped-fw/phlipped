@@ -3,6 +3,10 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.8 (2026-12-27)
+
+Site style only: square corners everywhere, one flat purple accent instead of the violet and the diagonal gradient, and a home page separated by rules and spacing instead of bordered boxes (counts in one line, no uppercase labels).
+
 ## 0.3.7 (2026-12-27)
 
 Home page: the assessment button says "Assess your premises" instead of "Score your site", which read as the website.
