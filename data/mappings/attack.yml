@@ -1,6 +1,7 @@
 # technique -> MITRE ATT&CK technique id. One row per relation; no id or lifecycle.
 # Layer 0 techniques (PHL-T-001, -003, -004, -010) have no row on purpose: no ATT&CK technique describes badge cloning,
 # sub-GHz replay or key-fob relay. T1200 needs a device introduced into a system or network, which these never do.
+# PHL-T-009 is not T1669 (Wi-Fi Networks): that technique is joining the network, the capture comes before it.
 - subject_id: PHL-T-002
   framework: attack
   external_id: "T1200"
@@ -27,7 +28,7 @@
   external_id: "T1102"
 - subject_id: PHL-T-007
   framework: attack
-  external_id: "T1557"
+  external_id: "T1557.004"
 - subject_id: PHL-T-007
   framework: attack
   external_id: "T1539"

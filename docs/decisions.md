@@ -206,7 +206,7 @@ All three detections of v0.2.0 came from the alpha, and none watched radio, alth
 | D6 | Versioning the built `phlipped.json` | A versioned derived file drifts from its source. |
 | D7 | Permissive schemas | Silent acceptance is how data rots. |
 | D8 | PSPS weights derived from the severity of the probed techniques | That would invent a metric before its inputs are validated, which D4 rules out. |
-| D9 | No tactic axis until the review, or reuse ATT&CK's tactics | A matrix needs columns, and ATT&CK puts these attacks into a single technique (T1200) with no pre-network phases. |
+| D9 | No tactic axis until the review, or reuse ATT&CK's tactics | A matrix needs columns, and ATT&CK puts most of these attacks under T1200, with no pre-network phases. |
 | D10 | CVSS or another normalised severity scale | CVSS scores vulnerabilities, not attack techniques, and a cited value doesn't exist yet. |
 
 ## What the review changed

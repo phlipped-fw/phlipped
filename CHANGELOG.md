@@ -3,6 +3,13 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.2 (2026-12-27)
+
+One mapping correction; counts, rules, lab samples and results are the same as 0.3.0.
+
+- PHL-T-007 (evil twin) maps to the ATT&CK sub-technique T1557.004 Evil Twin instead of its parent T1557.
+- Research page and decision D9 no longer say ATT&CK covers this space only through T1200: T1557.004 and T1669 (Wi-Fi Networks) cover rogue and joined Wi-Fi.
+
 ## 0.3.1 (2026-12-27)
 
 Presentation and documentation only; data, rules, lab samples and results are the same as 0.3.0.
