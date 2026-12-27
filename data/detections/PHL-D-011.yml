@@ -13,6 +13,9 @@ logic: |
     category: network
     service: dhcp
   detection:
+    # mirrors wazuh rules 100211 and 100212; build/tests/test_detection_logic.py fails if they drift
+    lease:
+      dhcp_event: 'lease'
     oui:
       src_mac|startswith:
         - 'B8:27:EB'   # Raspberry Pi Foundation
@@ -23,9 +26,11 @@ logic: |
         - 'D8:3A:DD'   # Raspberry Pi Trading
         - '24:0A:C4'   # Espressif
         - '7C:DF:A1'   # Espressif
-    not_it_vlan:
-      vlan_id|expand: '%non_it_vlans%'
-    condition: oui and not_it_vlan
+    it_vlan:                   # allow-list, rule 100212; lab placeholders, set your own
+      vlan_id:
+        - '10'
+        - '11'
+    condition: lease and oui and not it_vlan
   fields:
     - src_mac
     - vlan_id
@@ -37,6 +42,6 @@ logic: |
 false_positives:
   - IT-approved Pi deployments (whitelist by MAC)
 status: experimental
-version: 0.1.0
+version: 0.1.1
 added: 0.1.0
-modified: 2026-11-17
+modified: 2026-12-27

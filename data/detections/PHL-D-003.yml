@@ -18,30 +18,38 @@ logic: |
     product: pacs
     category: access_event
   detection:
-    same_uid_two_sites:
+    # mirrors wazuh rules 100231 to 100235; build/tests/test_detection_logic.py fails if they drift
+    failed_burst:              # rule 100233, level 7
+      pacs_event: 'card_read'
+      result: 'denied'
+      same_field: uid
+      count: 5
+      timeframe: 60s
+    granted_after_burst:       # rule 100234, level 12
       pacs_event: 'card_read'
       result: 'granted'
-      uid_granted_at_other_site_within: 5m
-    recovery_then_auth:
+      same_field: uid
+      follows: failed_burst
+      timeframe: 300s
+    granted_at_two_sites:      # rule 100235, level 12
       pacs_event: 'card_read'
       result: 'granted'
-      uid_had_failed_reads_within: 5m   # 5 or more denied reads inside 60s
-    condition: same_uid_two_sites or recovery_then_auth
+      same_field: uid
+      different_field: site
+      count: 2
+      timeframe: 300s
+    condition: failed_burst or granted_after_burst or granted_at_two_sites
   fields:
     - uid
     - reader_id
     - site
     - result
   level: high
-  tags:
-    - attack.credential_access
-    - attack.t1556
-    - attack.defense_evasion
-    - attack.t1078
+  # no attack tags: no ATT&CK technique describes badge cloning (data/mappings/attack.yml)
 false_positives:
   - Legitimate anti-passback exceptions (escort, maintenance override)
   - Clock skew between readers wider than the correlation window
 status: experimental
-version: 0.1.0
+version: 0.1.1
 added: 0.1.0
-modified: 2026-11-17
+modified: 2026-12-27

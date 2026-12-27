@@ -21,14 +21,17 @@ logic: |
     product: sdr_sensor, gate_controller
     category: rf_frame, gate_event
   detection:
-    replayed_frame:
+    # mirrors wazuh rules 100240 to 100243; build/tests/test_detection_logic.py fails if they drift
+    replayed_frame:            # rule 100241, level 10
       rf_event: 'frame'
       enrolled: 'yes'
       fp_match: 'no'
-    gate_opened_on_it:
+    gate_opened_on_it:         # rule 100243, level 12
       gate_event: 'open'
       trigger: 'remote'
-      code_seen_in_replayed_frame_within: 30s
+      same_field: code
+      follows: replayed_frame
+      timeframe: 30s
     condition: replayed_frame or gate_opened_on_it
   fields:
     - sensor
@@ -40,6 +43,6 @@ false_positives:
   - Enrolled remote with a new battery or after repair, whose fingerprint drifts; re-enrol it
   - Sensor placed too far from the gate, where multipath distorts the fingerprint
 status: experimental
-version: 0.1.0
+version: 0.1.1
 added: 0.3.0
-modified: 2026-12-26
+modified: 2026-12-27

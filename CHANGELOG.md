@@ -3,6 +3,14 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.4 (2026-12-27)
+
+Every detection's `logic` field now matches its Wazuh rules; what the rules match and the lab results are the same as 0.3.0.
+
+- PHL-D-003, PHL-D-004 and PHL-D-011: the `logic` field restates the rules' fields, counts, time windows and correlation (PHL-D-003 had no burst alert, PHL-D-011 no lease condition or IT VLAN allow-list).
+- PHL-D-003's rules (100233 to 100235) and its `logic` tags no longer carry T1556 and T1078, which were dropped from the mappings in 0.2.0 because no ATT&CK technique describes badge cloning.
+- `build/tests/test_detection_logic.py` covers all four detections, and a test fails if a rule tags an ATT&CK technique that is not in `data/mappings/attack.yml`.
+
 ## 0.3.3 (2026-12-27)
 
 PHL-D-002's `logic` field now carries the same patterns as Wazuh rule 100202; rules, lab samples and results are the same as 0.3.0.

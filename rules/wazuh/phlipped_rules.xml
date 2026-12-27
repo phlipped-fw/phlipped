@@ -51,14 +51,13 @@
     <group>phlipped,pacs,</group>
   </rule>
 
+  <!-- no <mitre> block on the PHL-D-003 rules: no ATT&CK technique describes badge cloning
+       (data/mappings/attack.yml), so T1556 and T1078 were dropped with the mappings -->
   <!-- key recovery in progress: repeated failed reads of one UID -->
   <rule id="100233" level="7" frequency="5" timeframe="60">
     <if_matched_sid>100231</if_matched_sid>
     <same_field>uid</same_field>
     <description>PHL-D-003: burst of failed reads for one card UID (possible key recovery).</description>
-    <mitre>
-      <id>T1556</id>
-    </mitre>
     <group>phlipped,phl-d-003,</group>
   </rule>
 
@@ -68,10 +67,6 @@
     <if_matched_sid>100233</if_matched_sid>
     <same_field>uid</same_field>
     <description>PHL-D-003: card UID granted right after a failed-read burst (possible cloned badge).</description>
-    <mitre>
-      <id>T1078</id>
-      <id>T1556</id>
-    </mitre>
     <group>phlipped,phl-d-003,</group>
   </rule>
 
@@ -83,9 +78,6 @@
     <same_field>uid</same_field>
     <different_field>site</different_field>
     <description>PHL-D-003: same card UID granted at two sites within 5 minutes (possible cloned badge).</description>
-    <mitre>
-      <id>T1078</id>
-    </mitre>
     <group>phlipped,phl-d-003,</group>
   </rule>
 
