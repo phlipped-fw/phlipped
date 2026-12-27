@@ -70,3 +70,11 @@ def test_rule_attack_ids_are_mapped():
     mapped = {m["external_id"] for m in yaml.safe_load((ROOT / "data/mappings/attack.yml").read_text())}
     tagged = {i.text for r in RULES.values() for i in r.iter("id")}
     assert tagged <= mapped, tagged - mapped
+
+
+def test_identifiers_in_object_text_resolve():
+    # the build checks frontmatter refs only; prose bodies once named detections that were never built
+    known = {p.stem for p in (ROOT / "data").rglob("*") if p.suffix in (".md", ".yml")}
+    found = {(p.name, i) for p in (ROOT / "data").rglob("*") if p.suffix in (".md", ".yml")
+             for i in re.findall(r"PHL-[A-Z]+-\d+", p.read_text())}
+    assert {f for f in found if f[1] not in known} == set()

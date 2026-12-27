@@ -30,7 +30,7 @@ L = {
     "det_title": "Detections", "det_intro": "Detection rules over access control, network, endpoint and radio telemetry. Each one is validated on a real Wazuh manager in the lab.",
     "mit_title": "Mitigations", "mit_intro": "Prevention and response measures, each linked to the techniques it addresses and to the compliance controls it satisfies.",
     "techniques": "Techniques", "phase": "Phase",
-    "validated": "Validated", "validated_body": "Replayed through a real Wazuh 4.9.0 manager by `lab/validate.py` on every push: {n} samples ({p} attack, {b} benign), and each must raise exactly the rule it expects. Samples: {links}.",
+    "validated": "Validated", "validated_body": "Replayed through a real Wazuh 4.9.0 manager by `lab/validate.py` on every push: {n} events ({p} that must alert, {b} that must stay silent{note}), and each must raise exactly the rule it expects, or none. Samples: {links}.",
     "covers": "Covers", "wazuh": "Wazuh rules", "rule": "Rule", "level": "Level", "fires": "What it fires on",
     "logic": "Rule logic (portable YAML)", "fps": "Known false positives",
     "addresses": "Addresses", "indicative_cost": "Indicative cost", "effort": "Effort", "hours": "h",
@@ -39,7 +39,7 @@ L = {
     "matrix_intro": "Which tactic each technique serves. The tactics axis is still a draft.",
     "technique": "Technique", "tactic_defs": "The five tactics",
     "map_title": "Mappings",
-    "map_intro": "How PHLIPPED lines up with the frameworks a defender already uses: techniques to MITRE ATT&CK and D3FEND, mitigations to ISO/IEC 27001:2022 Annex A, NIS2 Article 21(2) and NIST CSF 2.0. Four layer 0 techniques have no ATT&CK entry at all.",
+    "map_intro": "How PHLIPPED lines up with the frameworks a defender already uses: techniques to MITRE ATT&CK and D3FEND, mitigations to ISO/IEC 27001:2022 Annex A, NIS2 Article 21(2) and NIST CSF 2.0. Four layer 0 techniques have no ATT&CK entry at all. These mappings are the author's proposal; none has yet been reviewed by a second person, and three are marked debatable.",
     "map_t": "Techniques to ATT&CK and D3FEND", "map_m": "Mitigations to compliance controls",
     "mitigation": "Mitigation", "why_title": "Why each compliance mapping holds", "subject": "Subject",
     "overview": "Overview",
@@ -186,6 +186,10 @@ def wazuh_rules_by_detection(xml_text):
     return out
 
 
+# shortcut: per-detection caveat on the silent samples, move into the detection yaml if more appear
+SAMPLE_NOTES = {"PHL-D-003": "; four of the silent ones are the first rejected reads of the key-recovery burst, which must stay below the threshold"}
+
+
 def sample_counts(sample_dir):
     """PHL-D-xxx -> (files, attack samples, benign samples) from lab/samples/phl-d-xxx*.jsonl."""
     out = {}
@@ -213,7 +217,7 @@ def detection_page(d, ctx=None, lab=None):
     if counts:
         files, p, b = counts
         links = ", ".join(f"[`{f}`]({REPO_BLOB}lab/samples/{f})" for f in files)
-        out += [f'!!! success "{l["validated"]}"', "    " + l["validated_body"].format(n=p + b, p=p, b=b, links=links), ""]
+        out += [f'!!! success "{l["validated"]}"', "    " + l["validated_body"].format(n=p + b, p=p, b=b, note=SAMPLE_NOTES.get(d["id"], ""), links=links), ""]
     if _present(d.get("techniques")):
         out.append(f"**{l['covers']}:** " + ", ".join(_tech_link(x, "../") for x in d["techniques"]) + "  ")
     if _present(d.get("data_sources")):

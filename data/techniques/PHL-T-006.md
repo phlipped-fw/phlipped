@@ -40,6 +40,6 @@ The O.MG breaks two defensive assumptions at once: "USB devices I personally bou
 
 ## Defensive layers
 
-- Detection: `PHL-D-002` (typing-burst), `PHL-D-006` (unusual HID descriptors enumerated on locked sessions), `PHL-D-008` (ephemeral SSID broadcasts near sensitive workstations).
+- Detection: none built for the cable itself; `PHL-D-002` (payload-style shell from the Run dialog) catches the same payloads whichever device types them. Planned, not built: unusual HID descriptors enumerated on locked sessions, ephemeral SSID broadcasts near sensitive workstations.
 - Prevent: USB Data Blockers ("USB condoms") on charging stations; sealed, inventory-tracked cables for executives; physically distinct cable colors per location.
 - Respond: trigger workstation isolation on Sysmon Event ID 12/13/14 burst plus typing anomaly; physical seizure of the cable for forensics.

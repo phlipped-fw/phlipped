@@ -3,6 +3,16 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.5 (2026-12-27)
+
+Text and site corrections; rules, lab samples and results are the same as 0.3.0.
+
+- PHL-T-005 to PHL-T-009: the technique bodies named eight detections that were planned in the alpha and never built (PHL-D-005 to -010, -012, -013). They are now described as planned, without an identifier, and a new test fails if any `PHL-*` identifier in `data/` does not resolve.
+- PHL-D-002 no longer lists PHL-DS-08 (USB and HID enumeration) as a data source, since no rule reads it; correlating with it stays future work.
+- Detection pages say how many events must alert and how many must stay silent, instead of "attack" and "benign", with a note on PHL-D-003's sub-threshold reads.
+- Evaluation page: the order of plan and results, the run dates, the real-device latency (0.7 s and 1.0 s) and the T1200 tag as an assumption, the published-site scan row, and the self-hosted fonts.
+- Home, mappings, research and about pages: proposed mappings awaiting a second reviewer, the DV11 search in the review limits, an unlocked workstation for keystroke injection; the three debatable NIS2 rationales no longer point to a report section.
+
 ## 0.3.4 (2026-12-27)
 
 Every detection's `logic` field now matches its Wazuh rules; what the rules match and the lab results are the same as 0.3.0.

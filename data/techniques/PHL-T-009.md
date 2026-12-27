@@ -39,6 +39,6 @@ Mainly a threat for WPA2-PSK / WPA3-Personal corporate guest networks and any st
 
 ## Defensive layers
 
-- Detection: `PHL-D-009` (deauth burst), `PHL-D-013` (pwnagotchi-style probe pattern with characteristic SSID list).
+- Detection (planned, not built): deauth burst, pwnagotchi-style probe pattern with a characteristic SSID list.
 - Prevent: WPA2/3-Enterprise with EAP-TLS only; segregated guest VLAN with rate-limit; long random PSK with rotation if Personal is unavoidable.
 - Respond: rotate guest PSK on detection; investigate connected devices for unusual traffic; revoke certs proactively when EAP-TLS is in use.

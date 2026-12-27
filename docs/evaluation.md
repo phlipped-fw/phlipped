@@ -1,6 +1,6 @@
 # Evaluation
 
-How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged in `v0.2.0`) was tested, against which baseline, and what came out. The metrics and pass criteria were fixed before running anything. All runs happened on 2026-11-24 in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site. The detection lab and the tests were rerun on `v0.3.0` on 2026-12-26 (below).
+How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged in `v0.2.0`) was tested, against which baseline, and what came out. The metrics and pass criteria were written before the tests ran, but in the same commit as the results, so the history does not prove the order; the stock baseline was added after the first run. The synthetic tests ran on 2026-11-24, the real-device run on 2026-12-02, and the scan of the published site and the build walkthrough on 2026-12-05, all in the isolated lab: a throwaway Wazuh 4.9.0 container, a local copy of the site, and synthetic data. The only exception is the passive scan of the project's own public site. The detection lab and the tests were rerun on `v0.3.0` on 2026-12-26 (below).
 
 ## 1. Plan
 
@@ -24,7 +24,7 @@ How the v0.1 artefact (the rules and tooling as tagged `v0.1.0-alpha`, unchanged
 
 Per detection: PHL-D-002 (HID keystroke injection through Sysmon process creation) 2/2 positive, 3/3 benign. PHL-D-003 (badge cloning, three correlation rules on access-control events) 3/3 positive, 7/7 benign. PHL-D-011 (rogue single-board computer through DHCP lease OUIs) 2/2 positive, 2/2 benign. The same check runs on every push as the CI `detections` job.
 
-**v0.3.0 (2026-12-26).** PHL-D-004 (sub-GHz replay of an enrolled gate code) added 6 samples: 2/2 positive (the replayed frame, then the gate opening on it), 4/4 benign (enrolled remote and its opening, a neighbour's remote, a keypad opening). All 25 samples match (9 positive, 16 benign). Stock Wazuh 4.9.0 on the same 25: 16/16 benign quiet, 0/9 positives. The samples are synthetic and the fingerprint verdict is an input, so this checks the correlation, not RF fingerprinting.
+**v0.3.0 (2026-12-26).** PHL-D-004 (sub-GHz replay of an enrolled gate code) added 6 samples: 2/2 positive (the replayed frame, then the gate opening on it), 4/4 benign (enrolled remote and its opening, a neighbour's remote, a keypad opening). All 25 samples match (9 positive, 16 benign). Stock Wazuh 4.9.0 on the same 25: all 16 events that must stay silent are silent, 0/9 positives. The samples are synthetic and the fingerprint verdict is an input, so this checks the correlation, not RF fingerprinting.
 
 The stock baseline is the one that matters to a defender: out of the box, Wazuh raises nothing on a keystroke-injection process chain, a cloned-badge pattern or a single-board computer joining the LAN. These numbers prove the rule logic, not field performance. The samples are synthetic and few, written by the same person who wrote the rules. The real false positive rate needs production traffic (see the threat model, T11).
 
@@ -40,7 +40,7 @@ The results above replay synthetic events. On 02/12/2026 the HID injection rule 
 | b2 | Plain cmd window from the Run dialog | silent | silent |
 | e1 | Plain cmd from the Run dialog, then the p1 payload typed inside it | silent (known weakness) | silent |
 
-Both attacks raised the rule at level 10 about half a second after the process started, with the ATT&CK references attached (T1200 for the device, T1059.001 for the shell). The benign cases raised nothing.
+Both attacks raised the rule at level 10 within about one second of the process event (0.7 s and 1.0 s), with the ATT&CK tags T1200 and T1059.001 attached. The rule sees the payload, not the device, so the T1200 tag is an assumption. The benign cases raised nothing.
 
 Case e1 found a real gap. The payload that fires in p1 stays silent when it is typed inside a cmd window, because its parent process becomes `cmd.exe` and the rule requires `explorer.exe`. A marker file the payload writes confirms it ran. This is a known gap in the rule as written, now reproduced on real hardware; the planned fix is a companion rule that walks the parent chain back to `explorer.exe`. One session on one workstation shows the rule works on a real machine.
 
@@ -48,7 +48,7 @@ The agent stayed connected afterwards. Over the next three weeks (02/12 to 23/12
 
 ### Functional and coverage
 
-85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, was added after the release, and v0.3.0 brings the suite to 89 (rationale per compliance mapping, every technique probed by the assessment, the rationale table on the site). Line coverage of the Python source at v0.3.0 is 90 % (492 statements, 51 missed), spread over the page generator (22), the build (12), the assessment command line (9) and `site/hooks.py` (8). v0.3.1 changes only the site and the docs; its suite has 96 tests, after the site generator tests were rewritten for the new pages. v0.3.2 narrows one ATT&CK mapping (PHL-T-007 to T1557.004) and v0.3.3 aligns the PHL-D-002 logic field with rule 100202, adding a test that keeps them aligned (97 tests). v0.3.4 does the same for the other three detections, drops the T1556 and T1078 tags PHL-D-003's rules still carried after those mappings were removed, and tests that every ATT&CK tag on a rule is mapped (101 tests); what the rules match, and so the detection results, are unchanged.
+85 tests passed at the 0.2.0 release (83 at the time of the evaluation run, plus the mapping id format and entry layer tests added afterwards); one more, for the techniques column on the index pages, was added after the release, and v0.3.0 brings the suite to 89 (rationale per compliance mapping, every technique probed by the assessment, the rationale table on the site). Line coverage of the Python source at v0.3.0 is 90 % (492 statements, 51 missed), spread over the page generator (22), the build (12), the assessment command line (9) and `site/hooks.py` (8). v0.3.1 changes only the site and the docs; its suite has 96 tests, after the site generator tests were rewritten for the new pages. v0.3.2 narrows one ATT&CK mapping (PHL-T-007 to T1557.004) and v0.3.3 aligns the PHL-D-002 logic field with rule 100202, adding a test that keeps them aligned (97 tests). v0.3.4 does the same for the other three detections, drops the T1556 and T1078 tags PHL-D-003's rules still carried after those mappings were removed, and tests that every ATT&CK tag on a rule is mapped (101 tests); what the rules match, and so the detection results, are unchanged. v0.3.5 removes the identifiers of detections that were never built from five technique bodies and the unread USB enumeration source from PHL-D-002, and tests that every identifier in the data resolves (102 tests).
 
 ### Static analysis
 
@@ -77,16 +77,17 @@ Each fix has a regression test in `tools/assess/tests/test_cli.py`.
 |---|---|---|---|---|
 | Baseline | live site, before | 0 | 9 | 59 |
 | After | build with `docs/_headers` applied, served locally | 0 | 5 | 63 |
+| Published | live site, `v0.2.0`, 2026-12-05 | 0 | 6 | 62 |
 
-These warnings are gone: missing CSP, missing anti-clickjacking header, missing permissions policy, the cache-control warning and the Unix timestamp disclosure. Five warnings remain, and each is accepted:
+These warnings are gone: missing CSP, missing anti-clickjacking header, missing permissions policy, the cache-control warning and the Unix timestamp disclosure. Five warnings remained on the local build, and each is accepted:
 
 - **CSP allows `unsafe-inline` scripts.** The theme writes small inline scripts for colour palette and search, so removing it needs per-build hashes.
-- **No subresource integrity on Google Fonts.** The font CSS changes per browser, so SRI isn't possible there. Self-hosting the fonts is the fix.
+- **No subresource integrity on Google Fonts.** The font CSS changed per browser, so SRI wasn't possible there. The fonts are self-hosted since v0.3.1.
 - **No COEP header.** The site embeds nothing cross-origin that would need isolation.
 - **Server version banner.** This comes from the local Python test server, and Cloudflare doesn't send one.
 - **Cacheable content.** Expected, since it's a static site.
 
-The scan against the live domain repeats once the header file is deployed.
+The published site, scanned once the header file was deployed, shows six warnings: the CSP, fonts and COEP ones above, plus three from Cloudflare Pages defaults (cache-control directives, responses ZAP sees as non-storable, and `Access-Control-Allow-Origin: *` on static assets).
 
 ## 3. What this does and doesn't show
 

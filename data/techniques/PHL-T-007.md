@@ -40,6 +40,6 @@ Even SSO + MFA does not fully neutralize this if the captive portal also harvest
 
 ## Defensive layers
 
-- Detection: `PHL-D-007` (duplicate SSID with foreign BSSID), `PHL-D-009` (deauth burst), `PHL-D-010` (client SSID probe to corp name from outside expected client pool).
+- Detection (planned, not built): duplicate SSID with foreign BSSID, deauth burst, client SSID probe to the corporate name from outside the expected client pool.
 - Prevent: enterprise WPA2/3 with EAP-TLS (mutual cert auth, no password to phish); phishing-resistant MFA (WebAuthn/FIDO2); disable WPA2-PSK SSIDs for staff.
 - Respond: alert on duplicate BSSID via Kismet or APs in wireless IDS mode; rotate any credentials observed authenticating on the rogue AP; geographically locate via signal triangulation.

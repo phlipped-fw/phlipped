@@ -40,6 +40,6 @@ The "minutes of physical access to domain admin" pipeline is the highest-impact 
 
 ## Defensive layers
 
-- Detection: `PHL-D-005` (Responder traffic anomaly), `PHL-D-011` (suspicious MAC OUI on non-IT VLAN), `PHL-D-006` (DHCPv6 from unknown host).
+- Detection: `PHL-D-011` (suspicious MAC OUI on non-IT VLAN). Planned, not built: Responder traffic anomaly, DHCPv6 from an unknown host.
 - Prevent: GPO-disable LLMNR and NBT-NS; require SMB signing; deploy 802.1X with MAB fallback alerts; physical port security on switches.
 - Respond: NAC quarantine VLAN on first unauthorized MAC, physical inspection of the port, credential reset for any user observed authenticating to the rogue host.

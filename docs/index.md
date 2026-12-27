@@ -21,9 +21,9 @@ hide:
 
 <div class="phl-stats" markdown>
 <div><strong>10</strong><span>techniques</span></div>
-<div><strong>4</strong><span>validated detections</span></div>
+<div><strong>4</strong><span>lab-tested detections</span></div>
 <div><strong>18</strong><span>mitigations</span></div>
-<div><strong>97</strong><span>framework mappings</span></div>
+<div><strong>97</strong><span>proposed mappings</span></div>
 <div><strong>10</strong><span>assessment items</span></div>
 </div>
 
@@ -71,4 +71,4 @@ Each technique records the attacker's side and the defender's side across three 
 
 </div>
 
-This is version 0.3.4, a first open version. The [about page](about.md) lists what is complete and what is future work.
+This is version 0.3.5, a first open version. The [about page](about.md) lists what is complete and what is future work.

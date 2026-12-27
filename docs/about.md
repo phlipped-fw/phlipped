@@ -2,7 +2,7 @@
 
 PHLIPPED is a defensive framework for physical electronic attacks: the class of
 intrusions that use cheap, pocket-sized radios and implants, such as a Flipper
-Zero cloning a badge, a malicious USB cable typing commands into a locked
+Zero cloning a badge, a malicious USB cable typing commands into an unlocked, unattended
 workstation, or a dropped Raspberry Pi phoning home from inside the network.
 Most security tooling assumes the attacker is remote; PHLIPPED assumes they
 walked in.
@@ -14,11 +14,11 @@ detection layer, a hardening guide and a reference implementation. The
 [architecture](start/architecture.md) page describes each one and how they
 connect.
 
-This is version 0.3.4. In place: ten techniques under five provisional tactics,
+This is version 0.3.5. In place: ten techniques under five provisional tactics,
 eight data sources, four detections, eighteen mitigations, ten assessment items
 and 97 mappings (ATT&CK and D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and
 NIS2 per mitigation), a worked thread on badge cloning, and a lab in which all
-four rules fire on their attack samples and stay quiet on the benign ones. The
+four rules fire on their attack samples and stay quiet on the events that must not alert. The
 HID injection rule was also tested on real hardware.
 
 Future work: detections for the other six techniques; RF fingerprinting for

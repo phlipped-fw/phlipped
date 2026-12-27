@@ -39,6 +39,6 @@ Cheap, fast, and bypasses everything except endpoint USB policy and proper sessi
 
 ## Defensive layers
 
-- Detection: `PHL-D-012` (mass file read followed by removable-media write).
+- Detection (planned, not built): mass file read followed by a removable-media write.
 - Prevent: GPO disable USB mass storage on shared/kiosk endpoints; BitLocker so offline disk reads are also blocked; aggressive session timeout (60s) on signage/kiosks.
 - Respond: USB device serial number captured by Sysmon allows physical traceback; combine with CCTV timestamp for attribution.

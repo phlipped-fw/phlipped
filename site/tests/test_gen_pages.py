@@ -87,7 +87,7 @@ def test_detection_page_shows_lab_validation_and_wazuh_rules():
     lab = {"samples": {"PHL-D-004": (["phl-d-004.jsonl"], 2, 4)},
            "rules": {"PHL-D-004": [("100243", 12, "gate opened on a replayed code")]}}
     md = g.detection_page(d, lab=lab)
-    assert "6 samples (2 attack, 4 benign)" in md and "| 100243 | 12 |" in md
+    assert "6 events (2 that must alert, 4 that must stay silent)" in md and "| 100243 | 12 |" in md
     assert '<p class="phl-lede">replay of a code</p>' in md
 
 

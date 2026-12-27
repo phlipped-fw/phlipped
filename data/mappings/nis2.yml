@@ -18,11 +18,11 @@
 - subject_id: PHL-M-003
   framework: nis2
   external_id: "Art.21(2)(j)"
-  rationale: "Debatable, under review (section 7.3): Art.21(2)(j) \"multi-factor authentication or continuous authentication solutions\"; 802.1X re-authenticates the device but is not multi-factor."
+  rationale: "Debatable, pending the independent mapping review: Art.21(2)(j) \"multi-factor authentication or continuous authentication solutions\"; 802.1X re-authenticates the device but is not multi-factor."
 - subject_id: PHL-M-004
   framework: nis2
   external_id: "Art.21(2)(e)"
-  rationale: "Debatable, under review (section 7.3): Art.21(2)(e) \"security in network and information systems acquisition, development and maintenance\"; read under maintenance of the wireless network."
+  rationale: "Debatable, pending the independent mapping review: Art.21(2)(e) \"security in network and information systems acquisition, development and maintenance\"; read under maintenance of the wireless network."
 - subject_id: PHL-M-005
   framework: nis2
   external_id: "Art.21(2)(i)"
@@ -42,7 +42,7 @@
 - subject_id: PHL-M-008
   framework: nis2
   external_id: "Art.21(2)(j)"
-  rationale: "Debatable, under review (section 7.3): Art.21(2)(j) \"multi-factor authentication or continuous authentication solutions\"; certificate-based Wi-Fi access is strong authentication, not strictly multi-factor."
+  rationale: "Debatable, pending the independent mapping review: Art.21(2)(j) \"multi-factor authentication or continuous authentication solutions\"; certificate-based Wi-Fi access is strong authentication, not strictly multi-factor."
 - subject_id: PHL-M-009
   framework: nis2
   external_id: "Art.21(2)(j)"

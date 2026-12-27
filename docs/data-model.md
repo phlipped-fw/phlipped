@@ -180,7 +180,7 @@ error, not a stack trace.
 
 ```
 {
-  "framework_version": "0.3.4",
+  "framework_version": "0.3.5",
   "generated": "<ISO-8601 UTC>",
   "tactics": [...], "techniques": [...], "data_sources": [...],
   "detections": [...], "mitigations": [...], "assessment": [...],
