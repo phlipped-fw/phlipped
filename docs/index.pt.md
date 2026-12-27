@@ -45,7 +45,7 @@ O conteúdo do catálogo (técnicas, deteções e mitigações) está em inglês
 
 ## Por onde começar
 
-<div class="grid cards" markdown>
+<div class="grid cards phl-audience" markdown>
 
 -   **Primeira visita**
 

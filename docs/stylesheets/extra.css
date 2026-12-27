@@ -108,3 +108,13 @@
 .md-typeset .phl-hero .md-button--primary { background: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); color: #ffffff; }
 [data-md-color-scheme="slate"] .md-typeset .phl-hero .md-button--primary { color: #14111c; }
 .md-typeset .phl-hero .md-button:hover { background: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); color: var(--md-default-bg-color); }
+
+/* body links need more than colour to stand out from text (wcag 1.4.1) */
+.md-typeset p a:not(.md-button), .md-typeset li a:not(.md-button), .md-typeset td a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+/* home audience cards: 2 x 2 instead of 3 + 1 */
+.md-typeset .grid.cards.phl-audience { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
