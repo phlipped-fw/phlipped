@@ -3,6 +3,13 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.3 (2026-12-27)
+
+PHL-D-002's `logic` field now carries the same patterns as Wazuh rule 100202; rules, lab samples and results are the same as 0.3.0.
+
+- The logic field had drifted from the rule: it lacked `pwsh.exe`, `iwr`, `mshta` with a URL and the short `-w h` and `-e` flags. It now uses Sigma `|re` with the rule's own regular expressions.
+- New test `build/tests/test_detection_logic.py` fails if the two drift again.
+
 ## 0.3.2 (2026-12-27)
 
 One mapping correction; counts, rules, lab samples and results are the same as 0.3.0.

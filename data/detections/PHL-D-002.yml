@@ -16,26 +16,12 @@ logic: |
     product: windows
     category: process_creation
   detection:
+    # same patterns as wazuh rule 100202 (rules/wazuh/phlipped_rules.xml); change both together
     proc:
-      Image|endswith:
-        - '\cmd.exe'
-        - '\powershell.exe'
-        - '\wscript.exe'
-        - '\mshta.exe'
-      ParentImage|endswith:
-        - '\explorer.exe'
+      Image|re: '(?i)\\(cmd|powershell|pwsh|wscript|mshta)\.exe$'
+      ParentImage|endswith: '\explorer.exe'
     payload:
-      CommandLine|contains:
-        - ' -w hidden'
-        - ' -windowstyle hidden'
-        - ' -enc '
-        - ' -encodedcommand '
-        - ' -nop'
-        - 'downloadstring'
-        - 'invoke-webrequest'
-        - 'iex '
-        - 'certutil -urlcache'
-        - 'bitsadmin /transfer'
+      CommandLine|re: '(?i)(\s-w(indowstyle)?\s+h(idden)?\b|\s-e(nc|ncodedcommand)?\s+[a-z0-9+/=]{8,}|\s-nop\b|downloadstring|invoke-webrequest|\biwr\b|\biex\b|certutil.+-urlcache|bitsadmin.+/transfer|mshta\s+https?://)'
     condition: proc and payload
   fields:
     - User
@@ -52,6 +38,6 @@ false_positives:
   - Admins launching hidden or encoded powershell from the Run dialog (allow-list by user)
   - Misses payloads that avoid these traits; typing-rate telemetry is the planned complement
 status: experimental
-version: 0.1.0
+version: 0.1.1
 added: 0.1.0
-modified: 2026-11-17
+modified: 2026-12-27
