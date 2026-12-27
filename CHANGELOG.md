@@ -3,6 +3,10 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.7 (2026-12-27)
+
+Home page: the assessment button says "Assess your premises" instead of "Score your site", which read as the website.
+
 ## 0.3.6 (2026-12-27)
 
 Evaluation page only: the results say "silent" or "must stay silent" instead of "benign" (four of PHL-D-003's silent events are sub-threshold attack reads), and the evaluated artefact is named `v0.2.0` as in the report.

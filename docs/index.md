@@ -15,7 +15,7 @@ hide:
 
 [See one attack end to end](worked-thread.md){ .md-button .md-button--primary }
 [Browse the catalogue](techniques/index.md){ .md-button }
-[Score your site](assessment.md){ .md-button }
+[Assess your premises](assessment.md){ .md-button }
 
 </div>
 
@@ -71,4 +71,4 @@ Each technique records the attacker's side and the defender's side across three 
 
 </div>
 
-This is version 0.3.6, a first open version. The [about page](about.md) lists what is complete and what is future work.
+This is version 0.3.7, a first open version. The [about page](about.md) lists what is complete and what is future work.
