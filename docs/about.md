@@ -39,7 +39,10 @@ indicators  ->  detection rules (how you catch it)
 Start with the [worked thread](worked-thread.md) to see the whole loop on one
 attack, then browse the [catalogue](techniques/index.md).
 
+## Source
+
+[github.com/phlipped-fw/phlipped](https://github.com/phlipped-fw/phlipped)
+
 ## Licence
 
-MIT. Source lives at
-[github.com/phlipped-fw/phlipped](https://github.com/phlipped-fw/phlipped).
+MIT.
