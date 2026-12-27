@@ -33,7 +33,7 @@ _TEMPLATE = Environment(autoescape=True).from_string(
  <td>{{ g.id }}</td>
  <td class="w">{{ g.weight }}</td>
  <td>{{ g.recommendation }}</td>
- <td>{% for ref in g.probes %}{% if ref.startswith("PHL-T-") %}<a href="{{ base_url }}/{{ ref }}.html">{{ ref }}</a>{% else %}{{ ref }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+ <td>{% for ref in g.probes %}{% if ref.startswith("PHL-T-") %}<a href="{{ base_url }}/{{ ref }}/">{{ ref }}</a>{% else %}{{ ref }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</td>
 </tr>
 {% endfor %}
 </tbody>

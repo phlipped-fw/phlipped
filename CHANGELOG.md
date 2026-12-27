@@ -3,18 +3,27 @@
 Versions follow the framework version in `build/build.py`. Breaking schema changes bump
 major, new content bumps minor, corrections bump patch.
 
+## 0.3.1 (2026-12-27)
+
+Presentation and documentation only; data, rules, lab samples and results are the same as 0.3.0.
+
+- Site restructured: home page with the key numbers and where to start, grouped navigation, attacker and defender sides on each technique page, Wazuh rules and lab sample counts on each detection page, compliance controls with their rationale on each mitigation page, one row per technique in the tactic matrix, dark theme by default.
+- Site serves its own fonts and no longer calls the GitHub API from the visitor's browser; the CSP drops Google Fonts and `api.github.com`.
+- Assessment HTML reports link technique pages as `/techniques/PHL-T-NNN/` (the `.html` links returned 404); the worked SME reports were regenerated.
+- Doc corrections: worked thread (PHL-M-001 maps to CSF PR.AA-06 and PR.AA-03, four rules), architecture (four detections), building guide and README (full test command, CI does not gate the Pages deploy), rules README (Sigma-style YAML, numeric Wazuh rule IDs).
+
 ## 0.3.0 (2026-12-26)
 
-Changes made from the closed review, after the version evaluated in the report.
+Changes made from the closed review. The report's evaluation ran on 0.2.0 and was rerun on this version; its results are those of 0.3.0.
 
 - PHL-D-004, sub-GHz replay of an enrolled gate code: the SDR sensor's fingerprint verdict (after R409) plus the gate opening, as four Wazuh rules (100240 to 100243) and six lab samples. Decision D12.
 - Four assessment items (PSPS-007 to PSPS-010) for the techniques no item probed: MIFARE Classic cloning, malicious cables, USB mass storage, WPA handshake capture. A test now fails if a technique has no item. Weights set by hand, like the first six (D8).
-- Every NIST CSF 2.0, ISO/IEC 27001 and NIS2 mapping carries a `rationale` quoting the clause it rests on, in the schema, a test and the site's mappings page. Three are marked debatable.
+- Every NIST CSF 2.0, ISO/IEC 27001 and NIS2 mapping carries a `rationale` quoting the clause it rests on, in the schema, a test and the site (mappings page and each mitigation page). Three are marked debatable.
 - Worked SME case rerun with the new items: 8.1 today, 44.6 after the first phase (was 13.6 and 59.1).
 
 ## 0.2.0 (2026-12-05)
 
-Version evaluated in the postgraduate project report.
+Version on which the postgraduate project report's evaluation first ran (rerun on 0.3.0).
 
 - Techniques carry a required `entry_layer` (0 radio or credentials, 1 physical link), in the schema, site and tests.
 - Mappings with no support in the review dropped (card cloning to T1556 and D3-HBPI, T1200 on layer 0 and USB storage, D3-IO); T1110.002 added for handshake cracking and D3-IOPR for USB ports.

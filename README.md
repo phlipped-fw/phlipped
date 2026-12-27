@@ -24,6 +24,8 @@ tools/assess/  phlipped-assess: CLI that scores posture (PSPS) off the built art
 docs/        the data model, design decisions, build guide, and narrative pages
 rules/       Wazuh rules for the detections
 lab/         Wazuh lab + validate.py, which checks every rule against sample events
+site/        MkDocs config, page generator and site tests (phlipped.n0t.space)
+slr/         the systematic literature review: protocol, screening records, extraction
 ```
 
 See [docs/data-model.md](docs/data-model.md) for the object graph and
@@ -36,7 +38,7 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 
 python -m build.build                 # validate the graph + build phlipped.json
-pytest build/tests tools/assess -q    # run the build and tool tests
+pytest build/tests tools/assess site/tests -q    # build, tool and site tests
 ```
 
 Run an assessment:
@@ -48,7 +50,7 @@ phlipped-assess report --in assessment.json --out report.html
 
 ## Status
 
-Version 0.3.0. Ten techniques, a provisional tactic axis, eight data sources, four
+Version 0.3.1. Ten techniques, a provisional tactic axis, eight data sources, four
 detections, eighteen mitigations, ten assessment items and 97 mappings (ATT&CK and
 D3FEND per technique; NIST CSF 2.0, ISO/IEC 27001 and NIS2 per mitigation), all
 validated by the build and covered by tests. The tactic axis stays provisional: the

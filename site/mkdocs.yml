@@ -2,7 +2,7 @@ site_name: PHLIPPED
 site_description: "PHLIPPED (Physical Layered Intrusion Prevention, Protection and Evaluation Defense): a defensive framework for physical electronic attacks."
 site_url: https://phlipped.n0t.space/
 site_author: Adriano (_AstroN0T)
-copyright: PHLIPPED v0.3.0 · MIT licence · Adriano (_AstroN0T)
+copyright: PHLIPPED v0.3.1 · MIT licence · Adriano (_AstroN0T)
 repo_url: https://github.com/phlipped-fw/phlipped
 repo_name: phlipped-fw/phlipped
 docs_dir: ../docs
@@ -14,6 +14,7 @@ hooks:
 
 theme:
   name: material
+  custom_dir: overrides
   logo: assets/logo.svg
   favicon: assets/favicon.svg
   features:

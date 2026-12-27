@@ -1,9 +1,9 @@
 # rules
 
-Detection rules for the PHLIPPED framework. Reference implementation in **Wazuh** (XML); portable copy in **Sigma** YAML.
+Detection rules for the PHLIPPED framework. Reference implementation in **Wazuh** (XML); a portable, Sigma-style YAML description of each rule sits in its detection object. Real Sigma ports are future work.
 
-Each rule ID is `PHL-D-NNN` and maps 1:1 to one or more threats `PHL-T-NNN` in [`data/techniques`](../data/techniques). The portable Sigma form of each rule is the `logic`
-field of its detection object in [`data/detections`](../data/detections).
+Each detection is `PHL-D-NNN` and covers one or more techniques `PHL-T-NNN` in [`data/techniques`](../data/techniques); its Wazuh rules have numeric IDs (100200 and up), grouped under a `<!-- PHL-D-NNN -->` comment. The portable form of each detection is the `logic`
+field of its object in [`data/detections`](../data/detections).
 
 ## Layout
 

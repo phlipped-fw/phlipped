@@ -31,13 +31,14 @@ should proceed.
 ## Test
 
 ```bash
-pytest build/tests tools/assess -q
+pytest build/tests tools/assess site/tests -q
 ```
 
 `build/tests` covers the build: loading, schema validation, every cross-reference
 rule, the duplicate and malformed-input checks, and the artifact emission.
 `tools/assess/tests` covers the assessment tool end to end against a freshly built
 artifact.
+`site/tests` covers the page generator and a smoke build of the site.
 
 ## Run an assessment
 
@@ -84,4 +85,4 @@ CI runs on every push and pull request:
 3. `pytest build/tests tools/assess site/tests -q`;
 4. `mkdocs build --strict -f site/mkdocs.yml`, the strict site build.
 
-A green build gates deploy.
+CI does not gate the deploy: Cloudflare Pages builds and publishes every push to `main` on its own (see `DEPLOY.md`), so a red CI run means the live site may already carry the broken commit; fix forward.

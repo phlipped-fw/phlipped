@@ -35,7 +35,7 @@ MIFARE Classic 1K/4K cards use the proprietary Crypto1 cipher with well-document
 
 ## Why it matters
 
-MIFARE Classic remains widely deployed in transit systems, gym chains, hotel locks, and budget office PACS despite being formally broken for 17 years. Migration path is DESFire EV2/EV3 or Seos.
+MIFARE Classic remains widely deployed in transit systems, gym chains, hotel locks, and budget office PACS despite being publicly broken since 2008. Migration path is DESFire EV2/EV3 or Seos.
 
 ## Defensive layers
 
